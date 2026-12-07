@@ -1,0 +1,10 @@
+# Dados do curso (não são meus para redistribuir) e ficheiros grandes
+refs/*
+!refs/checksums.sha256
+results/
+*.fastq.gz
+*.bam
+*.bai
+.Rhistory
+work/
+.nextflow*
