@@ -34,8 +34,10 @@ def sw(i, c, lmin=800, lmax=2000, defn="ident"):
 TITLE = ("Microbiomas do solo do Jardim Botânico do Porto por sequenciação nanopore do gene 16S completo: "
          "réplica em Python e sensibilidade dos parâmetros")
 TITLE_LINE = f"**{TITLE}**"
-AUTHORS = "Marcos, Afonso"
-SHORT_AUTHORS = "Marcos"
+# Os números de estudante ficam num ficheiro local, fora do git (article/autores.local.txt, uma linha).
+_local = Path(__file__).with_name("autores.local.txt")
+AUTHORS = _local.read_text(encoding="utf-8").strip() if _local.exists() else "Marcos, Afonso; Afonso, Pedro"
+SHORT_AUTHORS = "Marcos & Afonso"
 AFFILIATIONS = ["^a^Departamento de Biologia, Faculdade de Ciências da Universidade do Porto (FCUP), Rua do Campo Alegre 1021 1055, 4169-007 Porto, Portugal"]
 KEYWORDS = "16S rRNA; nanopore; microbioma do solo; EPI2ME wf-16s; PERMANOVA; reprodutibilidade"
 

@@ -20,3 +20,4 @@ article/assets/
 article/*.docx
 article/*.pdf
 results/python/tables/metadados.tsv
+article/autores.local.txt

@@ -102,7 +102,13 @@ def build_docx(path):
         cols = OxmlElement("w:cols")
         cols.set(qn("w:num"), str(n))
         cols.set(qn("w:space"), str(int(space.twips)))
-        sectPr.append(cols)
+        # ordem do esquema: ... pgMar, ..., cols, formProt, vAlign, noEndnote, titlePg, ..., docGrid
+        after = [qn(f"w:{t}") for t in ("formProt", "vAlign", "noEndnote", "titlePg", "textDirection", "bidi", "rtlGutter", "docGrid")]
+        nxt = next((c for c in sectPr if c.tag in after), None)
+        if nxt is not None:
+            nxt.addprevious(cols)
+        else:
+            sectPr.append(cols)
 
     def borders(table, top=True, mid=True, bottom=True):
         tbl = table._tbl
