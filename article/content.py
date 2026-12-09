@@ -93,7 +93,9 @@ BLOCKS = [
           "comprimento 800–2000 pb, identidade ≥ 95 %, cobertura da referência ≥ 90 % e nível taxonómico de género (parâmetros do repositório, *config/params.sh*). "
           "Para varrer os limiares sem repetir o alinhamento, alinhámos todas as leituras uma vez com o minimap2 2.28 (*-cx map-ont*, só alinhamento primário), "
           "guardámos os PAF e reatribuímos géneros em Python para identidades de 80 a 99 %, coberturas de 50, 70 e 90 % e várias janelas de comprimento. "
-          f"Esta réplica reproduz o perfil do EPI2ME (correlação de Spearman média entre as contagens por género: {pt(v_corr)})."),
+          f"A corrida limpa do wf-16s reproduz a tabela de contagens da aula nas 21 colunas, e a reclassificação em Python reproduz o wf-16s (correlação de Spearman média entre as contagens por género: {pt(v_corr)}; diferença de 0,1–0,5 % nas leituras classificadas). "
+          "Num ponto fora dos parâmetros por omissão (identidade 90 %, cobertura 70 %) o wf-16s classificou 76,6 % das leituras de solo de 2025 e a reclassificação 76,5 %. "
+          "A identidade do wf-16s só reproduz estas contagens se não contar os indels (correspondências sobre correspondências mais substituições)."),
     ("h2", "Análise a jusante em Python"),
     ("p", "Replicámos o guião de R com pandas, NumPy, SciPy e scikit-learn:^9,10^ filtro de abundância (> 1 leitura por género e biblioteca) "
           "e remoção de leituras não classificadas; riqueza e índice de Shannon; distância de Bray-Curtis^11^ sobre abundâncias relativas e NMDS^12^ "

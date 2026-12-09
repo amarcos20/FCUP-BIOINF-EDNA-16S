@@ -49,7 +49,7 @@ As tabelas ficam em `results/python/tables/` e as figuras em `results/python/fig
 
 - **O upstream é reproduzível.** Uma corrida limpa do wf-16s v1.6.1 com `MIN_LEN=800 MAX_LEN=2000` (os valores do commit inicial) dá uma tabela de contagens idêntica à da aula nas 21 colunas.
 - **A janela 1000-1500 pb estraga a análise.** `config/params.sh` no diretório de trabalho está com 1000-1500, que só deixa passar 4-11 % das leituras de 2025 (medem cerca de 1,6 kb) e classifica 0,5 % delas. Confirma o valor pretendido antes de voltar a correr `01_run_wf16s.sh`.
-- **O limiar de identidade do wf-16s não conta indels** (correspondências / (correspondências + substituições)). Com essa definição, a minha reclassificação a partir dos PAF reproduz o wf-16s a 0,1-0,5 %; com identidade que conta indels, a fração classificada a 95 % cai de 34 % para 18 %.
+- **O limiar de identidade do wf-16s não conta indels** (correspondências / (correspondências + substituições)). Com essa definição, a reclassificação a partir dos PAF reproduz o wf-16s a 0,1-0,5 % (e, numa corrida com identidade 90 e cobertura 70, 76,6 % contra 76,5 %); com identidade que conta indels, a fração classificada a 95 % cai de 34 % para 18 %.
 - Seis das dez bibliotecas de 2026 têm menos de 100 leituras (cinco com 10 ou menos), sem relação com a concentração ou a pureza do DNA da folha de metadados.
 - Com 3 réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025 (10 partições distintas dos rótulos).
 - Estas leituras estão afetadas por pseudo-replicação em 2026 (as bibliotecas de 10 e 20 ng são da mesma amostra); a PERMANOVA com uma biblioteca por amostra (n = 9) dá R² = 0,26 e p = 0,033.
