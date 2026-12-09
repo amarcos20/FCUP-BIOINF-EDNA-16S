@@ -1,0 +1,11 @@
+Barcode	Amostra	DNA_ng	Total	Retidas	Util
+barcode01_2026	SJ4	10.0	339.0	144.0	True
+barcode02_2026	SJ5	10.0	6.0	0.0	False
+barcode03_2026	SF4	10.0	486.0	137.0	True
+barcode04_2026	SF5	10.0	10.0	0.0	False
+barcode05_2026	SF6	10.0	6.0	0.0	False
+barcode06_2026	SJ4	20.0	3530.0	787.0	True
+barcode07_2026	SF4	20.0	9.0	0.0	False
+barcode08_2026	SJ5	20.0	985.0	185.0	True
+barcode09_2026	SF5	20.0	7.0	0.0	False
+barcode10_2026	SF6	20.0	59.0	0.0	False

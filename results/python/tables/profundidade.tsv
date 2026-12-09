@@ -1,0 +1,19 @@
+Ano	Amostra	Grupo	Local	Solo	Lat_orig	Lon_orig	DNA_ng	Barcode	Latitude	Longitude	ID_amostra	Biblioteca	Total	Retidas	Nao_classificadas_pct
+2025	SF1	Grupo 1	Jardim Botânico do Porto	Floresta	41.1526594	8.643145		barcode01_2025	41.15	-8.64	2025_SF1	SF1	5534.00	1150.00	78.04
+2025	SF2	Grupo 2	Jardim Botânico do Porto	Floresta	41.15237137	8.642309925		barcode02_2025	41.15	-8.64	2025_SF2	SF2	6238.00	1857.00	69.00
+2025	SF3	Grupo 3	Jardim Botânico do Porto	Floresta	41.1529573	8.6430176		barcode03_2025	41.15	-8.64	2025_SF3	SF3	7600.00	2161.00	70.68
+2025	SJ1	Grupo 4	Jardim Botânico do Porto	Jardim	41.1533832	8.6434551		barcode04_2025	41.15	-8.64	2025_SJ1	SJ1	6754.00	2832.00	57.11
+2025	SJ2	Grupo 5	Jardim Botânico do Porto	Jardim	41.1530657	8.642427		barcode05_2025	41.15	-8.64	2025_SJ2	SJ2			
+2025	SJ3	Grupo 6	Jardim Botânico do Porto	Jardim	41.1531	8.6428		barcode06_2025	41.15	-8.64	2025_SJ3	SJ3	7639.00	3130.00	57.77
+2025	SJ4	Grupo 7	Jardim Botânico do Porto	Jardim	41.15364	8.64211		barcode07_2025	41.15	-8.64	2025_SJ4	SJ4	5987.00	2577.00	55.54
+2025	M1	Mock Community		Comunidade simulada				barcode08_2025			2025_M1	M1	11738.00	10222.00	12.91
+2026	SJ4	Grupo 1	Jardim Botânico do Porto	Jardim	"41°9'12""N"	"8°38'33""O"	10.00	barcode01_2026	41.15	-8.64	2026_SJ4	SJ4 · 10 ng	339.00	144.00	48.67
+2026	SJ5	Grupo 2	Jardim Botânico do Porto	Jardim	41,1535273°N	8,6428489°O	10.00	barcode02_2026	41.15	-8.64	2026_SJ5	SJ5 · 10 ng	6.00	0.00	50.00
+2026	SF4	Grupo 3	Jardim Botânico do Porto	Floresta	41,152435ºN	8,642478ºO	10.00	barcode03_2026	41.15	-8.64	2026_SF4	SF4 · 10 ng	486.00	137.00	63.58
+2026	SF5	Grupo 4	Jardim Botânico do Porto	Floresta	41.1528298	8.6420657	10.00	barcode04_2026	41.15	-8.64	2026_SF5	SF5 · 10 ng	10.00	0.00	50.00
+2026	SF6	Grupo 5	Jardim Botânico do Porto	Floresta	41,15222°N	8,64268°O	10.00	barcode05_2026	41.15	-8.64	2026_SF6	SF6 · 10 ng	6.00	0.00	33.33
+2026	SJ4	Grupo 1	Jardim Botânico do Porto	Jardim	"41°9'12""N"	"8°38'33""O"	20.00	barcode06_2026	41.15	-8.64	2026_SJ4	SJ4 · 20 ng	3530.00	787.00	75.84
+2026	SF4	Grupo 3	Jardim Botânico do Porto	Floresta	41,152435ºN	8,642478ºO	20.00	barcode07_2026	41.15	-8.64	2026_SF4	SF4 · 20 ng	9.00	0.00	77.78
+2026	SJ5	Grupo 2	Jardim Botânico do Porto	Jardim	41,1535273°N	8,6428489°O	20.00	barcode08_2026	41.15	-8.64	2026_SJ5	SJ5 · 20 ng	985.00	185.00	76.55
+2026	SF5	Grupo 4	Jardim Botânico do Porto	Floresta	41.1528298	8.6420657	20.00	barcode09_2026	41.15	-8.64	2026_SF5	SF5 · 20 ng	7.00	0.00	85.71
+2026	SF6	Grupo 5	Jardim Botânico do Porto	Floresta	41,15222°N	8,64268°O	20.00	barcode10_2026	41.15	-8.64	2026_SF6	SF6 · 20 ng	59.00	0.00	81.36

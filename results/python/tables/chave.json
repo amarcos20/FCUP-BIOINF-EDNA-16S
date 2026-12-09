@@ -1,0 +1,125 @@
+{
+ "permanova_solo_2025_bray_genero": {
+  "F": 3.6269007372199877,
+  "R2": 0.4755405717450043,
+  "p": 0.1003,
+  "n": 6
+ },
+ "anosim_solo_2025": {
+  "R": 0.6296296296296297,
+  "p": 0.1003
+ },
+ "permdisp_solo_2025": {
+  "F": 10.64274926121295,
+  "p": 0.1003
+ },
+ "n_2025": {
+  "Floresta": 3,
+  "Jardim": 3
+ },
+ "perm_distintas_min_p": 0.05,
+ "riqueza_rarefeita130_por_ano": {
+  "mean": {
+   "2025": 60.0,
+   "2026": 62.75
+  },
+  "std": {
+   "2025": 8.27,
+   "2026": 6.4
+  },
+  "count": {
+   "2025": 6,
+   "2026": 4
+  }
+ },
+ "permanova_ano_todas": {
+  "F": 1.2201520320366859,
+  "R2": 0.13233534846248737,
+  "p": 0.2568,
+  "n": 10
+ },
+ "permanova_solo_todas": {
+  "F": 2.6655505504635544,
+  "R2": 0.24992151486710662,
+  "p": 0.0406,
+  "n": 10
+ },
+ "n_bibliotecas_modelo_conjunto": 10,
+ "generos_2025": 310,
+ "generos_2026": 114,
+ "generos_partilhados": 102,
+ "jaccard_generos_entre_anos": 0.3167701863354037,
+ "bray_intra_ano": 0.5237939513830038,
+ "bray_entre_anos": 0.5577667313349527,
+ "2026_leituras_por_ng": {
+  "10": 10.0,
+  "20": 59.0
+ },
+ "2026_utilizaveis_por_ng": {
+  "10": 2,
+  "20": 2
+ },
+ "replica_tecnica_SJ4_bray": 0.36103169560920484,
+ "replica_tecnica_SJ4_bray_rarefeita130": 0.37692307692307686,
+ "bray_SJ4_20ng_vs_outros_solos_2026": [
+  0.662,
+  0.65
+ ],
+ "bray_medio_entre_solos_2025": 0.5032575881399713,
+ "bray_min_max_entre_solos_2025": [
+  0.28629740659517566,
+  0.6863835666912311
+ ],
+ "permanova_solo_sem_pseudorep": {
+  "F": 2.5114352116656113,
+  "R2": 0.26404377002803736,
+  "p": 0.0334,
+  "n": 9
+ },
+ "n_sem_pseudorep": 9,
+ "permanova_ano_sem_pseudorep": {
+  "F": 0.9528624191986416,
+  "R2": 0.11981376880082571,
+  "p": 0.4122,
+  "n": 9
+ },
+ "dna_vs_leituras_spearman": {
+  "DNA_ng_ul": [
+   -0.09999999999999999,
+   0.8728885715695384
+  ],
+  "A260_230": [
+   -0.39999999999999997,
+   0.5046315754686912
+  ],
+  "A260_280": [
+   0.22360679774997896,
+   0.7176856442107858
+  ]
+ },
+ "mantel_2025": {
+  "r_spearman": 0.3928571428571428,
+  "p": 0.1481,
+  "dist_max_m": 147.822522270589,
+  "dist_media_m": 87.69145419917594
+ },
+ "x7_n_testados": 132,
+ "x7_min_q": 0.38823529411764707,
+ "x7_n_p_menor_0.05": 0,
+ "simper_top5": {
+  "Massilia": 0.0331,
+  "Bradyrhizobium": 0.0244,
+  "Sporosarcina": 0.0219,
+  "Usitatibacter": 0.0143,
+  "Ferruginibacter": 0.0137
+ },
+ "simper_bray_medio_entre_solos": 0.5714609854321431,
+ "mock": {
+  "total": 11738,
+  "nao_classif_pct": 12.906798432441642,
+  "top3_pct": 96.5567837229776,
+  "n_generos": 10,
+  "n_generos_ge1pct": 4,
+  "n_generos_lt_0.1pct": 3
+ }
+}

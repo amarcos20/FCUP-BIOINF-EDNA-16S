@@ -1,10 +1,22 @@
 # Dados do curso (não são meus para redistribuir) e ficheiros grandes
 refs/*
 !refs/checksums.sha256
-results/
+results/*
+!results/python/
+results/python/*
+!results/python/tables/
+!results/python/figures/
+!results/python/fastq_qc.tsv
 *.fastq.gz
 *.bam
 *.bai
 .Rhistory
 work/
 .nextflow*
+
+.venv/
+__pycache__/
+article/assets/
+article/*.docx
+article/*.pdf
+results/python/tables/metadados.tsv

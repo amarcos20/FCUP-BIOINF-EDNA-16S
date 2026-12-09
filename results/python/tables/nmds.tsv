@@ -1,0 +1,11 @@
+	NMDS1	NMDS2	Ano	Biblioteca	Solo
+barcode01_2025	0.5407	-0.0501	2025	SF1	Floresta
+barcode02_2025	0.2591	-0.1302	2025	SF2	Floresta
+barcode03_2025	0.3400	-0.0002	2025	SF3	Floresta
+barcode04_2025	-0.4466	0.8491	2025	SJ1	Jardim
+barcode06_2025	-0.2894	0.0379	2025	SJ3	Jardim
+barcode07_2025	-0.6700	0.1720	2025	SJ4	Jardim
+barcode01_2026	-0.6259	-0.6464	2026	SJ4 · 10 ng	Jardim
+barcode03_2026	0.7479	-0.2812	2026	SF4 · 10 ng	Floresta
+barcode06_2026	-0.5979	-0.2192	2026	SJ4 · 20 ng	Jardim
+barcode08_2026	0.7420	0.2682	2026	SJ5 · 20 ng	Jardim
