@@ -31,7 +31,7 @@ d = pd.read_csv(E.TAB / "profundidade.tsv", sep="\t"); d = d[d.Total.notna()].so
 fig, ax = plt.subplots(figsize=(W, 3.1))
 y = np.arange(len(d)); ax.barh(y, d.Total, color="#c8c8c8", label="Total"); ax.barh(y, d.Retidas, color="#2b7a4b", label="Classificadas (género, abund. ≥ 2)")
 ax.set_yticks(y); ax.set_yticklabels([f"{b.split('_')[1]} {s}" for b, s in zip(d.Barcode, d.Biblioteca)], fontsize=5.5); ax.set_xscale("symlog"); ax.set_xlabel("Leituras (escala symlog)")
-ax.legend(frameon=False, loc="lower right"); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F2_profundidade.png", dpi=300); plt.close()
+ax.legend(frameon=False, loc="upper right"); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F2_profundidade.png", dpi=300); plt.close()
 
 # F3 varrimento de identidade
 if (E.TAB / "S1_varrimento_upstream.tsv").exists():
