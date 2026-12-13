@@ -3,6 +3,14 @@
 Análise de sequências 16S de solo (2025 e 2026), das reads à ecologia da comunidade.
 O upstream usa o workflow EPI2ME [wf-16s](https://github.com/epi2me-labs/wf-16s) v1.6.1, corrido na linha de comandos com Nextflow.
 
+## Kits e plataforma
+
+- **DNeasy PowerSoil Pro Kit** (Qiagen) para a extração de DNA genómico do solo.
+- **Qubit 1X dsDNA HS Assay Kit** (Thermo Fisher Scientific) para quantificação de DNA com deteção de dsDNA de alta sensibilidade.
+- **Rapid Sequencing DNA - 16S Barcoding Kit 24 V14** (Oxford Nanopore Technologies, **SQK-16S114.24**) para amplificação/barcoding do 16S completo e sequenciação em dispositivos MinION/GridION.
+
+O diagrama do fluxo laboratorial e bioinformático está em `article/assets/F0_fluxo_trabalho.png` e é incluído no artigo.
+
 ## Estrutura
 
 | Caminho | Conteúdo |
@@ -53,4 +61,3 @@ As tabelas ficam em `results/python/tables/` e as figuras em `results/python/fig
 - Seis das dez bibliotecas de 2026 têm menos de 100 leituras (cinco com 10 ou menos), sem relação com a concentração ou a pureza do DNA da folha de metadados.
 - Com 3 réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025 (10 partições distintas dos rótulos).
 - Estas leituras estão afetadas por pseudo-replicação em 2026 (as bibliotecas de 10 e 20 ng são da mesma amostra); a PERMANOVA com uma biblioteca por amostra (n = 9) dá R² = 0,26 e p = 0,033.
-

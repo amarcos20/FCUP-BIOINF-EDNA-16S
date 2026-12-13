@@ -88,6 +88,11 @@ BLOCKS = [
           "A amostra SJ2 de 2025 não tem leituras na pasta de dados. As coordenadas de 2026 chegam em formatos mistos (graus decimais, "
           "graus-minutos-segundos, vírgula decimal) e foram uniformizadas por uma função equivalente à do guião de R. "
           "Os ficheiros de leituras de 2025 incluem barcodes extra (18–20) com 1–2 leituras, que tratámos como ruído."),
+    ("p", "O DNA do solo foi extraído com o **DNeasy PowerSoil Pro Kit** (Qiagen). A concentração foi quantificada com o **Qubit 1X dsDNA HS Assay Kit** (Thermo Fisher Scientific). "
+          "As bibliotecas foram preparadas com o **Rapid Sequencing DNA - 16S Barcoding Kit 24 V14** da Oxford Nanopore Technologies (**SQK-16S114.24**) "
+          "e sequenciadas em plataforma MinION/GridION."),
+    ("fig", "article/assets/F0_fluxo_trabalho.png",
+     "Fluxo experimental e bioinformático. Do solo à extração, quantificação, barcoding e sequenciação Nanopore; as leituras passam pelo wf-16s e a contagem resultante é analisada em Python."),
     ("h2", "Controlo de qualidade das leituras"),
     ("p", "Contámos leituras, comprimentos e qualidade média (média na escala de probabilidade de erro) por barcode diretamente nos FASTQ (script *01_fastq_qc.py*)."),
     ("h2", "Upstream"),
@@ -131,7 +136,7 @@ BLOCKS = [
      ["Amostra", "Solo", "ng/µl", "A260/230", "Leituras 10 ng", "Leituras 20 ng"],
      [[r.Amostra, r.Solo, f"{r.DNA_ng_ul:.1f}".replace(".", ","), f"{r.A260_230:.2f}".replace(".", ","), int(r.Leituras_10ng), int(r.Leituras_20ng)] for r in X10.itertuples()],
      "Leituras totais depois do wf-16s (inclui não classificadas). Concentração e razões de absorvância da folha de metadados.",
-     [1.4, 1.6, 1.2, 1.4, 1.8, 1.8]),
+     [1.4, 1.6, 1.2, 1.4, 1.8, 1.8], 6.2),
     ("h2", "A identidade mínima define o perfil"),
     ("p", f"Com os parâmetros do guião (identidade ≥ 95 %, cobertura ≥ 90 %), {pt(unc.min(), 0)}–{pt(unc.max(), 0)} % das leituras de solo de 2025 ficam sem género, "
           f"contra 13 % na comunidade simulada. A fração classificada sobe de {pt(b95.pct_classificadas, 0)} % (95 %) para {pt(b90.pct_classificadas, 0)} % com 90 % de identidade "
@@ -151,7 +156,7 @@ BLOCKS = [
       or (r.definicao == "ident" and r.len_min != 800 and r.identidade == 95)
       or (r.definicao == "ident_estrita" and r.identidade in (85, 95))],
      "Gén.: géneros com pelo menos 2 leituras numa biblioteca; Riq.: riqueza média por biblioteca. R² do solo: PERMANOVA (Bray-Curtis, 999 permutações).",
-     [1.7, 0.9, 1.5, 1.3, 1.1, 1.1, 1.0]),
+     [1.7, 0.9, 1.5, 1.3, 1.1, 1.1, 1.0], 5.8),
     ("h2", "Floresta e Jardim: separação sugestiva, mas com poder mínimo"),
     ("p", f"Em 2025, a riqueza e o índice de Shannon não diferem entre floresta e jardim (riqueza {X3.iloc[0].Floresta.replace('.', ',')} vs {X3.iloc[0].Jardim.replace('.', ',')}; Mann-Whitney p = {pt(X3.iloc[0].p_MW, 1)}), "
           f"e a rarefação a 130 leituras mostra que a riqueza observada em 2025 e 2026 coincide quando a profundidade é a mesma ({pt(K['riqueza_rarefeita130_por_ano']['mean']['2025'], 0)} ± {pt(K['riqueza_rarefeita130_por_ano']['std']['2025'], 0)} vs "
@@ -169,7 +174,7 @@ BLOCKS = [
      ["Ano", "Biblioteca", "Solo", "Leit.", "Gén.", "Chao1", "Shan.", "Piel.", "Good"],
      [[int(r.Ano), r.Biblioteca.replace(" · ", " "), r.Solo, int(r.Leituras), int(r.Riqueza), pt(r.Chao1, 0), pt(r.Shannon), pt(r.Pielou), pt(r.Goods)] for r in XA.itertuples()],
      "Chao1: estimador com correção de viés. Good: cobertura de Good (1 − singletons/leituras).",
-     [0.9, 1.5, 1.3, 1.1, 1.0, 1.0, 1.0, 1.0, 0.9]),
+     [0.9, 1.5, 1.3, 1.1, 1.0, 1.0, 1.0, 1.0, 0.9], 5.6),
     ("fig", "results/python/figures/artigo/F7_rarefacao.png",
      "Curvas de rarefação (géneros observados). A linha vertical marca as 130 leituras usadas para igualar a profundidade."),
     ("fig", "results/python/figures/artigo/F4_nmds.png",
@@ -184,7 +189,7 @@ BLOCKS = [
      ["Nível", "Bray", "Jaccard", "Hellinger", "Aitchison"],
      [[lv] + [pt(X2[(X2.Nivel == lv) & (X2.Metrica == m)].R2.iloc[0]) for m in ("bray", "jaccard", "hellinger", "aitchison")] for lv in ("Filo", "Classe", "Ordem", "Familia", "Genero")],
      "Seis bibliotecas (3 floresta, 3 jardim). O menor p possível é 0,1.",
-     [1.5, 1.2, 1.2, 1.4, 1.4]),
+     [1.5, 1.2, 1.2, 1.4, 1.4], 6.2),
     ("h2", "Composição e comunidade simulada"),
     ("p", "Pseudomonadota, Bacillota e Bacteroidota dominam todas as amostras (Fig. 6). Em 2026, as duas bibliotecas da amostra SJ4 (10 e 20 ng) têm 34 % e 32 % de Bacillota, mais do dobro do máximo de 2025 (17 %, SJ1). "
           f"Na comunidade simulada, três géneros de Yersiniaceae (*Rahnella*, *Ewingella* e *Rouxiella*) somam {pt(K['mock']['top3_pct'], 1)} % das leituras classificadas e {K['mock']['n_generos']} géneros "

@@ -184,6 +184,16 @@ def build_docx(path):
         t = doc.add_table(rows=1 + len(rows), cols=len(header))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         borders(t)
+        # Evita linhas isoladas no fim das colunas; repete o cabeçalho quando a
+        # tabela ocupar mais do que uma coluna de texto.
+        tblPr = t._tbl.tblPr
+        tblHeader = OxmlElement("w:tblHeader")
+        tblHeader.set(qn("w:val"), "true")
+        t.rows[0]._tr.get_or_add_trPr().append(tblHeader)
+        for row in t.rows:
+            trPr = row._tr.get_or_add_trPr()
+            cantSplit = OxmlElement("w:cantSplit")
+            trPr.append(cantSplit)
         for j, h in enumerate(header):
             cell = t.rows[0].cells[j]
             cell.paragraphs[0].paragraph_format.space_after = Pt(0)
@@ -228,7 +238,8 @@ def build_docx(path):
         elif kind == "table":
             n_tab += 1
             add_table(f"**Tabela {n_tab}** – {blk[1]}", blk[2], blk[3], blk[4] if len(blk) > 4 else None,
-                      blk[5] if len(blk) > 5 else None)
+                      blk[5] if len(blk) > 5 else None,
+                      blk[6] if len(blk) > 6 else 7.5)
         elif kind == "refs":
             for i, r in enumerate(C.REFERENCES, 1):
                 p = para(f"{i}. {r}", "l", 8, 2)
@@ -345,7 +356,10 @@ def build_pdf(path):
         elif kind == "table":
             n_tab += 1
             header, rows = blk[2], blk[3]
-            data = [[Paragraph(mk(h), tch) for h in header]] + [[Paragraph(mk(str(v)), tc) for v in r] for r in rows]
+            table_fs = blk[6] if len(blk) > 6 else 6.8
+            table_tc = ParagraphStyle(f"tc{n_tab}", parent=tc, fontSize=table_fs, leading=table_fs + 1.2)
+            table_tch = ParagraphStyle(f"tch{n_tab}", parent=table_tc, fontName="AR-B")
+            data = [[Paragraph(mk(h), table_tch) for h in header]] + [[Paragraph(mk(str(v)), table_tc) for v in r] for r in rows]
             widths = blk[5] if len(blk) > 5 and blk[5] else [colw / len(header)] * len(header)
             widths = [w * cm if w < 50 else w for w in widths]
             scale = colw / sum(widths)
@@ -356,7 +370,9 @@ def build_pdf(path):
                                    ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
             items = [Paragraph(mk(f"**Tabela {n_tab}** – {blk[1]}"), capt), t]
             items.append(Paragraph(mk(blk[4]), foot) if len(blk) > 4 and blk[4] else Spacer(1, 6))
-            st.append(KeepTogether(items))
+            st.append(items[0])
+            st.append(t)
+            st.append(items[-1])
         elif kind == "refs":
             for i, r in enumerate(C.REFERENCES, 1):
                 st.append(Paragraph(mk(f"{i}. {r}"), ref))
