@@ -11,6 +11,8 @@ O upstream usa o workflow EPI2ME [wf-16s](https://github.com/epi2me-labs/wf-16s)
 
 O diagrama do fluxo laboratorial e bioinformático está em `article/assets/F0_fluxo_trabalho.png` e é incluído no artigo.
 
+Uma nota de arquitetura a preto e branco, com o fluxo de análise e a justificação de cada etapa, está em [`ARCHITECTURE.pdf`](ARCHITECTURE.pdf).
+
 ## Estrutura
 
 | Caminho | Conteúdo |
@@ -61,3 +63,20 @@ As tabelas ficam em `results/python/tables/` e as figuras em `results/python/fig
 - Seis das dez bibliotecas de 2026 têm menos de 100 leituras (cinco com 10 ou menos), sem relação com a concentração ou a pureza do DNA da folha de metadados.
 - Com 3 réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025 (10 partições distintas dos rótulos).
 - Estas leituras estão afetadas por pseudo-replicação em 2026 (as bibliotecas de 10 e 20 ng são da mesma amostra); a PERMANOVA com uma biblioteca por amostra (n = 9) dá R² = 0,26 e p = 0,033.
+
+## O que aprendi
+
+- **Reproduzir o upstream antes de o estender.** Só depois de a corrida limpa do wf-16s dar a tabela de contagens idêntica à da aula (21 colunas) fez sentido mexer em parâmetros.
+- **Os parâmetros por omissão são decisões, não factos.** A janela de comprimento, a identidade e a cobertura mudam a fração classificada. Guardar os alinhamentos (PAF) transformou um varrimento de dias em segundos, e foi assim que se viu que o limiar de identidade do wf-16s não conta indels.
+- **O desenho experimental limita mais do que o método.** Com 3 réplicas por grupo a PERMANOVA não consegue p < 0,1, e as bibliotecas de 10 e 20 ng da mesma amostra são pseudo-replicação. Contá-las como independentes dá confiança que os dados não têm.
+- **A profundidade é um resultado, não um detalhe.** Seis das dez bibliotecas de 2026 têm menos de 100 leituras, sem relação com a concentração ou a pureza do DNA. Ver o QC antes de interpretar a ecologia evita explicar com biologia o que é falha de biblioteca.
+- **Escrever os testes de permutação à mão ensina o que cada um mede**: a PERMANOVA testa diferença de centro, o PERMDISP diferença de dispersão, e podem discordar.
+
+## Próximos passos
+
+1. **Desenho:** repetir as bibliotecas com poucas leituras e planear pelo menos 5 réplicas biológicas por grupo, com uma biblioteca por amostra.
+2. **Validar `edna.py`:** correr a PERMANOVA, o PERMDISP e o ANOSIM no `vegan` (R) com os mesmos dados e distâncias, e comparar os valores. As funções foram escritas à mão e ainda não foram verificadas contra uma implementação de referência.
+3. **Medir o viés do classificador:** sequenciar uma comunidade-modelo (mock community) de composição conhecida com o mesmo kit e ver o que o minimap2 e a base do NCBI recuperam ao nível do género.
+4. **Número de cópias do 16S:** corrigir as abundâncias relativas por cópias do gene (por exemplo com o rrnDB) e ver se as conclusões se mantêm.
+5. **Um só comando:** juntar os passos 02-07 num Makefile ou Snakemake, como já acontece com o upstream.
+6. **Manuscrito:** terminar o artigo com os limites acima escritos de forma explícita.
