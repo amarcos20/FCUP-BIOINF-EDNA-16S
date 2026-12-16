@@ -42,25 +42,16 @@ print(al.round(2).to_string())
 # --- beta (Bray sobre abundâncias relativas, como vegdist(decostand(total)))
 D = E.distance_matrix(c, "bray")
 D.to_csv(E.TAB / "bray.tsv", sep="\t", float_format="%.4f")
-nm, stress = E.nmds(D)
-print("NMDS stress:", round(stress, 3))
-nm = nm.join(sol[["Ano", "Biblioteca", "Solo"]])
-nm.to_csv(E.TAB / "nmds.tsv", sep="\t", float_format="%.4f")
 
 # --- figuras
-fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
+fig, ax = plt.subplots(figsize=(5, 3.8))
 d = depth[depth.Total.notna()].sort_values(["Ano", "Barcode"])
 y = np.arange(len(d))
-ax[0].barh(y, d.Total, color="#bdbdbd", label="Total (incl. não classificadas)")
-ax[0].barh(y, d.Retidas, color="#2b7a4b", label="Retidas (classificadas, abund. > 1)")
-ax[0].set_yticks(y); ax[0].set_yticklabels(d.Barcode, fontsize=7); ax[0].set_xscale("symlog"); ax[0].legend(fontsize=7, frameon=False, loc="lower right")
-ax[0].set_xlabel("Leituras (escala symlog)")
-ax[1].scatter(nm.NMDS1, nm.NMDS2, c=[E.COL_SOLO[s] for s in nm.Solo], s=[70 if a == 2025 else 70 for a in nm.Ano],
-              marker="o", edgecolor="k")
-for (b, r) in nm.iterrows():
-    ax[1].annotate(("’25 " if r.Ano == 2025 else "’26 ") + r.Biblioteca, (r.NMDS1, r.NMDS2), fontsize=6, xytext=(3, 3), textcoords="offset points")
-ax[1].set_title(f"NMDS (Bray), stress = {stress:.3f}", fontsize=9); ax[1].set_xlabel("NMDS1"); ax[1].set_ylabel("NMDS2")
-sns.despine(); plt.tight_layout(); plt.savefig(E.FIG / "01_profundidade_nmds.png", dpi=200); plt.close()
+ax.barh(y, d.Total, color="#bdbdbd", label="Total (incl. não classificadas)")
+ax.barh(y, d.Retidas, color="#2b7a4b", label="Retidas (classificadas, abund. > 1)")
+ax.set_yticks(y); ax.set_yticklabels(d.Barcode, fontsize=7); ax.set_xscale("symlog"); ax.legend(fontsize=7, frameon=False, loc="lower right")
+ax.set_xlabel("Leituras (escala symlog)")
+sns.despine(); plt.tight_layout(); plt.savefig(E.FIG / "01_profundidade.png", dpi=200); plt.close()
 
 # composição
 tax = E.split_tax(c.index)

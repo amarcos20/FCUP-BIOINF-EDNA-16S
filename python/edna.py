@@ -180,18 +180,6 @@ def pcoa(D, k=2):
     return pd.DataFrame(coords, index=D.index, columns=[f"PCo{i+1}" for i in range(k)]), expl
 
 
-def nmds(D, k=2, n_init=50, seed=2026):
-    from sklearn.manifold import MDS
-    best = None
-    for i in range(n_init):
-        m = MDS(n_components=k, metric=False, dissimilarity="precomputed", n_init=1, random_state=seed + i,
-                max_iter=1000, eps=1e-9, init="random", normalized_stress="auto")
-        xy = m.fit_transform(D.values)
-        if best is None or m.stress_ < best[0]:
-            best = (m.stress_, xy)
-    return pd.DataFrame(best[1], index=D.index, columns=["NMDS1", "NMDS2"]), best[0]
-
-
 def permanova(D, groups, n_perm=9999, seed=2026):
     """PERMANOVA de um fator (Anderson 2001). Devolve F, R2, p."""
     g = np.asarray(groups)
@@ -224,16 +212,16 @@ def permanova(D, groups, n_perm=9999, seed=2026):
 
 
 def permdisp(D, groups, n_perm=9999, seed=2026):
-    """Homogeneidade das dispersões (Anderson 2006): distâncias ao centroide no espaço PCoA, ANOVA por permutação."""
+    """Homogeneidade das dispersões (Anderson 2006): distâncias ao centroide de cada grupo, ANOVA por permutação.
+    Calculadas a partir das distâncias, o que inclui os eixos de valor próprio negativo (como o betadisper do vegan)."""
     g = np.asarray(groups)
     n = len(g)
-    n_ax = n - 1
-    co, _ = pcoa(D, k=max(1, n_ax - 1))
-    X = co.values
+    d2 = D.values ** 2
     dist = np.zeros(n)
     for l in np.unique(g):
-        i = g == l
-        dist[i] = np.sqrt(((X[i] - X[i].mean(0)) ** 2).sum(1))
+        i = np.where(g == l)[0]
+        bloco = d2[np.ix_(i, i)]
+        dist[i] = np.sqrt(np.abs(bloco.mean(1) - bloco.mean() / 2))
 
     def F_of(gg):
         lv = np.unique(gg)

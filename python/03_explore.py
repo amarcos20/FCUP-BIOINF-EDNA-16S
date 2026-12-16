@@ -18,7 +18,8 @@ NPERM = 4999
 
 def sub(c, bcs):
     c = c[[b for b in bcs if b in c.columns]]
-    return c.loc[:, c.sum() > 0]
+    # sem táxons ausentes de todo o subconjunto: os zeros a mais alteram o CLR (distância de Aitchison)
+    return c.loc[(c > 0).any(axis=1), c.sum() > 0]
 
 # =========================================================== X1. sensibilidade ao filtro de abundância
 rows = []

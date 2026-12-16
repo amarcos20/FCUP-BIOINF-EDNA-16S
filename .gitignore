@@ -21,3 +21,7 @@ article/*.docx
 article/*.pdf
 results/python/tables/metadados.tsv
 article/autores.local.txt
+container/edna.sif
+.stamps/
+# derivado das contagens do curso; o "make" volta a gerar
+results/python/tables/cenarios.tsv.gz

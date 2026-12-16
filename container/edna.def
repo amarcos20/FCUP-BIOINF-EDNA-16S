@@ -1,0 +1,28 @@
+Bootstrap: docker
+From: mambaorg/micromamba:2.10.0-debian13@sha256:6459b883ef88b7cdd85b13d32b602fa633aa4156ef946352956219926e5f99a3
+
+%files
+    container/lock.txt /opt/lock.txt
+
+%post
+    # Times New Roman e Arial, que o gerador do PDF usa (repositório "contrib" da Debian).
+    echo "deb http://deb.debian.org/debian trixie contrib" > /etc/apt/sources.list.d/contrib.list
+    echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ttf-mscorefonts-installer
+    test -s /usr/share/fonts/truetype/msttcorefonts/Arial.ttf
+    rm -rf /var/lib/apt/lists/*
+
+    micromamba install -y -n base -f /opt/lock.txt
+    micromamba clean -a -y
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
+    export LANG=C.UTF-8 LC_ALL=C.UTF-8
+    export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+    export R_LIBS_USER=-
+    export MPLCONFIGDIR=/tmp/mpl
+
+%test
+    python -c "import numpy, pandas, scipy, matplotlib, seaborn, docx, reportlab, openpyxl"
+    Rscript -e 'library(vegan); library(jsonlite)'

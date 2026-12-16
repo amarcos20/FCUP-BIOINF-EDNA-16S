@@ -48,7 +48,7 @@ if (E.TAB / "S1_varrimento_upstream.tsv").exists():
   ax[0].legend(frameon=False); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F3_varrimento.png", dpi=300); plt.close()
 
 # F4 NMDS
-nm = pd.read_csv(E.TAB / "nmds.tsv", sep="\t", index_col=0)
+nm = pd.read_csv(E.TAB / "nmds_vegan.tsv", sep="\t", index_col=0)
 fig, ax = plt.subplots(figsize=(W, 3.0))
 for b, r in nm.iterrows():
     ax.scatter(r.NMDS1, r.NMDS2, s=34, c=E.COL_SOLO[r.Solo], marker="o" if r.Ano == 2025 else "^", edgecolor="k", lw=.5)
