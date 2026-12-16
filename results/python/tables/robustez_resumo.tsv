@@ -1,0 +1,19 @@
+conclusao	escolha	mantem	testadas
+Floresta/Jardim é a melhor das 10 partições (p exato = 0,1)	definição de identidade	4	4
+Floresta/Jardim é a melhor das 10 partições (p exato = 0,1)	distância	3	3
+Floresta/Jardim é a melhor das 10 partições (p exato = 0,1)	filtro de abundância	5	5
+Floresta/Jardim é a melhor das 10 partições (p exato = 0,1)	identidade e cobertura	21	21
+Floresta/Jardim é a melhor das 10 partições (p exato = 0,1)	janela de comprimento	2	3
+Floresta/Jardim é a melhor das 10 partições (p exato = 0,1)	nível taxonómico	15	16
+Shannon maior em Floresta	definição de identidade	4	4
+Shannon maior em Floresta	distância	3	3
+Shannon maior em Floresta	filtro de abundância	3	5
+Shannon maior em Floresta	identidade e cobertura	15	21
+Shannon maior em Floresta	janela de comprimento	2	3
+Shannon maior em Floresta	nível taxonómico	4	16
+Filo dominante: Pseudomonadota (Floresta), Pseudomonadota (Jardim)	definição de identidade	4	4
+Filo dominante: Pseudomonadota (Floresta), Pseudomonadota (Jardim)	distância	3	3
+Filo dominante: Pseudomonadota (Floresta), Pseudomonadota (Jardim)	filtro de abundância	5	5
+Filo dominante: Pseudomonadota (Floresta), Pseudomonadota (Jardim)	identidade e cobertura	21	21
+Filo dominante: Pseudomonadota (Floresta), Pseudomonadota (Jardim)	janela de comprimento	3	3
+Filo dominante: Pseudomonadota (Floresta), Pseudomonadota (Jardim)	nível taxonómico	16	16

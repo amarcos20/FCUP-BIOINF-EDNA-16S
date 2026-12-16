@@ -1,0 +1,54 @@
+familia	cenario	metrica	n	R2	F	p_exato	shannon_F_menos_J	filo_floresta	filo_jardim	separacao_maxima	shannon_mesmo_sentido	filos_iguais
+definição de identidade	com indels, 80 %	bray	6	0.437059004393185	3.10554042291457	0.1	0.0708876784652963	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+definição de identidade	com indels, 85 %	bray	6	0.443922138530208	3.19323727333333	0.1	0.0695636183828832	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+definição de identidade	com indels, 90 %	bray	6	0.469272059399716	3.53681819629803	0.1	0.053782823696646	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+definição de identidade	com indels, 95 %	bray	6	0.474983250050537	3.61880454363605	0.1	0.0143900343482817	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+distância	parâmetros da aula	aitchison	6	0.349751856683121	2.15149776452452	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+distância	parâmetros da aula	hellinger	6	0.444052348984056	3.19492202672386	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+distância	parâmetros da aula	jaccard	6	0.316669144637859	1.85367976378023	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+filtro de abundância	≥0,1 % da biblioteca	bray	6	0.476457031143794	3.64025158954741	0.1	0.0990711553491108	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+filtro de abundância	≥1 % da biblioteca	bray	6	0.554092085597868	4.97046199631408	0.1	0.16955942373614	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+filtro de abundância	≥10 leituras	bray	6	0.504776905655371	4.07716773647954	0.1	-0.0948147940596589	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+filtro de abundância	≥5 leituras	bray	6	0.483032923196838	3.73743663665263	0.1	-0.0380807077283016	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+filtro de abundância	sem filtro	bray	6	0.469753783198993	3.54366532614251	0.1	0.0634806741921219	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 80 %, cobertura 50 %	bray	6	0.440431728841609	3.14836813695564	0.1	0.0837320681350713	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 80 %, cobertura 70 %	bray	6	0.437891532808543	3.11606430692242	0.1	0.0786354446064772	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 80 %, cobertura 90 %	bray	6	0.436475021751055	3.09817692984842	0.1	0.0721529153366287	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 85 %, cobertura 50 %	bray	6	0.441231222954907	3.15859612119522	0.1	0.0836843430478433	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 85 %, cobertura 70 %	bray	6	0.438638913922945	3.12553844434265	0.1	0.0781870781398046	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 85 %, cobertura 90 %	bray	6	0.435798907208452	3.08967077714941	0.1	0.0729696807587619	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 90 %, cobertura 50 %	bray	6	0.450337722941992	3.27719577448438	0.1	0.0816229075035801	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 90 %, cobertura 70 %	bray	6	0.446957164912919	3.23271281395439	0.1	0.0762242447059842	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 90 %, cobertura 90 %	bray	6	0.444261399356695	3.19762851702172	0.1	0.0649242970080435	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 92 %, cobertura 50 %	bray	6	0.467524902002139	3.51208838693161	0.1	0.080397216683358	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 92 %, cobertura 70 %	bray	6	0.464960413194048	3.47608232855995	0.1	0.0758507345426214	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 92 %, cobertura 90 %	bray	6	0.463744648667155	3.45913302321017	0.1	0.063233693964321	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 95 %, cobertura 50 %	bray	6	0.478158316245292	3.66515999875587	0.1	0.0338793245331779	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 95 %, cobertura 70 %	bray	6	0.473332215136591	3.59492058364154	0.1	0.0301800397522731	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 95 %, cobertura 90 %	bray	6	0.47461644283224	3.61348532025481	0.1	0.0238134383190802	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+identidade e cobertura	identidade 97 %, cobertura 50 %	bray	6	0.464283196495892	3.46663157443656	0.1	-0.0258766396002414	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+identidade e cobertura	identidade 97 %, cobertura 70 %	bray	6	0.462163936117526	3.4372104598662	0.1	-0.052063054860799	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+identidade e cobertura	identidade 97 %, cobertura 90 %	bray	6	0.467975317348285	3.51844816684672	0.1	-0.0709398103812919	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+identidade e cobertura	identidade 99 %, cobertura 50 %	bray	6	0.470806608504565	3.55867337779199	0.1	-0.605816997754522	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+identidade e cobertura	identidade 99 %, cobertura 70 %	bray	6	0.492647738436373	3.88406853193531	0.1	-0.699499507314132	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+identidade e cobertura	identidade 99 %, cobertura 90 %	bray	6	0.463962586042051	3.46216569187797	0.1	-0.674955661706425	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+janela de comprimento	0-1000000 pb	bray	6	0.474703246517675	3.61474342546949	0.1	0.0239849806466559	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+janela de comprimento	1000-1500 pb	bray	6	0.270691307486616	1.48464599566883	0.2	-0.264517442232797	Pseudomonadota	Pseudomonadota	FALSE	FALSE	TRUE
+janela de comprimento	1200-1700 pb	bray	6	0.474885115445344	3.61738072496717	0.1	0.02415852468779	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+nível taxonómico	Classe	aitchison	6	0.438136338873827	3.11916480233405	0.1	-0.0162774621539907	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Classe	bray	6	0.462596538371984	3.44319731004776	0.1	-0.0162774621539907	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Classe	hellinger	6	0.48967001680538	3.83806582352923	0.1	-0.0162774621539907	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Classe	jaccard	6	0.323715945959101	1.91467442726085	0.2	-0.0162774621539907	Pseudomonadota	Pseudomonadota	FALSE	FALSE	TRUE
+nível taxonómico	Familia	aitchison	6	0.420590113793322	2.90357568143596	0.1	0.010993653924662	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+nível taxonómico	Familia	bray	6	0.543556293028166	4.76340266916383	0.1	0.010993653924662	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+nível taxonómico	Familia	hellinger	6	0.504092116383969	4.06601413720839	0.1	0.010993653924662	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+nível taxonómico	Familia	jaccard	6	0.371977447534947	2.36919802370088	0.1	0.010993653924662	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+nível taxonómico	Filo	aitchison	6	0.594316361436333	5.85989973409354	0.1	-0.203895051622085	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Filo	bray	6	0.574542365214762	5.40164113406759	0.1	-0.203895051622085	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Filo	hellinger	6	0.542314299305744	4.73962195876442	0.1	-0.203895051622085	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Filo	jaccard	6	0.461545170817403	3.42866399038934	0.1	-0.203895051622085	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Ordem	aitchison	6	0.426975540036185	2.98050481170139	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Ordem	bray	6	0.546917343978843	4.82841121116147	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Ordem	hellinger	6	0.485665676778424	3.77704271211314	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+nível taxonómico	Ordem	jaccard	6	0.381170836813023	2.46381948032306	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
+referencia	parâmetros da aula	bray	6	0.475540571745004	3.62690073721998	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
