@@ -93,7 +93,7 @@ V20 = V2[(V2.n == 3) & (V2.modo == "0-10 cm")]
 V20e, V20d = V20[V20.tipo == "entre solos"], V20[V20.tipo == "dentro do solo"]
 nossa = V2.dropna(subset=["nossa_R2"]).iloc[0]
 vm = V3[V3.conjunto == "Veselovsky 2025"].mean(numeric_only=True)
-nm = V3[V3.conjunto == "nosso 2025"].mean(numeric_only=True)
+nm = V3[V3.conjunto == "JBP 2025"].mean(numeric_only=True)
 n_ves = len(V0)
 dep26 = DEP[(DEP.Ano == 2026) & DEP.Total.notna()]
 pobres26 = int((dep26.Retidas < 100).sum())
@@ -178,7 +178,7 @@ BLOCKS = [
     ("p", f"As leituras de 2025 têm mediana de {pt(QC.loc['barcode01_2025','len_mediana'], 0)} pb, compatível com o gene completo mais os adaptadores (Fig. 2). "
           f"A janela 800–2000 pb deixa passar 93–97 % das leituras de cada biblioteca de 2025 e classifica {pt(j_ref.pct_classificadas, 1)} % das leituras de solo. "
           f"Estreitar a janela para 1300–1600 pb em leituras brutas reduz a fração classificada para {pt(bruta1316.pct_classificadas, 0)} %, porque só passam cerca de 61 % das leituras, e o R² passa a {pt(bruta1316.R2)}. "
-          f"Depois de remover adaptadores e barcodes e de filtrar por qualidade, a janela deixa de importar: R² entre {pt(apar.R2.min(), 3)} e {pt(apar.R2.max(), 3)}, fração classificada de {pt(apar.pct_classificadas.min(), 1)} a {pt(apar.pct_classificadas.max(), 1)} %. "
+          f"Depois de remover adaptadores e barcodes e de filtrar por qualidade, a janela deixa de importar: R² de {pt(apar.R2.min(), 3)} em todos os testes, fração classificada de {pt(apar.pct_classificadas.min(), 1)} a {pt(apar.pct_classificadas.max(), 1)} %. "
           "Repetido todo o downstream com leituras aparadas e janela de 1300–1600 pb, nenhuma das 13 conclusões comparadas muda."),
     ("fig", "results/python/figures/artigo/F1_comprimentos.png",
      "Comprimento das leituras. Em cima: distribuição por ano (as linhas marcam as janelas de comprimento). Em baixo: percentagem de leituras que passam em cada janela."),
@@ -274,7 +274,7 @@ BLOCKS = [
           f"em divisões arbitrárias dentro do mesmo solo, em {pt(V2d.pct_melhor_particao.min(), 1)}–{pt(V2d.pct_melhor_particao.max(), 1)} % (o acaso dá 10 %) (Fig. 9, Tab. 6). "
           f"O R² mediano é {pt(V2e.R2_mediana.min())}–{pt(V2e.R2_mediana.max())}, e o de 2025 é {pt(nossa.nossa_R2)}; o ómega-quadrado mediano é {pt(V2e.omega2_mediana.min())}–{pt(V2e.omega2_mediana.max())}, e o de 2025 {pt(nossa.nossa_omega2)}. "
           f"Entre {pt(V2e.pct_sorteios_R2_ge_nossa.min(), 0)} % e {pt(V2e.pct_sorteios_R2_ge_nossa.max(), 0)} % dos sorteios têm R² igual ou maior do que o de 2025. "
-          f"Só com a camada superficial, a divisão verdadeira é a melhor em {pt(V20e.pct_melhor_particao.min(), 1)} % ou mais dos sorteios e o controlo dá {pt(V20d.pct_melhor_particao.min(), 0)}–{pt(V20d.pct_melhor_particao.max(), 0)} %. "
+          f"Só com a camada superficial, a divisão verdadeira é a melhor em {pt(V20e.pct_melhor_particao.min(), 1) if V20e.pct_melhor_particao.min() < 99.95 else '100'}{'–100' if V20e.pct_melhor_particao.min() < 99.95 else ''} % dos sorteios e o controlo dá {pt(V20d.pct_melhor_particao.min(), 0)}–{pt(V20d.pct_melhor_particao.max(), 0)} %. "
           "Com 3 contra 3 o p exato mínimo é 0,1, por isso nenhum destes sorteios pode ser significativo, e a palavra não é usada para 2025. "
           "Com 4, 5 e 6 amostras por grupo a divisão verdadeira continua a ser a melhor partição e o controlo desce para o valor esperado ao acaso (Fig. 9)."),
     ("table", "Sorteios de 3 amostras independentes contra 3 em Veselovsky et al. (2025), todas as profundidades.",
@@ -285,7 +285,7 @@ BLOCKS = [
     ("fig", "results/python/figures/artigo/F9_sorteios.png",
      "Em cima: R² em sorteios de 3 contra 3 entre solos de Veselovsky (a linha tracejada é a separação de 2025). Em baixo: % de sorteios em que a divisão verdadeira é a melhor partição, com 3 a 6 amostras por grupo."),
     ("fig", "results/python/figures/artigo/F10_comparacao.png",
-     "Em cima: identidade da melhor correspondência nas leituras de Veselovsky e nas de 2025 (linha: 95 %). Em baixo: composição por filo (V: Veselovsky; N: solos de 2025)."),
+     "Em cima: identidade da melhor correspondência nas leituras de Veselovsky e nas de 2025 (linha: 95 %). Em baixo: composição por filo (V: Veselovsky; JBP: Jardim Botânico do Porto, 2025)."),
 
     ("h1", "Discussão"),
     ("h2", "O que se mantém e o que depende de escolhas"),
