@@ -15,7 +15,7 @@ QC = pd.read_csv(E.OUT / "fastq_qc.tsv", sep="\t").set_index("amostra")
 from paflib import a2g, classify, hits, table
 meta = E.load_metadata().set_index("Barcode")
 
-# ------------------------------------------------------------- validação da réplica (parâmetros do guião: 95 / 90 / 800-2000)
+# ------------------------------------------------------------- validação contra o wf-16s (parâmetros de referência: 95 / 90 / 800-2000)
 course = E.load_counts()
 course = course[~course.index.str.startswith("Unclassified")]
 course.index = [i.split(";")[-1] for i in course.index]

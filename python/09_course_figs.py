@@ -1,4 +1,4 @@
-"""Figuras e tabela do guião de R que faltavam na réplica: diversidade alfa, super-reino, NMDS com os pares
+"""Figuras e tabelas complementares: diversidade alfa, super-reino, NMDS com os pares
 10/20 ng ligados, alfa 10 vs 20 ng e cobertura por ano. O NMDS vem do vegan (analysis/stats.R)."""
 import json
 import sys

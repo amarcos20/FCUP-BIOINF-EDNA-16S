@@ -1,0 +1,10 @@
+analise	R2	F	p	n
+PERMANOVA solo, 48 bibliotecas (há pseudo-replicação)	0.40740	15.46813	0.00020	48
+PERMANOVA profundidade, 48 bibliotecas (há pseudo-replicação)	0.18809	5.21230	0.00020	48
+PERMANOVA solo, uma biblioteca por unidade independente	0.45133	11.10518	0.00020	30
+PERMDISP solo, 48 bibliotecas		27.43692	0.00020	48
+PERMANOVA Black leached vs Permafrost meadow black, todas as bibliotecas	0.34621	14.82732	0.00020	30
+PERMANOVA Black leached vs Gray, todas as bibliotecas	0.35283	15.26538	0.00020	30
+PERMANOVA Permafrost meadow black vs Gray, todas as bibliotecas	0.32069	16.05107	0.00020	36
+alfa Riqueza, Kruskal-Wallis entre solos (Black leached: 129.08; Permafrost meadow black: 140.89; Gray: 143.50)		3.08378	0.21398	48
+alfa Shannon, Kruskal-Wallis entre solos (Black leached: 3.70; Permafrost meadow black: 4.17; Gray: 4.11)		21.19785	0.00002	48

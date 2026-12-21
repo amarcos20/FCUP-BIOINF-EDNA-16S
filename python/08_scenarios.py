@@ -27,8 +27,8 @@ def filo_linhagem(t):
     return t.split(";")[2]
 
 
-# referência: parâmetros da aula
-add(E.filter_counts(raw), "referencia", "parâmetros da aula", "Genero", filo_linhagem)
+# referência
+add(E.filter_counts(raw), "referencia", "parâmetros de referência", "Genero", filo_linhagem)
 
 for nome, kw in {"sem filtro": dict(min_abund=1), "≥5 leituras": dict(min_abund=5), "≥10 leituras": dict(min_abund=10),
                  "≥0,1 % da biblioteca": dict(min_abund=1, min_rel=0.001), "≥1 % da biblioteca": dict(min_abund=1, min_rel=0.01)}.items():

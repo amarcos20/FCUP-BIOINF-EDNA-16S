@@ -1,6 +1,6 @@
 # Estatística ecológica com vegan para uma variante do upstream (Fase 2): NMDS (2D e 1D), Bray sobre contagens brutas e
 # validação de python/edna.py contra o vegan. Os mesmos cálculos de analysis/stats.R, sobre
-# results/variantes/<nome>/contagens_genero.tsv (o filtro é o do guião: >= 2 leituras por género e biblioteca, sem "Unclassified").
+# results/variantes/<nome>/contagens_genero.tsv (filtro de referência: >= 2 leituras por género e biblioteca, sem "Unclassified").
 suppressMessages({library(vegan); library(jsonlite)})
 nome <- Sys.getenv("EDNA_VARIANTE", "aparada_1300_1600")
 DIR <- file.path("results", "variantes", nome)

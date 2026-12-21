@@ -1,0 +1,49 @@
+alias	NMDS1	NMDS2	solo	variante	profundidade	replica	unidade
+19_ONT	-0.0635897267302874	-0.1705884729472	Black leached	Unchanged ploughed field (20 years)	0-25 cm	1	Black leached|Unchanged ploughed field (20 years)|1
+20_ONT	-0.0345051432384431	-0.128169283260117	Black leached	Unchanged ploughed field (20 years)	0-25 cm	2	Black leached|Unchanged ploughed field (20 years)|2
+21_ONT	-0.0386456576409301	-0.125076053208727	Black leached	Unchanged ploughed field (20 years)	0-25 cm	3	Black leached|Unchanged ploughed field (20 years)|3
+22_ONT	-0.0311903728256114	-0.111091694514619	Black leached	Removal of straw from the field + clean ploughed field	0-25 cm	1	Black leached|Removal of straw from the field + clean ploughed field|1
+23_ONT	-0.0297577216576099	-0.0827871611670702	Black leached	Removal of straw from the field + clean ploughed field	0-25 cm	2	Black leached|Removal of straw from the field + clean ploughed field|2
+24_ONT	-0.0638702148972782	-0.0673458753469523	Black leached	Removal of straw from the field + clean ploughed field	0-25 cm	3	Black leached|Removal of straw from the field + clean ploughed field|3
+25_ONT	-0.0230410791965306	-0.0948146380128207	Black leached	Leaving straw on the field + clean ploughed field	0-25 cm	1	Black leached|Leaving straw on the field + clean ploughed field|1
+26_ONT	-0.0431570359059192	-0.114216539766563	Black leached	Leaving straw on the field + clean ploughed field	0-25 cm	2	Black leached|Leaving straw on the field + clean ploughed field|2
+27_ONT	-0.0476864777196697	-0.0663134381085691	Black leached	Leaving straw on the field + clean ploughed field	0-25 cm	3	Black leached|Leaving straw on the field + clean ploughed field|3
+28_ONT	-0.0229745406664267	-0.0755209701752428	Black leached	Leaving straw on the field + sideral ploughed field	0-25 cm	1	Black leached|Leaving straw on the field + sideral ploughed field|1
+29_ONT	-0.0211089389126692	-0.0466873621452431	Black leached	Leaving straw on the field + sideral ploughed field	0-25 cm	2	Black leached|Leaving straw on the field + sideral ploughed field|2
+30_ONT	-0.0627298495258152	-0.113144895206583	Black leached	Leaving straw on the field + sideral ploughed field	0-25 cm	3	Black leached|Leaving straw on the field + sideral ploughed field|3
+31_ONT	0.167592151248608	-0.202671015328249	Permafrost meadow black	Unchanged ploughed field (30 years)	0-10 cm	1	Permafrost meadow black|Unchanged ploughed field (30 years)|1
+32_ONT	0.0968594950747086	-0.11670016000075	Permafrost meadow black	Unchanged ploughed field (30 years)	0-10 cm	2	Permafrost meadow black|Unchanged ploughed field (30 years)|2
+33_ONT	0.141929549236047	-0.146466490262333	Permafrost meadow black	Unchanged ploughed field (30 years)	0-10 cm	3	Permafrost meadow black|Unchanged ploughed field (30 years)|3
+34_ONT	0.189485410948565	-0.187699918627103	Permafrost meadow black	Unchanged ploughed field (30 years)	10-25 cm	1	Permafrost meadow black|Unchanged ploughed field (30 years)|1
+35_ONT	0.151815012265043	-0.124819860619415	Permafrost meadow black	Unchanged ploughed field (30 years)	10-25 cm	2	Permafrost meadow black|Unchanged ploughed field (30 years)|2
+36_ONT	0.170154378332871	-0.107840968048712	Permafrost meadow black	Unchanged ploughed field (30 years)	10-25 cm	3	Permafrost meadow black|Unchanged ploughed field (30 years)|3
+37_ONT	0.102364988192778	0.118390531810769	Permafrost meadow black	Agrocenosis of perennial herbs	0-10 cm	1	Permafrost meadow black|Agrocenosis of perennial herbs|1
+38_ONT	0.168659147509595	0.122866307301903	Permafrost meadow black	Agrocenosis of perennial herbs	0-10 cm	2	Permafrost meadow black|Agrocenosis of perennial herbs|2
+39_ONT	0.128140688170071	0.167727105340062	Permafrost meadow black	Agrocenosis of perennial herbs	0-10 cm	3	Permafrost meadow black|Agrocenosis of perennial herbs|3
+40_ONT	0.155075774369541	0.194487917230323	Permafrost meadow black	Agrocenosis of perennial herbs	10-25 cm	1	Permafrost meadow black|Agrocenosis of perennial herbs|1
+41_ONT	0.142426593857339	0.0328721393777896	Permafrost meadow black	Agrocenosis of perennial herbs	10-25 cm	2	Permafrost meadow black|Agrocenosis of perennial herbs|2
+42_ONT	0.15598303544578	0.0192594908010744	Permafrost meadow black	Agrocenosis of perennial herbs	10-25 cm	3	Permafrost meadow black|Agrocenosis of perennial herbs|3
+43_ONT	0.0641916053462623	0.23673831307587	Permafrost meadow black	Tselina	0-10 cm	1	Permafrost meadow black|Tselina|1
+44_ONT	0.165705673227313	0.0808539711094964	Permafrost meadow black	Tselina	0-10 cm	2	Permafrost meadow black|Tselina|2
+45_ONT	0.180902555809297	0.250978788419554	Permafrost meadow black	Tselina	0-10 cm	3	Permafrost meadow black|Tselina|3
+46_ONT	0.218464752529724	0.00114769375343289	Permafrost meadow black	Tselina	10-25 cm	1	Permafrost meadow black|Tselina|1
+47_ONT	0.257507293759553	0.0781514265206357	Permafrost meadow black	Tselina	10-25 cm	2	Permafrost meadow black|Tselina|2
+48_ONT	0.230814334375381	0.0292238457719449	Permafrost meadow black	Tselina	10-25 cm	3	Permafrost meadow black|Tselina|3
+49_ONT	-0.151272986667274	0.0860934939830147	Gray	Ploughed field (1 year)	0-10 cm	1	Gray|Ploughed field (1 year)|1
+50_ONT	-0.483531874346254	0.032112790387046	Gray	Ploughed field (1 year)	0-10 cm	2	Gray|Ploughed field (1 year)|2
+51_ONT	-0.148625436987516	0.0717215119762676	Gray	Ploughed field (1 year)	0-10 cm	3	Gray|Ploughed field (1 year)|3
+52_ONT	-0.07362075712744	0.0104991596695544	Gray	Ploughed field (1 year)	10-25 cm	1	Gray|Ploughed field (1 year)|1
+53_ONT	-0.13131617506845	0.0437556909367841	Gray	Ploughed field (1 year)	10-25 cm	2	Gray|Ploughed field (1 year)|2
+54_ONT	-0.148433797351841	0.0941000832877351	Gray	Ploughed field (1 year)	10-25 cm	3	Gray|Ploughed field (1 year)|3
+55_ONT	-0.101125872517097	0.138344133411818	Gray	Miscanthus without fertilizer	0-10 cm	1	Gray|Miscanthus without fertilizer|1
+56_ONT	-0.103169351051052	0.0817013068343269	Gray	Miscanthus without fertilizer	0-10 cm	2	Gray|Miscanthus without fertilizer|2
+57_ONT	-0.0990129346649176	0.104600671516221	Gray	Miscanthus without fertilizer	0-10 cm	3	Gray|Miscanthus without fertilizer|3
+58_ONT	-0.0517391826404367	-0.0034573566616603	Gray	Miscanthus without fertilizer	10-25 cm	1	Gray|Miscanthus without fertilizer|1
+59_ONT	-0.0672738717534548	0.0136874511070894	Gray	Miscanthus without fertilizer	10-25 cm	2	Gray|Miscanthus without fertilizer|2
+60_ONT	-0.0710361405096325	-0.0115105113222445	Gray	Miscanthus without fertilizer	10-25 cm	3	Gray|Miscanthus without fertilizer|3
+61_ONT	-0.193374819867509	0.0346087841270919	Gray	Miscanthus N120	0-10 cm	1	Gray|Miscanthus N120|1
+62_ONT	-0.184234792152099	0.022502216396566	Gray	Miscanthus N120	0-10 cm	2	Gray|Miscanthus N120|2
+63_ONT	-0.166563001785808	-0.0032714811608099	Gray	Miscanthus N120	0-10 cm	3	Gray|Miscanthus N120|3
+64_ONT	-0.0667890355991544	0.0292366044213512	Gray	Miscanthus N120	10-25 cm	1	Gray|Miscanthus N120|1
+65_ONT	-0.061293637075373	0.00733165837942844	Gray	Miscanthus N120	10-25 cm	2	Gray|Miscanthus N120|2
+66_ONT	-0.103402013615979	-0.00279894105616417	Gray	Miscanthus N120	10-25 cm	3	Gray|Miscanthus N120|3

@@ -1,4 +1,4 @@
-"""Funções partilhadas da análise downstream em Python (réplica e extensão do guião em R)."""
+"""Funções partilhadas da análise a jusante em Python."""
 import warnings; warnings.filterwarnings("ignore")
 import os
 import re
@@ -26,7 +26,7 @@ COL_SOLO = {"Floresta": "#2b7a4b", "Jardim": "#c2791c", "Comunidade simulada": "
 
 # ---------------------------------------------------------------- metadados
 def graus_decimais(txt, sinal_local):
-    """Converte '41°9'12"N', '41,15222°N', '41.15283' em graus decimais (igual à função do guião em R)."""
+    """Converte '41°9'12"N', '41,15222°N', '41.15283' em graus decimais (igual à função usada no guião de R do curso)."""
     if txt is None or (isinstance(txt, float) and np.isnan(txt)) or str(txt).strip() in ("", "NA"):
         return np.nan
     t = str(txt).upper().replace(",", ".")
@@ -90,7 +90,7 @@ def split_tax(index):
 
 
 def filter_counts(a, min_abund=2, min_rel=0.0, drop_unclass=True):
-    """Filtro do guião: Abundance > 1 (isto é, >= 2) por táxon e biblioteca; remove 'Unclassified'.
+    """Filtro de referência: Abundance > 1 (isto é, >= 2) por táxon e biblioteca; remove 'Unclassified'.
     min_rel: fração mínima (0-1) da biblioteca (aplicada depois de retirar não classificados)."""
     b = a.copy()
     if drop_unclass:

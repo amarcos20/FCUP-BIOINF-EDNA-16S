@@ -1,0 +1,55 @@
+biblioteca	conjunto	leituras	pct_janela	pct_classificadas	ident_mediana	pct_alinhadas_ident_ge95	generos	riqueza	shannon	solo	variante	profundidade	unidade	replica
+19_ONT	Veselovsky 2025	6500	96.400	52.969	95.973	57.209	131	131.000	3.434	Black leached	Unchanged ploughed field (20 years)	0-25 cm	Black leached|Unchanged ploughed field (20 years)|1	1.000
+20_ONT	Veselovsky 2025	6500	94.015	43.000	94.822	48.526	137	137.000	3.635	Black leached	Unchanged ploughed field (20 years)	0-25 cm	Black leached|Unchanged ploughed field (20 years)|2	2.000
+21_ONT	Veselovsky 2025	6500	93.892	40.769	94.635	47.141	125	125.000	3.564	Black leached	Unchanged ploughed field (20 years)	0-25 cm	Black leached|Unchanged ploughed field (20 years)|3	3.000
+22_ONT	Veselovsky 2025	6500	94.200	41.538	94.621	46.854	127	127.000	3.583	Black leached	Removal of straw from the field + clean ploughed field	0-25 cm	Black leached|Removal of straw from the field + clean ploughed field|1	1.000
+23_ONT	Veselovsky 2025	6500	94.662	40.892	94.530	46.275	137	137.000	3.705	Black leached	Removal of straw from the field + clean ploughed field	0-25 cm	Black leached|Removal of straw from the field + clean ploughed field|2	2.000
+24_ONT	Veselovsky 2025	6500	95.692	38.308	94.082	42.552	155	155.000	4.006	Black leached	Removal of straw from the field + clean ploughed field	0-25 cm	Black leached|Removal of straw from the field + clean ploughed field|3	3.000
+25_ONT	Veselovsky 2025	6500	93.262	36.600	94.106	42.878	124	124.000	3.668	Black leached	Leaving straw on the field + clean ploughed field	0-25 cm	Black leached|Leaving straw on the field + clean ploughed field|1	1.000
+26_ONT	Veselovsky 2025	6500	71.354	24.046	94.528	46.257	93	93.000	3.517	Black leached	Leaving straw on the field + clean ploughed field	0-25 cm	Black leached|Leaving straw on the field + clean ploughed field|2	2.000
+27_ONT	Veselovsky 2025	6500	93.154	32.985	93.867	39.784	130	130.000	3.892	Black leached	Leaving straw on the field + clean ploughed field	0-25 cm	Black leached|Leaving straw on the field + clean ploughed field|3	3.000
+28_ONT	Veselovsky 2025	6500	92.538	29.400	93.527	35.409	123	123.000	3.774	Black leached	Leaving straw on the field + sideral ploughed field	0-25 cm	Black leached|Leaving straw on the field + sideral ploughed field|1	1.000
+29_ONT	Veselovsky 2025	6500	93.231	27.077	93.227	32.955	130	130.000	3.986	Black leached	Leaving straw on the field + sideral ploughed field	0-25 cm	Black leached|Leaving straw on the field + sideral ploughed field|2	2.000
+30_ONT	Veselovsky 2025	6500	93.646	42.508	94.900	49.240	137	137.000	3.614	Black leached	Leaving straw on the field + sideral ploughed field	0-25 cm	Black leached|Leaving straw on the field + sideral ploughed field|3	3.000
+31_ONT	Veselovsky 2025	6500	94.908	37.662	93.988	42.448	170	170.000	4.164	Permafrost meadow black	Unchanged ploughed field (30 years)	0-10 cm	Permafrost meadow black|Unchanged ploughed field (30 years)|1	1.000
+32_ONT	Veselovsky 2025	6500	92.846	28.769	93.231	34.655	132	132.000	3.996	Permafrost meadow black	Unchanged ploughed field (30 years)	0-10 cm	Permafrost meadow black|Unchanged ploughed field (30 years)|2	2.000
+33_ONT	Veselovsky 2025	6500	94.323	30.246	93.164	34.715	152	152.000	4.097	Permafrost meadow black	Unchanged ploughed field (30 years)	0-10 cm	Permafrost meadow black|Unchanged ploughed field (30 years)|3	3.000
+34_ONT	Veselovsky 2025	6500	93.123	29.677	93.046	35.017	128	128.000	3.810	Permafrost meadow black	Unchanged ploughed field (30 years)	10-25 cm	Permafrost meadow black|Unchanged ploughed field (30 years)|1	1.000
+35_ONT	Veselovsky 2025	6500	92.985	26.477	92.741	31.366	130	130.000	4.005	Permafrost meadow black	Unchanged ploughed field (30 years)	10-25 cm	Permafrost meadow black|Unchanged ploughed field (30 years)|2	2.000
+36_ONT	Veselovsky 2025	6500	94.646	26.477	92.727	30.727	134	134.000	3.960	Permafrost meadow black	Unchanged ploughed field (30 years)	10-25 cm	Permafrost meadow black|Unchanged ploughed field (30 years)|3	3.000
+37_ONT	Veselovsky 2025	6500	94.123	28.215	93.133	33.455	170	170.000	4.497	Permafrost meadow black	Agrocenosis of perennial herbs	0-10 cm	Permafrost meadow black|Agrocenosis of perennial herbs|1	1.000
+38_ONT	Veselovsky 2025	6500	92.585	26.477	93.180	33.371	153	153.000	4.417	Permafrost meadow black	Agrocenosis of perennial herbs	0-10 cm	Permafrost meadow black|Agrocenosis of perennial herbs|2	2.000
+39_ONT	Veselovsky 2025	6500	93.077	30.308	93.604	37.242	165	165.000	4.472	Permafrost meadow black	Agrocenosis of perennial herbs	0-10 cm	Permafrost meadow black|Agrocenosis of perennial herbs|3	3.000
+40_ONT	Veselovsky 2025	6500	91.708	25.600	92.991	32.335	159	159.000	4.389	Permafrost meadow black	Agrocenosis of perennial herbs	10-25 cm	Permafrost meadow black|Agrocenosis of perennial herbs|1	1.000
+41_ONT	Veselovsky 2025	6500	94.523	30.800	93.396	35.546	167	167.000	4.363	Permafrost meadow black	Agrocenosis of perennial herbs	10-25 cm	Permafrost meadow black|Agrocenosis of perennial herbs|2	2.000
+42_ONT	Veselovsky 2025	6500	94.031	32.046	93.493	37.208	162	162.000	4.281	Permafrost meadow black	Agrocenosis of perennial herbs	10-25 cm	Permafrost meadow black|Agrocenosis of perennial herbs|3	3.000
+43_ONT	Veselovsky 2025	6500	91.308	25.815	93.182	34.226	132	132.000	3.925	Permafrost meadow black	Tselina	0-10 cm	Permafrost meadow black|Tselina|1	1.000
+44_ONT	Veselovsky 2025	6500	92.123	21.185	92.691	27.092	128	128.000	4.250	Permafrost meadow black	Tselina	0-10 cm	Permafrost meadow black|Tselina|2	2.000
+45_ONT	Veselovsky 2025	6500	91.985	18.846	92.535	24.521	121	121.000	4.372	Permafrost meadow black	Tselina	0-10 cm	Permafrost meadow black|Tselina|3	3.000
+46_ONT	Veselovsky 2025	6500	91.400	22.062	92.633	28.018	128	128.000	3.983	Permafrost meadow black	Tselina	10-25 cm	Permafrost meadow black|Tselina|1	1.000
+47_ONT	Veselovsky 2025	6500	91.169	15.046	92.070	19.840	103	103.000	4.051	Permafrost meadow black	Tselina	10-25 cm	Permafrost meadow black|Tselina|2	2.000
+48_ONT	Veselovsky 2025	6500	92.862	16.246	91.965	20.182	102	102.000	3.992	Permafrost meadow black	Tselina	10-25 cm	Permafrost meadow black|Tselina|3	3.000
+49_ONT	Veselovsky 2025	6500	91.369	26.662	93.111	33.578	136	136.000	4.125	Gray	Ploughed field (1 year)	0-10 cm	Gray|Ploughed field (1 year)|1	1.000
+50_ONT	Veselovsky 2025	6500	95.877	51.769	95.994	55.771	127	127.000	3.867	Gray	Ploughed field (1 year)	0-10 cm	Gray|Ploughed field (1 year)|2	2.000
+51_ONT	Veselovsky 2025	6500	92.323	28.477	93.253	35.211	133	133.000	4.118	Gray	Ploughed field (1 year)	0-10 cm	Gray|Ploughed field (1 year)|3	3.000
+52_ONT	Veselovsky 2025	6500	92.708	24.185	92.901	29.037	117	117.000	3.922	Gray	Ploughed field (1 year)	10-25 cm	Gray|Ploughed field (1 year)|1	1.000
+53_ONT	Veselovsky 2025	6500	92.077	25.323	92.901	31.483	133	133.000	4.095	Gray	Ploughed field (1 year)	10-25 cm	Gray|Ploughed field (1 year)|2	2.000
+54_ONT	Veselovsky 2025	6500	93.985	30.292	93.289	35.642	148	148.000	4.218	Gray	Ploughed field (1 year)	10-25 cm	Gray|Ploughed field (1 year)|3	3.000
+55_ONT	Veselovsky 2025	6500	91.831	25.108	92.899	32.157	144	144.000	4.297	Gray	Miscanthus without fertilizer	0-10 cm	Gray|Miscanthus without fertilizer|1	1.000
+56_ONT	Veselovsky 2025	6500	94.892	32.031	93.311	36.242	170	170.000	4.364	Gray	Miscanthus without fertilizer	0-10 cm	Gray|Miscanthus without fertilizer|2	2.000
+57_ONT	Veselovsky 2025	6500	93.646	28.877	93.101	34.987	149	149.000	4.264	Gray	Miscanthus without fertilizer	0-10 cm	Gray|Miscanthus without fertilizer|3	3.000
+58_ONT	Veselovsky 2025	6500	95.754	31.785	93.297	35.121	135	135.000	3.932	Gray	Miscanthus without fertilizer	10-25 cm	Gray|Miscanthus without fertilizer|1	1.000
+59_ONT	Veselovsky 2025	6500	93.154	25.908	92.971	30.824	136	136.000	4.024	Gray	Miscanthus without fertilizer	10-25 cm	Gray|Miscanthus without fertilizer|2	2.000
+60_ONT	Veselovsky 2025	6500	92.846	22.292	92.714	27.797	112	112.000	3.844	Gray	Miscanthus without fertilizer	10-25 cm	Gray|Miscanthus without fertilizer|3	3.000
+61_ONT	Veselovsky 2025	6500	96.031	35.815	93.585	40.060	157	157.000	4.174	Gray	Miscanthus N120	0-10 cm	Gray|Miscanthus N120|1	1.000
+62_ONT	Veselovsky 2025	6500	95.585	43.615	94.651	47.837	195	195.000	4.392	Gray	Miscanthus N120	0-10 cm	Gray|Miscanthus N120|2	2.000
+63_ONT	Veselovsky 2025	6500	96.231	44.677	94.810	48.706	177	177.000	4.268	Gray	Miscanthus N120	0-10 cm	Gray|Miscanthus N120|3	3.000
+64_ONT	Veselovsky 2025	6500	93.169	25.569	92.842	30.044	130	130.000	4.080	Gray	Miscanthus N120	10-25 cm	Gray|Miscanthus N120|1	1.000
+65_ONT	Veselovsky 2025	6500	92.277	25.831	92.941	31.204	122	122.000	3.937	Gray	Miscanthus N120	10-25 cm	Gray|Miscanthus N120|2	2.000
+66_ONT	Veselovsky 2025	6500	95.615	33.892	93.464	37.572	162	162.000	4.135	Gray	Miscanthus N120	10-25 cm	Gray|Miscanthus N120|3	3.000
+barcode01_2025	nosso 2025	5855	94.518	20.683	92.479	25.108	102	102.000	4.061	Floresta	SF1			
+barcode02_2025	nosso 2025	6494	96.058	29.643	93.144	33.130	132	132.000	4.244	Floresta	SF2			
+barcode03_2025	nosso 2025	6500	96.431	28.338	92.812	31.728	141	141.000	4.213	Floresta	SF3			
+barcode04_2025	nosso 2025	6500	96.262	41.538	94.654	45.954	104	104.000	3.680	Jardim	SJ1			
+barcode06_2025	nosso 2025	6500	96.754	40.554	94.425	45.128	162	162.000	4.229	Jardim	SJ3			
+barcode07_2025	nosso 2025	6193	96.674	42.984	94.502	46.491	184	184.000	4.502	Jardim	SJ4			

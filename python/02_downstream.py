@@ -1,4 +1,4 @@
-"""Réplica em Python do guião de R (sgm_25_26.R): metadados, filtragem, profundidade, diversidade alfa e beta,
+"""Análise a jusante em Python: metadados, filtragem, profundidade, diversidade alfa e beta,
 composição taxonómica. Saídas em results/python/{tables,figures}."""
 import sys
 import numpy as np, pandas as pd

@@ -1,4 +1,4 @@
-"""Extensões criativas à análise do guião: sensibilidade a filtros, métricas de distância, testes de hipóteses
+"""Análise complementar: sensibilidade a filtros, métricas de distância, testes de hipóteses
 (PERMANOVA/ANOSIM/PERMDISP), rarefação, efeito de lote 2025 vs 2026, quantidade de DNA, Mantel geográfico,
 taxa diferenciais Floresta vs Jardim e comunidade simulada. Resultados chave em results/python/tables/chave.json."""
 import json, sys, itertools
@@ -23,7 +23,7 @@ def sub(c, bcs):
 
 # =========================================================== X1. sensibilidade ao filtro de abundância
 rows = []
-for name, kw in {"sem filtro": dict(min_abund=1), "≥2 leituras (guião)": dict(min_abund=2), "≥5 leituras": dict(min_abund=5),
+for name, kw in {"sem filtro": dict(min_abund=1), "≥2 leituras (referência)": dict(min_abund=2), "≥5 leituras": dict(min_abund=5),
                  "≥10 leituras": dict(min_abund=10), "≥0,1 % da biblioteca": dict(min_abund=1, min_rel=0.001),
                  "≥1 % da biblioteca": dict(min_abund=1, min_rel=0.01)}.items():
     c = sub(E.filter_counts(raw, **kw), solo_bc)
