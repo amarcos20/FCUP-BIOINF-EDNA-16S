@@ -47,6 +47,7 @@ make paf       # alinhamentos para o varrimento de limiares
 make variante  # downstream completo com leituras aparadas e janela de 1300-1600 pb
 make veselovsky # leituras públicas de Veselovsky et al. 2025 (precisa de veselovsky/Table_S1.xlsx, fora do git)
 make notebook  # notebooks/comparacao.ipynb executado e exportado para HTML (usa o Jupyter do anfitrião: NBBIN=.../bin)
+make html      # article/artigo.html: o artigo numa página única, com figuras e tabelas embutidas
 make clean     # apaga os marcadores, para correr tudo outra vez
 ```
 
@@ -66,6 +67,7 @@ A imagem (`container/edna.def`) instala as versões fixadas em `container/lock.t
 | 10 | `python/13_veselovsky_subamostra.py`, `14_veselovsky.py`, `analysis/veselovsky.R` | Veselovsky et al. 2025: subamostra de 6 500 leituras, análise completa e sorteios de 3 contra 3 (`V1`–`V8`) |
 | 11 | `python/15_notebook.py`, `17_figuras_p_v.py` | caderno `notebooks/comparacao.ipynb` e figuras F8–F10 |
 | 12 | `article/render.py` | artigo em DOCX e PDF |
+| 13 | `python/18_artigo_html.py`, `article/artigo.css` | artigo em página única (`article/artigo.html`) |
 
 `scripts/02_run_variant.sh <nome> [PARAM=valor ...]` corre o wf-16s com outros parâmetros. As tabelas ficam em `results/python/tables/` e as figuras em `results/python/figures/`. `article/assets/` não está no git (logótipo e imagem do modelo da UC).
 

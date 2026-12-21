@@ -31,9 +31,9 @@ fig, ax = plt.subplots(3, 1, figsize=(W, 5.6), sharex=False)
 ax[0].plot(idn.identidade, idn.pct_classificadas, "o-", ms=3, lw=1, color="#08519c", label="% classificadas")
 ax[0].plot(idn.identidade, idn.pct_Pseudomonadota, "s-", ms=3, lw=1, color="#d94801", label="% Pseudomonadota")
 ax[0].plot(idn.identidade, idn.pct_Acidobacteriota, "^-", ms=3, lw=1, color="#6a51a3", label="% Acidobacteriota")
-ax[0].axvline(95, color="k", ls=":", lw=.7); ax[0].set_xlabel("Identidade mínima (%), cobertura 90 %"); ax[0].set_ylabel("%"); ax[0].legend(frameon=False, fontsize=6)
+ax[0].axvline(95, color="k", ls=":", lw=.7); ax[0].set_xlabel("Identidade mínima (%), cobertura 90 %"); ax[0].set_ylabel("%"); ax[0].legend(frameon=False, fontsize=6, loc="lower left")
 sel = P1[P1.opcao.isin(["referência", "aparadas 1300-1600, Q >= 10", "1300-1600", "SILVA 138.2 SSU NR99", "Emu 3.6.2, base NCBI, >= 2 leituras estimadas"])].copy()
-nomes = {"referência": "Referência", "aparadas 1300-1600, Q >= 10": "Aparadas,\n1300–1600 pb, Q ≥ 10", "1300-1600": "Brutas,\n1300–1600 pb", "SILVA 138.2 SSU NR99": "SILVA 138.2", "Emu 3.6.2, base NCBI, >= 2 leituras estimadas": "Emu 3.6.2"}
+nomes = {"referência": "Referência", "aparadas 1300-1600, Q >= 10": "Aparadas\nQ ≥ 10", "1300-1600": "Brutas\n1300–1600", "SILVA 138.2 SSU NR99": "SILVA 138.2", "Emu 3.6.2, base NCBI, >= 2 leituras estimadas": "Emu 3.6.2"}
 sel["n"] = sel.opcao.map(nomes); sel = sel.set_index("n").loc[[nomes[k] for k in nomes if nomes[k] in set(sel.opcao.map(nomes))]]
 x = np.arange(len(sel)); w = .27
 ax[1].bar(x - w, sel.pct_Pseudomonadota, w, color="#d94801", label="Pseudomonadota"); ax[1].bar(x, sel.pct_Acidobacteriota, w, color="#6a51a3", label="Acidobacteriota")

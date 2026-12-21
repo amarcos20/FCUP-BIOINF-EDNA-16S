@@ -327,7 +327,7 @@ BLOCKS = [
           "O caderno *notebooks/comparacao.ipynb* corre a partir dessas tabelas. As leituras de Veselovsky et al. são públicas (PRJNA1190309) e não estão no repositório."),
 
     ("h1", "Material suplementar"),
-    ("table", "Tabela S1. Todos os testes de parâmetros (bibliotecas de solo de 2025), incluindo os que não favorecem a leitura proposta.",
+    ("table", "Suplementar: todos os testes de parâmetros (bibliotecas de solo de 2025), incluindo os que não favorecem a leitura proposta.",
      ["Teste", "Classif. (%)", "R²", "p exato", "Pseudom. (%)", "Acidob. (%)"],
      [[f"{r.grupo}: {r.opcao}", pt(r.pct_classificadas, 1), "–" if pd.isna(r.R2) else pt(r.R2), "–" if pd.isna(r.p_exato) else pt(r.p_exato, 1),
        "–" if pd.isna(r.pct_Pseudomonadota) else pt(r.pct_Pseudomonadota, 1), "–" if pd.isna(r.pct_Acidobacteriota) else pt(r.pct_Acidobacteriota, 1)] for r in P1.itertuples()],

@@ -2,6 +2,11 @@
 #   make upstream   base de dados + wf-16s (no sistema anfitrião: o Nextflow já lança os seus contentores)
 #   make paf        alinhamentos para o varrimento de limiares (usa a imagem do wf-16s)
 #   make lock       volta a resolver as versões de container/environment.yml
+#   make variante   downstream completo com leituras aparadas e janela de 1300-1600 pb
+#   make veselovsky leituras públicas de Veselovsky et al. 2025 (precisa de veselovsky/Table_S1.xlsx)
+#   make notebook   notebooks/comparacao.ipynb executado e exportado para HTML (Jupyter do anfitrião)
+#   make html       article/artigo.html, o artigo numa página única (DOCX e PDF saem do alvo article)
+#   make all        tudo o que vem a seguir ao wf-16s: análise, estatística, figuras, artigo e página HTML
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DELETE_ON_ERROR:
@@ -17,9 +22,9 @@ T     := results/python/tables
 DADOS := $(COURSE)/metadados_25.csv $(COURSE)/metadados_26.xlsx $(COURSE)/epi2me_results/abundance_table_genus_25_26.tsv
 PAF   := results/python/paf
 
-.PHONY: all image lock upstream paf sets variante veselovsky notebook analysis article clean
+.PHONY: all image lock upstream paf sets p1 variante veselovsky notebook analysis article html clean
 
-all: article
+all: article html
 
 image: $(SIF)
 $(SIF): container/edna.def container/lock.txt
@@ -131,6 +136,12 @@ $(S)/notebook: python/15_notebook.py $(S)/p1 $(S)/variante $(S)/veselovsky
 	touch $@
 
 $(S)/article: article/render.py article/content.py $(S)/figures $(S)/variante $(S)/p1 $(S)/figuras_pv
+	$(RUN) python $<
+	touch $@
+
+# Artigo numa página única (figuras embutidas), a partir do mesmo content.py
+html: $(S)/html
+$(S)/html: python/18_artigo_html.py article/content.py article/artigo.css $(S)/article
 	$(RUN) python $<
 	touch $@
 
