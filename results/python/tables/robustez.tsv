@@ -3,9 +3,9 @@ definição de identidade	com indels, 80 %	bray	6	0.437059004393185	3.1055404229
 definição de identidade	com indels, 85 %	bray	6	0.443922138530208	3.19323727333333	0.1	0.0695636183828832	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
 definição de identidade	com indels, 90 %	bray	6	0.469272059399716	3.53681819629803	0.1	0.053782823696646	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
 definição de identidade	com indels, 95 %	bray	6	0.474983250050537	3.61880454363605	0.1	0.0143900343482817	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
-distância	parâmetros da aula	aitchison	6	0.349751856683121	2.15149776452452	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
-distância	parâmetros da aula	hellinger	6	0.444052348984056	3.19492202672386	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
-distância	parâmetros da aula	jaccard	6	0.316669144637859	1.85367976378023	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+distância	parâmetros de referência	aitchison	6	0.349751856683121	2.15149776452452	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+distância	parâmetros de referência	hellinger	6	0.444052348984056	3.19492202672386	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+distância	parâmetros de referência	jaccard	6	0.316669144637859	1.85367976378023	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
 filtro de abundância	≥0,1 % da biblioteca	bray	6	0.476457031143794	3.64025158954741	0.1	0.0990711553491108	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
 filtro de abundância	≥1 % da biblioteca	bray	6	0.554092085597868	4.97046199631408	0.1	0.16955942373614	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
 filtro de abundância	≥10 leituras	bray	6	0.504776905655371	4.07716773647954	0.1	-0.0948147940596589	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
@@ -51,4 +51,4 @@ nível taxonómico	Ordem	aitchison	6	0.426975540036185	2.98050481170139	0.1	-0.0
 nível taxonómico	Ordem	bray	6	0.546917343978843	4.82841121116147	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 nível taxonómico	Ordem	hellinger	6	0.485665676778424	3.77704271211314	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 nível taxonómico	Ordem	jaccard	6	0.381170836813023	2.46381948032306	0.1	-0.0349964635521727	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
-referencia	parâmetros da aula	bray	6	0.475540571745004	3.62690073721998	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+referencia	parâmetros de referência	bray	6	0.475540571745004	3.62690073721998	0.1	0.0235138059235043	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
