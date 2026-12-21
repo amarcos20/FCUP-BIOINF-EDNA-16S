@@ -19,6 +19,11 @@ QC = pd.read_csv(T.parent / "fastq_qc.tsv", sep="\t").set_index("amostra")
 XA = pd.read_csv(T / "X4_alfa_sem_filtro.tsv", sep="\t", index_col=0)
 XA = XA[XA.Leituras >= 100].sort_values(["Ano", "Solo", "Biblioteca"])
 SIMPER = pd.read_csv(T / "X7_simper_top15.tsv", sep="\t")
+P1 = pd.read_csv(T / "P1_parametros.tsv", sep="\t")
+V0 = pd.read_csv(T / "V0_amostras.tsv", sep="\t")
+V2 = pd.read_csv(T / "V2_resumo.tsv", sep="\t")
+V3 = pd.read_csv(T / "V3_bibliotecas.tsv", sep="\t")
+V5 = pd.read_csv(T / "V5_completo.tsv", sep="\t")
 
 
 STRESS = json.load(open(T / "nmds_vegan.json"))["stress"]
@@ -47,128 +52,149 @@ def sw(i, c, lmin=800, lmax=2000, defn="ident"):
 
 
 TITLE = ("Microbiomas do solo do Jardim Botânico do Porto por sequenciação nanopore do gene 16S completo: "
-         "réplica em Python e sensibilidade dos parâmetros")
+         "efeito dos parâmetros de análise")
 TITLE_LINE = f"**{TITLE}**"
 # Os números de estudante ficam num ficheiro local, fora do git (article/autores.local.txt, uma linha).
 _local = Path(__file__).with_name("autores.local.txt")
 AUTHORS = _local.read_text(encoding="utf-8").strip() if _local.exists() else "Marcos, Afonso; Afonso, Pedro"
 SHORT_AUTHORS = "Marcos & Afonso"
 AFFILIATIONS = ["^a^Departamento de Biologia, Faculdade de Ciências da Universidade do Porto (FCUP), Rua do Campo Alegre 1021 1055, 4169-007 Porto, Portugal"]
-KEYWORDS = "16S rRNA; nanopore; microbioma do solo; EPI2ME wf-16s; PERMANOVA; reprodutibilidade"
+KEYWORDS = "16S rRNA; nanopore; microbioma do solo; parâmetros de análise; PERMANOVA; subamostragem"
 
 # ---- números usados no texto
 n25 = K["n_2025"]
 pm = K["permanova_solo_2025_bray_genero"]
 pm_all = K["permanova_solo_sem_pseudorep"]
 pm_ano = K["permanova_ano_sem_pseudorep"]
-b95 = sw(95, 90)
-b90 = sw(90, 70)
-b85 = sw(85, 70)
-b80 = sw(80, 50)
-b99 = sw(99, 90)
+b95, b90, b85, b99 = sw(95, 90), sw(90, 70), sw(85, 70), sw(99, 90)
 v_corr = VAL.Spearman_generos.mean()
 unc = DEP[(DEP.Ano == 2025) & DEP.Solo.isin(["Floresta", "Jardim"])].Nao_classificadas_pct
 b95_estrita = sw(95, 90, defn="ident_estrita")
 j_ref = sw(95, 90)
 
+ref = P1[P1.grupo == "referência"].iloc[0]
+a80 = P1[P1.opcao == "identidade 80 %, cobertura 90 %"].iloc[0]
+silva = P1[P1.base == "silva"].iloc[0]
+emu = P1[P1.opcao.str.contains("estimadas")].iloc[0]
+bruta1316 = P1[P1.opcao == "1300-1600"].iloc[0]
+apar = P1[P1.grupo.isin(["janela, leituras aparadas"])]
+com_stat = P1.dropna(subset=["R2"])
+n_best = int(com_stat.melhor_particao.astype(bool).sum())
+filo_min, filo_max = com_stat.pct_Pseudomonadota.min(), com_stat.pct_Pseudomonadota.max()
+
+# Veselovsky
+ves_solo, ves_solo_u = V5.iloc[0], V5.iloc[2]
+ves_disp = V5.iloc[3]
+ves_sh = V5[V5.analise.str.startswith("alfa Shannon")].iloc[0]
+ves_ri = V5[V5.analise.str.startswith("alfa Riqueza")].iloc[0]
+V2a = V2[(V2.n == 3) & (V2.modo == "todas as profundidades")]
+V2e, V2d = V2a[V2a.tipo == "entre solos"], V2a[V2a.tipo == "dentro do solo"]
+V20 = V2[(V2.n == 3) & (V2.modo == "0-10 cm")]
+V20e, V20d = V20[V20.tipo == "entre solos"], V20[V20.tipo == "dentro do solo"]
+nossa = V2.dropna(subset=["nossa_R2"]).iloc[0]
+vm = V3[V3.conjunto == "Veselovsky 2025"].mean(numeric_only=True)
+nm = V3[V3.conjunto == "nosso 2025"].mean(numeric_only=True)
+n_ves = len(V0)
+dep26 = DEP[(DEP.Ano == 2026) & DEP.Total.notna()]
+pobres26 = int((dep26.Retidas < 100).sum())
+
 ABSTRACT = (
-    "Reanalisámos em Python e R leituras nanopore do gene 16S completo de solo do Jardim Botânico do Porto (2025 e 2026), a partir do workflow EPI2ME wf-16s. "
-    f"Com identidade mínima de 95 %, {pt(unc.min(), 0)}–{pt(unc.max(), 0)} % das leituras de solo ficam sem género; a fração classificada vai de {pt(b95.pct_classificadas, 0)} % (95 %) a {pt(b85.pct_classificadas, 0)} % (85 %). "
-    "A comunidade simulada tem identidade modal de 98 % e o solo 91–93 %, sugerindo divergência da referência. "
-    "As leituras brutas medem cerca de 1,6 kb com os adaptadores e uma janela estreita descarta muitas delas. "
-    f"Floresta e Jardim separam-se (PERMANOVA, R² = {pt(pm['R2'])}), mas com três réplicas por grupo o menor p possível é 0,1; "
-    f"com nove amostras independentes, p = {pt(pm_all['p'], 3)}. Em {ROB_SEP[1]} cenários, essa separação mantém-se em {ROB_SEP[0]} e o sentido da diferença de Shannon em {ROB_SHAN[0]}. "
-    "Seis de dez bibliotecas de 2026 ficaram com menos de 100 leituras."
+    "Analisámos leituras nanopore do 16S completo de solos do Jardim Botânico do Porto (2025 e 2026) e testámos o efeito dos parâmetros. "
+    f"Com identidade mínima de 95 %, {pt(ref.pct_classificadas, 0)} % das leituras de solo recebem género; com 80 %, {pt(a80.pct_classificadas, 0)} %. "
+    f"O peso dos filos depende desse limiar: Pseudomonadota vale {pt(ref.pct_Pseudomonadota, 0)} % a 95 % e {pt(emu.pct_Pseudomonadota, 0)}–{pt(a80.pct_Pseudomonadota, 0)} % com 80 % de identidade, SILVA ou Emu. "
+    "Aparar as leituras e mudar a janela não altera as conclusões. "
+    f"Floresta e Jardim separam-se (PERMANOVA, R² = {pt(pm['R2'])}), mas com três amostras por grupo o menor p possível é 0,1. "
+    f"Reprocessámos leituras públicas de três solos (Veselovsky et al., 2025): em sorteios de três amostras contra três, a divisão verdadeira é a melhor em {pt(V2e.pct_melhor_particao.min(), 1)}–100 % dos sorteios e o R² mediano é parecido com o nosso. "
+    f"{pobres26} de {len(dep26)} bibliotecas de 2026 têm menos de 100 leituras retidas."
 )
+assert V0.solo.nunique() == 3
 assert len(ABSTRACT.split()) <= 150, len(ABSTRACT.split())
+
+
+def lin_sorteios(d):
+    return [[r.comparacao.replace(" (divisão arbitrária)", ""), int(r.sorteios), pt(r.pct_melhor_particao, 1), pt(r.R2_mediana), f"{pt(r.R2_p25)}–{pt(r.R2_p75)}",
+             pt(r.omega2_mediana), pt(r.pct_sorteios_R2_ge_nossa, 0) if r.tipo == "entre solos" else "–"] for r in d.itertuples()]
+
 
 BLOCKS = [
     ("h1", "Introdução"),
-    ("p", "O solo é um dos ambientes microbianos mais diversos e menos caracterizados.^1^ A sequenciação de amplicões do gene 16S rRNA "
-          "em plataformas de leituras longas permite cobrir o gene completo (~1,5 kb) e melhorar a resolução taxonómica em relação "
-          "a regiões curtas,^2,3^ à custa de uma taxa de erro por leitura mais elevada. O workflow EPI2ME wf-16s^4^ alinha as leituras "
-          "a uma base de dados de referência com o minimap2^5^ e atribui a taxonomia do NCBI,^6^ mas o resultado depende de limiares "
-          "(comprimento, identidade, cobertura) cuja influência raramente é quantificada."),
-    ("p", "Na unidade curricular de Sequenciação de Genomas e Metagenomas, as turmas de 2025 e de 2026 amostraram solo de floresta e de jardim "
-          "no Jardim Botânico do Porto e sequenciaram o 16S por nanopore. A análise de referência da aula usa R (vegan).^7^ "
-          "Neste trabalho (i) repetimos toda a análise a jusante em Python, (ii) corremos o upstream na linha de comandos, e "
-          "(iii) fizemos um varrimento sistemático dos parâmetros e dos filtros, para perceber o que é robusto e o que depende de escolhas, "
-          "e (iv) avaliámos criticamente o desenho experimental (réplicas, profundidade, pseudo-replicação)."),
+    ("p", "O solo é um dos ambientes microbianos mais diversos e menos caracterizados.^1^ A sequenciação do gene 16S rRNA completo (~1,5 kb) por nanopore "
+          "melhora a resolução taxonómica em relação a regiões curtas,^2,3^ à custa de mais erros por leitura. O workflow EPI2ME wf-16s^4^ alinha as leituras "
+          "a uma base de referência com o minimap2^5^ e atribui a taxonomia do NCBI.^6^ O resultado depende de limiares (comprimento, identidade, cobertura) "
+          "cuja influência raramente é medida."),
+    ("p", "Analisámos o 16S completo de solos de floresta e de jardim do Jardim Botânico do Porto, sequenciados em 2025 e 2026. "
+          "Perguntámos (i) se os dois solos têm comunidades diferentes, (ii) quanto essa resposta e o perfil taxonómico dependem dos parâmetros de análise "
+          "(janela de comprimento, aparagem, identidade, cobertura, filtro de abundância, base de dados e classificador) e (iii) como a nossa separação se compara com a de um conjunto público, "
+          "o de Veselovsky et al. (2025), reprocessado com os mesmos parâmetros."),
 
     ("h1", "Material e Métodos"),
-    ("h2", "Dados e metadados"),
-    ("p", "Usámos as leituras FASTQ de 2025 (sete amostras de solo, três de floresta, SF1–SF3, e quatro de jardim, SJ1–SJ4, mais uma comunidade simulada) "
+    ("h2", "Dados"),
+    ("p", "As turmas de 2025 e de 2026 da unidade curricular de Sequenciação de Genomas e Metagenomas colheram o solo e sequenciaram as bibliotecas. "
+          "Usámos as leituras FASTQ de 2025 (sete amostras de solo, três de floresta, SF1–SF3, e quatro de jardim, SJ1–SJ4, mais uma comunidade simulada) "
           "e de 2026 (cinco solos, SJ4, SJ5, SF4, SF5 e SF6, preparados com 10 e 20 ng de DNA na PCR, 10 bibliotecas). "
-          "A amostra SJ2 de 2025 não tem leituras na pasta de dados. As coordenadas de 2026 chegam em formatos mistos (graus decimais, "
-          "graus-minutos-segundos, vírgula decimal) e foram uniformizadas por uma função equivalente à do guião de R. "
-          "Os ficheiros de leituras de 2025 incluem barcodes extra (18–20) com 1–2 leituras, que tratámos como ruído. "
-          "Testámos ainda a janela de comprimento 1000–1500 pb: deixa passar 4–11 % das leituras de 2025 e nela os solos não se separam (R² = 0,27; p exato = 0,2)."),
-    ("p", "O DNA do solo foi extraído com o **DNeasy PowerSoil Pro Kit** (Qiagen). A concentração foi quantificada com o **Qubit 1X dsDNA HS Assay Kit** (Thermo Fisher Scientific). "
+          "A amostra SJ2 de 2025 não tem leituras na pasta de dados, por isso a comparação de 2025 usa seis bibliotecas de solo. "
+          "As coordenadas de 2026 chegam em formatos mistos e foram uniformizadas. Os barcodes 18–20 de 2025 têm 1–2 leituras e tratámo-los como ruído."),
+    ("p", "O DNA do solo foi extraído com o **DNeasy PowerSoil Pro Kit** (Qiagen) e quantificado com o **Qubit 1X dsDNA HS Assay Kit** (Thermo Fisher Scientific). "
           "As bibliotecas foram preparadas com o **Rapid Sequencing DNA - 16S Barcoding Kit 24 V14** da Oxford Nanopore Technologies (**SQK-16S114.24**) "
           "e sequenciadas em plataforma MinION/GridION."),
     ("fig", "article/assets/F0_fluxo_trabalho.png",
      "Fluxo experimental e bioinformático. Do solo à extração, quantificação, barcoding e sequenciação Nanopore; as leituras passam pelo wf-16s e a contagem resultante é analisada em Python e R."),
-    ("h2", "Controlo de qualidade das leituras"),
-    ("p", "Contámos leituras, comprimentos e qualidade média (média na escala de probabilidade de erro) por barcode diretamente nos FASTQ (script *01_fastq_qc.py*)."),
-    ("h2", "Upstream"),
-    ("p", "O wf-16s v1.6.1 foi executado com Nextflow e Apptainer,^8^ com o classificador minimap2, a base NCBI 16S/18S do EPI2ME (30 345 sequências), "
-          "comprimento 800–2000 pb, identidade ≥ 95 %, cobertura da referência ≥ 90 % e nível taxonómico de género (parâmetros do repositório, *config/params.sh*). "
-          "Para varrer os limiares sem repetir o alinhamento, alinhámos todas as leituras uma vez com o minimap2 2.28 (*-cx map-ont*, só alinhamento primário), "
-          "guardámos os PAF e reatribuímos géneros em Python para identidades de 80 a 99 %, coberturas de 50, 70 e 90 % e várias janelas de comprimento. "
-          f"A corrida limpa do wf-16s reproduz a tabela de contagens da aula nas 21 colunas, e a reclassificação em Python reproduz o wf-16s (correlação de Spearman média entre as contagens por género: {pt(v_corr)}; diferença de 0,1–0,5 % nas leituras classificadas). "
-          "Num ponto fora dos parâmetros por omissão (identidade 90 %, cobertura 70 %) o wf-16s classificou 76,6 % das leituras de solo de 2025 e a reclassificação 76,5 %. "
-          "A identidade do wf-16s só reproduz estas contagens se não contar os indels (correspondências sobre correspondências mais substituições)."),
-    ("h2", "Análise a jusante em Python e R"),
-    ("p", "Replicámos o guião de R com pandas, NumPy e SciPy:^9,10^ filtro de abundância (> 1 leitura por género e biblioteca) "
-          "e remoção de leituras não classificadas; riqueza e índice de Shannon; distância de Bray-Curtis^11^ sobre abundâncias relativas e NMDS^12^ "
-          "(*metaMDS* do vegan^7^); composição por filo e género. As funções estatísticas em Python estão no módulo *edna.py*, incluindo "
-          "PERMANOVA,^13^ PERMDISP,^14^ ANOSIM,^15^ teste de Mantel,^16^ SIMPER e correção de Benjamini-Hochberg,^17^ com permutações de rótulos (4 999–9 999). As estatísticas (R², F e R) da PERMANOVA, do ANOSIM e do PERMDISP foram confirmadas contra o vegan.^7^"),
-    ("h2", "Extensões"),
-    ("p", "Acrescentámos: índices de Pielou, Simpson, Chao1^18^ e cobertura de Good,^19^ calculados nas contagens sem filtro (com filtro de singletons, Chao1 e a cobertura de Good perdem significado); "
-          "rarefação a 130 leituras;^20^ quatro distâncias (Bray-Curtis, Jaccard, Hellinger e Aitchison^21^) em cinco níveis taxonómicos; "
-          "sensibilidade ao filtro de abundância (sem filtro a 1 % da biblioteca); teste de Mantel entre a distância geográfica (fórmula de haversine) e Bray-Curtis; "
-          "taxa diferenciais por CLR e teste de Mann-Whitney;^22^ e análise do efeito do ano e da quantidade de DNA. "
-          "Para tratar a pseudo-replicação (as duas bibliotecas de uma mesma amostra são réplicas técnicas), repetimos a PERMANOVA com uma biblioteca por amostra (a de maior profundidade)."),
-    ("h2", "Robustez das conclusões"),
-    ("p", f"Para saber que conclusões dependem das escolhas de análise, repetimo-las em {ROB_SEP[1]} cenários alternativos aos parâmetros da aula (distância, nível taxonómico, filtro de abundância, identidade e cobertura, "
-          "janela de comprimento e definição de identidade), nas seis bibliotecas de solo de 2025. A separação conta como mantida quando a divisão Floresta/Jardim é a de maior pseudo-F entre todas as partições (p exato = 0,1); "
-          "a diferença de Shannon, quando tem o mesmo sinal que com os parâmetros da aula; o filo dominante, quando é o mesmo nos dois solos."),
+    ("h2", "Parâmetros de referência"),
+    ("p", "O wf-16s v1.6.1 foi executado com Nextflow e Apptainer,^8^ com minimap2, a base NCBI 16S/18S do EPI2ME (30 345 sequências), "
+          "leituras brutas de 800–2000 pb, identidade ≥ 95 %, cobertura da referência ≥ 90 % e nível de género. "
+          "Chamamos a este conjunto parâmetros de referência. Contámos como género só o que tem pelo menos 2 leituras numa biblioteca. "
+          "Identidade é o número de correspondências sobre correspondências mais substituições; os indels não contam, como no wf-16s."),
+    ("h2", "Efeito dos parâmetros"),
+    ("p", "Alinhámos as leituras uma vez com o minimap2 2.28 (*-cx map-ont*, só alinhamento primário) e reatribuímos os géneros em Python a partir dos alinhamentos (PAF). "
+          f"Esta reclassificação reproduz o wf-16s (correlação de Spearman média entre as contagens por género: {pt(v_corr)}; diferença de 0,1–0,5 % nas leituras classificadas). "
+          "Variámos um parâmetro de cada vez nas seis bibliotecas de solo de 2025: identidade (80–99 %), cobertura (50–90 %), definição de identidade (com indels), janela de comprimento, "
+          "filtro de abundância, base de dados (SILVA 138.2 SSU NR99^24^) e classificador (Emu 3.6.2,^25^ que atribui cada leitura às espécies por máxima verosimilhança, sem limiar de identidade). "
+          "Aparámos também os adaptadores e barcodes com o Porechop^27^ e filtrámos por qualidade (Q ≥ 10) com o Chopper.^26^ "
+          "A tabela de todos os testes está no material suplementar. Em todos os testes com estatística medimos o R² da PERMANOVA e se a divisão Floresta/Jardim é a melhor das 10 partições possíveis. "
+          "O denominador das percentagens é o número de leituras brutas."),
+    ("h2", "Análise a jusante"),
+    ("p", "Calculámos riqueza e índice de Shannon, distância de Bray-Curtis^11^ sobre abundâncias relativas, NMDS^12^ (*metaMDS* do vegan^7^) e composição por filo e género, "
+          "com pandas, NumPy e SciPy.^9,10^ Os testes estão no módulo *edna.py*: PERMANOVA,^13^ PERMDISP,^14^ ANOSIM,^15^ teste de Mantel,^16^ SIMPER e correção de Benjamini-Hochberg,^17^ "
+          "com 4 999–9 999 permutações. Confirmámos as estatísticas da PERMANOVA, do ANOSIM e do PERMDISP contra o vegan.^7^ "
+          "Acrescentámos índices de Pielou, Simpson, Chao1^18^ e cobertura de Good,^19^ rarefação a 130 leituras,^20^ quatro distâncias (Bray-Curtis, Jaccard, Hellinger, Aitchison^21^) em cinco níveis taxonómicos, "
+          "taxa diferenciais por CLR com Mann-Whitney^22^ e o efeito do ano e da quantidade de DNA. "
+          "As duas bibliotecas de uma mesma amostra são réplicas técnicas; para evitar pseudo-replicação, repetimos a PERMANOVA com uma biblioteca por amostra (a de maior profundidade)."),
+    ("h2", "Conjunto público de Veselovsky et al. (2025)"),
+    ("p", f"Reprocessámos as leituras públicas de Veselovsky et al. (2025)^23^ (BioProject PRJNA1190309): {n_ves} bibliotecas de {V0.solo.nunique()} tipos de solo. "
+          "Cada biblioteca foi subamostrada a 6 500 leituras brutas, com semente fixa, e o mesmo foi feito às nossas seis bibliotecas de 2025. "
+          "A unidade independente é a parcela (solo, variante e réplica): as duas profundidades da mesma réplica contam como uma só. "
+          "Analisámos o conjunto completo (alfa, NMDS, PERMANOVA, PERMDISP, composição). Para comparar com o nosso desenho, sorteámos 3 amostras independentes contra 3 para cada par de solos "
+          "(1 000 sorteios, ou todas as combinações quando há menos), nunca com duas bibliotecas da mesma parcela, e repetimos com 4, 5 e 6 por grupo. "
+          "Em cada sorteio medimos o R², o ómega-quadrado (R² corrigido do viés do número de amostras) e se a divisão verdadeira é a melhor das partições possíveis (10 com 3 contra 3). "
+          "Como controlo, dividimos de forma arbitrária amostras do mesmo solo: o acaso dá 10 %. Os sorteios foram feitos com todas as profundidades e só com a camada superficial (0–10 cm). "
+          "Não juntámos os dados de Veselovsky com os nossos em nenhuma análise."),
     ("h2", "Reprodutibilidade"),
-    ("p", "A análise que se segue ao wf-16s corre com um só comando (*make*) dentro de uma imagem Apptainer com versões fixadas (Python 3.14, R 4.5 e vegan 2.7-5). O upstream corre fora dessa imagem, com o Nextflow."),
+    ("p", "Tudo o que se segue ao wf-16s corre com um só comando (*make*) numa imagem Apptainer com versões fixadas (Python 3.14, R 4.5 e vegan 2.7-5). O wf-16s corre fora dessa imagem, com o Nextflow."),
 
     ("h1", "Resultados"),
-    ("h2", "As leituras de 16S completo medem cerca de 1,6 kb"),
-    ("p", f"As leituras de 2025 concentram-se num pico estreito (mediana {pt(QC.loc['barcode01_2025','len_mediana'], 0)} pb), compatível com o gene completo mais as sequências adaptadoras (Fig. 2). "
-          f"Em 2026 há, além do pico, uma cauda de leituras mais curtas (300–1500 pb). A janela 800–2000 pb deixa passar 93–97 % das leituras de cada biblioteca de 2025. "
-          f"O upstream classifica {pt(j_ref.pct_classificadas, 1)} % das leituras de solo de 2025 com esta janela."),
+    ("h2", "As leituras medem cerca de 1,6 kb e a janela de comprimento quase não conta"),
+    ("p", f"As leituras de 2025 têm mediana de {pt(QC.loc['barcode01_2025','len_mediana'], 0)} pb, compatível com o gene completo mais os adaptadores (Fig. 1). "
+          f"A janela 800–2000 pb deixa passar 93–97 % das leituras de cada biblioteca de 2025 e classifica {pt(j_ref.pct_classificadas, 1)} % das leituras de solo. "
+          f"Estreitar a janela para 1300–1600 pb em leituras brutas reduz a fração classificada para {pt(bruta1316.pct_classificadas, 0)} %, porque só passam cerca de 61 % das leituras, e o R² passa a {pt(bruta1316.R2)}. "
+          f"Depois de remover adaptadores e barcodes e de filtrar por qualidade, a janela deixa de importar: R² entre {pt(apar.R2.min(), 3)} e {pt(apar.R2.max(), 3)}, fração classificada de {pt(apar.pct_classificadas.min(), 1)} a {pt(apar.pct_classificadas.max(), 1)} %. "
+          "Repetimos todo o downstream com leituras aparadas e janela de 1300–1600 pb: nenhuma das 13 conclusões que comparámos muda."),
     ("fig", "results/python/figures/artigo/F1_comprimentos.png",
-     "Comprimento das leituras. Em cima: distribuição por ano (as linhas marcam as duas janelas de comprimento). Em baixo: percentagem de leituras que passam em cada janela."),
-    ("h2", "Seis de dez bibliotecas de 2026 ficaram praticamente vazias"),
-    ("p", f"Em 2025 cada biblioteca de solo tem 5 900–7 900 leituras. Em 2026, seis das dez bibliotecas têm 60 leituras ou menos (cinco têm 10 ou menos) e só duas de cada quantidade de DNA "
-          f"(10 e 20 ng) ficaram acima de 100 leituras classificadas (Fig. 3, Tab. 1). A falha não se explica pela concentração nem pela pureza do DNA extraído "
-          f"(correlação de Spearman com o máximo de leituras: concentração ρ = {pt(K['dna_vs_leituras_spearman']['DNA_ng_ul'][0])}, A260/230 ρ = {pt(K['dna_vs_leituras_spearman']['A260_230'][0])}, "
-          f"n = 5); a amostra SF5, com A260/230 de 0,83, falhou em ambas as quantidades, mas a SJ4, com 0,77, foi a que mais leituras deu. "
-          f"Isto sugere um problema na preparação ou na quantificação da biblioteca (por exemplo, agrupamento desigual dos barcodes), não no extrato, mas os dados não permitem confirmá-lo."),
-    ("fig", "results/python/figures/artigo/F2_profundidade.png",
-     "Leituras por biblioteca: total e classificadas ao nível do género (abundância ≥ 2). Escala symlog."),
-    ("table", "Bibliotecas de 2026: qualidade do DNA e leituras obtidas.",
-     ["Amostra", "Solo", "ng/µl", "A260/230", "Leituras 10 ng", "Leituras 20 ng"],
-     [[r.Amostra, r.Solo, f"{r.DNA_ng_ul:.1f}".replace(".", ","), f"{r.A260_230:.2f}".replace(".", ","), int(r.Leituras_10ng), int(r.Leituras_20ng)] for r in X10.itertuples()],
-     "Leituras totais depois do wf-16s (inclui não classificadas). Concentração e razões de absorvância da folha de metadados.",
-     [1.4, 1.6, 1.2, 1.4, 1.8, 1.8], 6.2),
-    ("h2", "A identidade mínima define o perfil"),
-    ("p", f"Com os parâmetros do guião (identidade ≥ 95 %, cobertura ≥ 90 %), {pt(unc.min(), 0)}–{pt(unc.max(), 0)} % das leituras de solo de 2025 ficam sem género, "
-          f"contra 13 % na comunidade simulada. A fração classificada sobe de {pt(b95.pct_classificadas, 0)} % (95 %) para {pt(b90.pct_classificadas, 0)} % com 90 % de identidade "
-          f"(cobertura 70 %) e para {pt(b85.pct_classificadas, 0)} % com 85 %, e cai para {pt(b99.pct_classificadas, 0)} % a 99 % (Fig. 4, Tab. 2). "
-          f"A riqueza média em géneros passa de {pt(b95.riqueza_media, 0)} (95 %) para {pt(b85.riqueza_media, 0)} (85 %), mas o R² do solo na PERMANOVA mantém-se numa gama estreita "
-          f"({pt(SW[(SW.len_min==800)&(SW.len_max==2000)].R2_solo.min())}–{pt(SW[(SW.len_min==800)&(SW.len_max==2000)].R2_solo.max())}). "
-          "A leitura é que os limiares mudam muito a riqueza e pouco a separação entre solos, e que identidades baixas aumentam a classificação mas arriscam atribuições erradas, "
-          "o que a base de referência (que inclui 18S) e a divergência típica de géneros de solo não cultivados tornam difícil de separar."),
+     "Comprimento das leituras. Em cima: distribuição por ano (as linhas marcam as janelas de comprimento). Em baixo: percentagem de leituras que passam em cada janela."),
+    ("h2", "A identidade mínima, a base e o classificador definem o perfil taxonómico"),
+    ("p", f"Com identidade mínima de 95 %, {pt(unc.min(), 0)}–{pt(unc.max(), 0)} % das leituras de solo de 2025 ficam sem género, contra 13 % na comunidade simulada. "
+          f"A fração classificada sobe de {pt(b95.pct_classificadas, 0)} % (95 %) para {pt(b90.pct_classificadas, 0)} % (90 %, cobertura 70 %) e {pt(b85.pct_classificadas, 0)} % (85 %), e cai para {pt(b99.pct_classificadas, 0)} % a 99 % (Fig. 2, Tab. 1). "
+          f"A riqueza média passa de {pt(b95.riqueza_media, 0)} para {pt(b85.riqueza_media, 0)} géneros por biblioteca. "
+          f"A definição de identidade com indels baixa a fração classificada a 95 % de {pt(b95.pct_classificadas, 0)} para {pt(b95_estrita.pct_classificadas, 0)} %."),
+    ("p", f"O peso dos filos acompanha o limiar. Pseudomonadota vale {pt(ref.pct_Pseudomonadota, 0)} % na referência, {pt(a80.pct_Pseudomonadota, 0)} % com identidade 80 %, {pt(silva.pct_Pseudomonadota, 0)} % com a SILVA e {pt(emu.pct_Pseudomonadota, 0)} % com o Emu. "
+          f"Acidobacteriota vai de {pt(ref.pct_Acidobacteriota, 1)} % para {pt(silva.pct_Acidobacteriota, 1)} % (SILVA) e {pt(emu.pct_Acidobacteriota, 1)} % (Emu) (Fig. 3). "
+          f"Pseudomonadota é o filo dominante nos dois solos em todos os testes com estatística, mas a sua parte varia entre {pt(filo_min, 0)} % e {pt(filo_max, 0)} %."),
     ("fig", "results/python/figures/artigo/F3_varrimento.png",
-     "Efeito da identidade mínima e da cobertura da referência (janela 800–2000 pb, bibliotecas de solo de 2025). A linha tracejada marca o limiar do guião (95 %)."),
+     "Efeito da identidade mínima e da cobertura da referência (janela 800–2000 pb, bibliotecas de solo de 2025). A linha tracejada marca o limiar de referência (95 %)."),
+    ("fig", "results/python/figures/artigo/F8_parametros.png",
+     "Em cima: identidade mínima, % classificadas e peso de dois filos (cobertura 90 %). Ao meio: o mesmo para janela e aparagem, SILVA e Emu. Em baixo: R² do solo em cada teste (linha: referência)."),
     ("table", "Varrimento dos parâmetros do upstream (bibliotecas de solo de 2025).",
      ["Identidade", "Cob.", "Janela (pb)", "Classif. (%)", "Gén.", "Riq.", "R² solo"],
-     [[f"{int(r.identidade)} %" + (" (estrita)" if r.definicao == "ident_estrita" else ""), f"{int(r.cobertura)} %",
+     [[f"{int(r.identidade)} %" + (" (com indels)" if r.definicao == "ident_estrita" else ""), f"{int(r.cobertura)} %",
        f"{int(r.len_min)}–{'∞' if r.len_max == float('inf') else int(r.len_max)}",
        pt(r.pct_classificadas, 1), int(r.generos_total), pt(r.riqueza_media, 0), pt(r.R2_solo)] for r in SW.itertuples()
       if (r.definicao == "ident" and r.cobertura == 90 and r.len_min == 800 and r.identidade in (80, 85, 90, 95, 97, 99))
@@ -176,19 +202,29 @@ BLOCKS = [
       or (r.definicao == "ident_estrita" and r.identidade in (85, 95))],
      "Gén.: géneros com pelo menos 2 leituras numa biblioteca; Riq.: riqueza média por biblioteca. R² do solo: PERMANOVA (Bray-Curtis, 999 permutações).",
      [1.7, 0.9, 1.5, 1.3, 1.1, 1.1, 1.0], 5.8),
-    ("h2", "Floresta e Jardim: separação sugestiva, mas com poder mínimo"),
-    ("p", f"Em 2025, a riqueza e o índice de Shannon não diferem entre floresta e jardim (riqueza {X3.iloc[0].Floresta.replace('.', ',')} vs {X3.iloc[0].Jardim.replace('.', ',')}; Mann-Whitney p = {pt(X3.iloc[0].p_MW, 1)}), "
-          f"e a rarefação a 130 leituras mostra que a riqueza observada em 2025 e 2026 coincide quando a profundidade é a mesma ({pt(K['riqueza_rarefeita130_por_ano']['mean']['2025'], 0)} ± {pt(K['riqueza_rarefeita130_por_ano']['std']['2025'], 0)} vs "
-          f"{pt(K['riqueza_rarefeita130_por_ano']['mean']['2026'], 0)} ± {pt(K['riqueza_rarefeita130_por_ano']['std']['2026'], 0)}), o que indica que a menor riqueza de 2026 é efeito da profundidade (Fig. 5, Tab. 3). "
-          f"A composição separa os solos (NMDS, Fig. 6; PERMANOVA R² = {pt(pm['R2'])}, F = {pt(pm['F'])}), mas com 3 réplicas por grupo só existem 10 partições distintas dos rótulos, "
-          f"pelo que o menor p possível é 0,1, o que é exatamente o valor obtido ({pt(pm['p'], 2)}), tal como no ANOSIM (R = {pt(K['anosim_solo_2025']['R'])}) e no PERMDISP (F = {pt(K['permdisp_solo_2025']['F'], 1)}; p = {pt(K['permdisp_solo_2025']['p'], 2)}). "
+    ("p", f"A separação Floresta/Jardim aguenta-se nos testes: a divisão verdadeira é a melhor das 10 partições em {n_best} de {len(com_stat)} testes com estatística, "
+          f"com R² entre {pt(com_stat.R2.min())} e {pt(com_stat.R2.max())}. "
+          f"Em {ROB_SEP[1]} cenários adicionais (distância, nível taxonómico, filtro, identidade e cobertura, janela, definição de identidade), a separação mantém-se em {ROB_SEP[0]}, o filo dominante em {ROB_FILO[0]} de {ROB_FILO[1]} "
+          f"e o sentido da diferença de Shannon só em {ROB_SHAN[0]} (Tab. 2). Os cenários partilham as mesmas leituras e não são testes independentes."),
+    ("table", "Cenários em que cada conclusão se mantém (solo, 2025).",
+     ["Escolha alterada", "Separação", "Shannon", "Filo"],
+     [[f.capitalize()] + ["{}/{}".format(*rob(c, f)) for c in ("Floresta/Jardim", "Shannon", "Filo dominante")]
+      for f in ("distância", "nível taxonómico", "filtro de abundância", "identidade e cobertura", "janela de comprimento", "definição de identidade")],
+     "Referência: parâmetros de referência. Separação: p exato = 0,1; Shannon: mesmo sinal da diferença entre solos.",
+     [2.8, 1.3, 1.3, 1.1], 6.2),
+
+    ("h2", "Floresta e Jardim: separação sugestiva, com poder mínimo"),
+    ("p", f"Em 2025, a riqueza e o índice de Shannon não diferem entre floresta e jardim (riqueza {X3.iloc[0].Floresta.replace('.', ',')} e {X3.iloc[0].Jardim.replace('.', ',')}; Mann-Whitney p = {pt(X3.iloc[0].p_MW, 1)}). "
+          f"A rarefação a 130 leituras iguala a riqueza de 2025 e de 2026 ({pt(K['riqueza_rarefeita130_por_ano']['mean']['2025'], 0)} ± {pt(K['riqueza_rarefeita130_por_ano']['std']['2025'], 0)} e "
+          f"{pt(K['riqueza_rarefeita130_por_ano']['mean']['2026'], 0)} ± {pt(K['riqueza_rarefeita130_por_ano']['std']['2026'], 0)}): a menor riqueza de 2026 vem da profundidade (Fig. 4, Tab. 3). "
+          f"A composição separa os solos no NMDS (Fig. 5; PERMANOVA R² = {pt(pm['R2'])}, F = {pt(pm['F'])}). "
+          f"Com 3 amostras por grupo só há 10 partições dos rótulos, por isso o menor p possível é 0,1 e foi esse o valor obtido ({pt(pm['p'], 2)}). Não o consideramos significativo. "
+          f"O ANOSIM (R = {pt(K['anosim_solo_2025']['R'])}) e o PERMDISP (F = {pt(K['permdisp_solo_2025']['F'], 1)}; p = {pt(K['permdisp_solo_2025']['p'], 2)}) dão o mesmo valor de p. "
           "A distância média ao centroide é duas vezes maior no jardim (0,29) do que na floresta (0,14), por isso a PERMANOVA pode misturar localização e dispersão. "
-          f"Com as {K['n_sem_pseudorep']} amostras independentes de 2025 e 2026 (uma biblioteca por amostra), a PERMANOVA do solo dá R² = {pt(pm_all['R2'])} e p = {pt(pm_all['p'], 3)}, "
-          f"e o ano não tem efeito detetável (R² = {pt(pm_ano['R2'])}; p = {pt(pm_ano['p'], 2)})."),
-    ("p", f"A dissimilaridade de Bray-Curtis não se associa à distância geográfica entre amostras de 2025 (Mantel, ρ de Spearman = {pt(K['mantel_2025']['r_spearman'])}; p = {pt(K['mantel_2025']['p'])}), "
-          f"mas as amostras distam no máximo {pt(K['mantel_2025']['dist_max_m'], 0)} m, pelo que o teste só cobre uma escala muito local. "
-          "A cobertura de Good, calculada sem o filtro de abundância, é de 0,95–0,98 em 2025 e de 0,77–0,92 nas quatro bibliotecas utilizáveis de 2026: "
-          "as bibliotecas de 2025 estão bem amostradas ao nível do género e as de 2026 não."),
+          f"Com as {K['n_sem_pseudorep']} amostras independentes de 2025 e 2026, R² = {pt(pm_all['R2'])} e p = {pt(pm_all['p'], 3)}; o ano não tem efeito detetável (R² = {pt(pm_ano['R2'])}; p = {pt(pm_ano['p'], 2)})."),
+    ("p", f"A dissimilaridade de Bray-Curtis não se associa à distância geográfica em 2025 (Mantel, ρ = {pt(K['mantel_2025']['r_spearman'])}; p = {pt(K['mantel_2025']['p'])}), "
+          f"mas as amostras distam no máximo {pt(K['mantel_2025']['dist_max_m'], 0)} m e o teste só cobre uma escala local. "
+          "A cobertura de Good, sem filtro de abundância, é de 0,95–0,98 em 2025 e de 0,77–0,92 nas quatro bibliotecas utilizáveis de 2026."),
     ("table", "Diversidade alfa das bibliotecas com pelo menos 100 leituras classificadas (sem filtro de abundância).",
      ["Ano", "Biblioteca", "Solo", "Leit.", "Gén.", "Chao1", "Shan.", "Piel.", "Good"],
      [[int(r.Ano), r.Biblioteca.replace(" · ", " "), r.Solo, int(r.Leituras), int(r.Riqueza), pt(r.Chao1, 0), pt(r.Shannon), pt(r.Pielou), pt(r.Goods)] for r in XA.itertuples()],
@@ -198,70 +234,104 @@ BLOCKS = [
      "Curvas de rarefação (géneros observados). A linha vertical marca as 130 leituras usadas para igualar a profundidade."),
     ("fig", "results/python/figures/artigo/F4_nmds.png",
      f"NMDS (Bray-Curtis, géneros) das bibliotecas de solo. Círculos: 2025; triângulos: 2026. Tensão = {pt(STRESS)}."),
-    ("p", f"A escolha da distância e do nível taxonómico altera o R² do solo entre {pt(X2.R2.min())} e {pt(X2.R2.max())} (Tab. 4), "
-          f"com Bray-Curtis e Hellinger a darem valores mais altos do que Jaccard, e Aitchison a dar mais peso a géneros raros. "
-          "Em quase todas as combinações o p fica no mínimo possível (≈ 0,1). "
-          f"Nos géneros, {K['x7_n_testados']} testados, nenhum é diferencial após correção para múltiplos testes (menor q = {pt(K['x7_min_q'])}). "
-          f"Os que mais contribuem para a diferença Bray-Curtis são {', '.join(list(K['simper_top5'])[:4])} (SIMPER); *Massilia* e *Sporosarcina* são mais abundantes no jardim e *Usitatibacter*, *Ferruginibacter* e *Terrimonas* na floresta. "
-          "Estas tendências são hipóteses para uma amostra maior."),
+    ("p", f"A distância e o nível taxonómico alteram o R² do solo entre {pt(X2.R2.min())} e {pt(X2.R2.max())} (Tab. 4); Jaccard dá valores mais baixos e o Aitchison dá mais peso a géneros raros. "
+          f"Dos {K['x7_n_testados']} géneros testados, nenhum é diferencial após correção para múltiplos testes (menor q = {pt(K['x7_min_q'])}). "
+          f"No SIMPER, os que mais contribuem são {', '.join(list(K['simper_top5'])[:4])}; *Massilia* e *Sporosarcina* são mais abundantes no jardim e *Usitatibacter*, *Ferruginibacter* e *Terrimonas* na floresta. "
+          "Tratamo-las como hipóteses."),
     ("table", "Separação Floresta/Jardim em 2025 (PERMANOVA, R²) por nível taxonómico e distância.",
      ["Nível", "Bray", "Jaccard", "Hellinger", "Aitchison"],
      [[lv] + [pt(X2[(X2.Nivel == lv) & (X2.Metrica == m)].R2.iloc[0]) for m in ("bray", "jaccard", "hellinger", "aitchison")] for lv in ("Filo", "Classe", "Ordem", "Familia", "Genero")],
      "Seis bibliotecas (3 floresta, 3 jardim). O menor p possível é 0,1.",
      [1.5, 1.2, 1.2, 1.4, 1.4], 6.2),
-    ("h2", "O filo dominante é robusto, o sentido da diversidade não"),
-    ("p", f"O filo dominante mantém-se em {ROB_FILO[0]} dos {ROB_FILO[1]} cenários e a separação Floresta/Jardim em {ROB_SEP[0]} (Tab. 5); a exceção é a distância de Jaccard ao nível da classe. "
-          f"O Shannon médio só é maior na floresta, como com os parâmetros da aula, em {ROB_SHAN[0]} cenários: a diferença de partida é quase nula e o sinal muda com o nível taxonómico, o filtro e a identidade. "
-          "Os cenários partilham as mesmas leituras, por isso não são testes independentes."),
-    ("table", "Cenários em que cada conclusão se mantém (solo, 2025).",
-     ["Escolha alterada", "Separação", "Shannon", "Filo"],
-     [[f.capitalize()] + ["{}/{}".format(*rob(c, f)) for c in ("Floresta/Jardim", "Shannon", "Filo dominante")]
-      for f in ("distância", "nível taxonómico", "filtro de abundância", "identidade e cobertura", "janela de comprimento", "definição de identidade")],
-     "Referência: parâmetros da aula. Separação: p exato = 0,1; Shannon: mesmo sinal da diferença entre solos.",
-     [2.8, 1.3, 1.3, 1.1], 6.2),
-    ("h2", "Composição e comunidade simulada"),
-    ("p", "Pseudomonadota, Bacillota e Bacteroidota dominam todas as amostras (Fig. 7). Em 2026, as duas bibliotecas da amostra SJ4 (10 e 20 ng) têm 34 % e 32 % de Bacillota, mais do dobro do máximo de 2025 (17 %, SJ1). "
-          f"Na comunidade simulada, três géneros de Yersiniaceae (*Rahnella*, *Ewingella* e *Rouxiella*) somam {pt(K['mock']['top3_pct'], 1)} % das leituras classificadas e {K['mock']['n_generos']} géneros "
-          f"são detetados no total, três deles com menos de 0,1 %, o que indica o nível de ruído de classificação ou de contaminação cruzada. "
-          f"A réplica técnica SJ4 (10 vs 20 ng) tem Bray-Curtis de {pt(K['replica_tecnica_SJ4_bray'])}, abaixo da média da distância entre solos distintos em 2025 ({pt(K['bray_medio_entre_solos_2025'])}; intervalo {pt(K['bray_min_max_entre_solos_2025'][0])}–{pt(K['bray_min_max_entre_solos_2025'][1])}) "
-          f"e da distância da mesma biblioteca de 20 ng aos outros solos de 2026 ({pt(K['bray_SJ4_20ng_vs_outros_solos_2026'][0])} e {pt(K['bray_SJ4_20ng_vs_outros_solos_2026'][1])})."),
+    ("p", "Pseudomonadota, Bacillota e Bacteroidota dominam as bibliotecas (Fig. 6). Em 2026, as duas bibliotecas da amostra SJ4 têm 34 % e 32 % de Bacillota, mais do dobro do máximo de 2025 (17 %, SJ1). "
+          f"Na comunidade simulada, três géneros de Yersiniaceae (*Rahnella*, *Ewingella* e *Rouxiella*) somam {pt(K['mock']['top3_pct'], 1)} % das leituras classificadas e {K['mock']['n_generos']} géneros são detetados, três com menos de 0,1 %. "
+          f"A réplica técnica SJ4 (10 e 20 ng) tem Bray-Curtis de {pt(K['replica_tecnica_SJ4_bray'])}, abaixo da média entre solos distintos em 2025 ({pt(K['bray_medio_entre_solos_2025'])}; intervalo {pt(K['bray_min_max_entre_solos_2025'][0])}–{pt(K['bray_min_max_entre_solos_2025'][1])})."),
     ("fig", "results/python/figures/artigo/F5_filos.png",
      "Composição por filo (abundância relativa entre géneros classificados)."),
+    ("h2", f"{pobres26} de {len(dep26)} bibliotecas de 2026 ficaram quase vazias"),
+    ("p", f"Em 2025 cada biblioteca de solo tem 5 500–7 600 leituras. Em 2026, {pobres26} das {len(dep26)} bibliotecas têm menos de 100 leituras retidas (Fig. 7, Tab. 5). "
+          f"A falha não se explica pela concentração nem pela pureza do DNA (correlação de Spearman com o máximo de leituras: concentração ρ = {pt(K['dna_vs_leituras_spearman']['DNA_ng_ul'][0])}, A260/230 ρ = {pt(K['dna_vs_leituras_spearman']['A260_230'][0])}, n = 5). "
+          "A amostra SF5, com A260/230 de 0,83, falhou nas duas quantidades, mas a SJ4, com 0,77, foi a que mais leituras deu. "
+          "Sugere um problema na preparação ou na quantificação da biblioteca, que os dados não permitem confirmar."),
+    ("fig", "results/python/figures/artigo/F2_profundidade.png",
+     "Leituras por biblioteca: total e classificadas ao nível do género (abundância ≥ 2). Escala symlog."),
+    ("table", "Bibliotecas de 2026: qualidade do DNA e leituras obtidas.",
+     ["Amostra", "Solo", "ng/µl", "A260/230", "Leituras 10 ng", "Leituras 20 ng"],
+     [[r.Amostra, r.Solo, f"{r.DNA_ng_ul:.1f}".replace(".", ","), f"{r.A260_230:.2f}".replace(".", ","), int(r.Leituras_10ng), int(r.Leituras_20ng)] for r in X10.itertuples()],
+     "Leituras totais depois do wf-16s (inclui não classificadas). Concentração e razões de absorvância da folha de metadados.",
+     [1.4, 1.6, 1.2, 1.4, 1.8, 1.8], 6.2),
+
+    ("h2", "Veselovsky et al. (2025), analisado sozinho"),
+    ("p", f"Nas {n_ves} bibliotecas públicas, o solo explica R² = {pt(ves_solo.R2)} da composição (PERMANOVA, p = {pt(ves_solo.p, 4)}); com uma biblioteca por parcela (n = {int(ves_solo_u.n)}), R² = {pt(ves_solo_u.R2)}. "
+          f"O PERMDISP também é significativo (F = {pt(ves_disp.F, 1)}), por isso parte da diferença pode ser de dispersão. "
+          f"A riqueza não difere entre solos (Kruskal-Wallis p = {pt(ves_ri.p, 2)}), mas o Shannon sim, e é mais baixo no solo Black leached (Fig. 8). "
+          f"Com os nossos parâmetros, {pt(vm.pct_classificadas, 0)} % das leituras recebem género, contra {pt(nm.pct_classificadas, 0)} % nas nossas seis bibliotecas, e a identidade mediana da melhor correspondência é {pt(vm.ident_mediana, 1)} % e {pt(nm.ident_mediana, 1)} %. "
+          "A composição por filo é outra: Bacillota e Actinomycetota pesam mais nos solos deles do que nos nossos. Um dos 48 conjuntos (26_ONT) tem comprimento médio de 1 151 pb e foi mantido."),
+    ("h2", "Comparação: a nossa separação e os sorteios de 3 contra 3"),
+    ("p", f"Em sorteios de 3 amostras independentes contra 3 entre solos de Veselovsky, a divisão verdadeira é a melhor das 10 partições em {pt(V2e.pct_melhor_particao.min(), 1)}–{pt(V2e.pct_melhor_particao.max(), 1)} % dos sorteios; "
+          f"em divisões arbitrárias dentro do mesmo solo, em {pt(V2d.pct_melhor_particao.min(), 1)}–{pt(V2d.pct_melhor_particao.max(), 1)} % (o acaso dá 10 %) (Fig. 9, Tab. 6). "
+          f"O R² mediano é {pt(V2e.R2_mediana.min())}–{pt(V2e.R2_mediana.max())}, e o nosso é {pt(nossa.nossa_R2)}; o ómega-quadrado mediano é {pt(V2e.omega2_mediana.min())}–{pt(V2e.omega2_mediana.max())}, e o nosso {pt(nossa.nossa_omega2)}. "
+          f"Entre {pt(V2e.pct_sorteios_R2_ge_nossa.min(), 0)} % e {pt(V2e.pct_sorteios_R2_ge_nossa.max(), 0)} % dos sorteios têm R² igual ou maior do que o nosso. "
+          f"Só com a camada superficial, a divisão verdadeira é a melhor em {pt(V20e.pct_melhor_particao.min(), 0)}–{pt(V20e.pct_melhor_particao.max(), 0)} % dos sorteios e o controlo dá {pt(V20d.pct_melhor_particao.min(), 0)}–{pt(V20d.pct_melhor_particao.max(), 0)} %. "
+          "Com 3 contra 3 o p exato mínimo é 0,1, por isso nenhum destes sorteios pode ser significativo, e não usamos essa palavra para 2025. "
+          "Com 4, 5 e 6 amostras por grupo a divisão verdadeira continua a ser a melhor partição e o controlo desce para o valor esperado ao acaso (Fig. 9)."),
+    ("table", "Sorteios de 3 amostras independentes contra 3 em Veselovsky et al. (2025), todas as profundidades.",
+     ["Comparação", "Sorteios", "Melhor partição (%)", "R² mediano", "R² (quartis)", "ω² mediano", "R² ≥ nosso (%)"],
+     lin_sorteios(V2e) + lin_sorteios(V2d),
+     f"Melhor partição: % de sorteios em que a divisão verdadeira é a de maior pseudo-F das 10 (acaso: 10 %). As três últimas linhas são o controlo, com divisões arbitrárias dentro do mesmo solo. Nossa separação: R² = {pt(nossa.nossa_R2)}; ω² = {pt(nossa.nossa_omega2)}.",
+     [2.3, 0.8, 0.9, 0.8, 1.2, 0.8, 0.9], 7.0),
+    ("fig", "results/python/figures/artigo/F9_sorteios.png",
+     "Em cima: R² em sorteios de 3 contra 3 entre solos de Veselovsky (a linha tracejada é a nossa separação). Em baixo: % de sorteios em que a divisão verdadeira é a melhor partição, com 3 a 6 amostras por grupo."),
+    ("fig", "results/python/figures/artigo/F10_comparacao.png",
+     "Em cima: identidade da melhor correspondência nas leituras de Veselovsky e nas nossas (linha: 95 %). Em baixo: composição por filo (V: Veselovsky; N: nossos solos)."),
 
     ("h1", "Discussão"),
-    ("h2", "O que é robusto e o que depende de escolhas"),
-    ("p", "A separação geral entre solos de floresta e de jardim resiste à mudança de distância, de nível taxonómico, de filtro de abundância e de limiar de identidade (R² entre cerca de 0,3 e 0,6). "
-          "Já a riqueza absoluta, a fração classificada e a lista de géneros dependem do limiar de identidade e da profundidade. "
-          f"O sentido da diferença de Shannon entre solos também não é estável ({ROB_SHAN[0]} de {ROB_SHAN[1]} cenários), pelo que não o tratamos como resultado. "
-          "Por isso a riqueza deve ser comparada com rarefação e nunca entre bibliotecas de profundidades muito diferentes, como 2025 e 2026."),
-    ("h2", "Limites do desenho experimental"),
-    ("p", "Com três réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025. Isto é uma propriedade do desenho, não da análise. "
-          "Juntar os dois anos aumenta o poder (p ≈ 0,03 com nove amostras independentes), mas só é legítimo se o efeito do ano for pequeno e se se evitar a pseudo-replicação, "
-          "o que obriga a escolher uma biblioteca por amostra. As cinco amostras de 2026 geraram dez bibliotecas (duas quantidades de DNA por amostra), mas só "
-          "três amostras (SJ4, SF4 e SJ5) têm dados utilizáveis. O desbalanceamento entre bibliotecas, que é de mais de duas ordens de grandeza, pesa mais do que qualquer escolha de distância."),
-    ("h2", "Classificação e referência"),
-    ("p", "A maioria das leituras de solo não passa o limiar de 95 % de identidade. A comunidade simulada permite separar duas explicações: as suas leituras têm identidade modal de cerca de 98 %, "
-          "o que dá o teto técnico do alinhamento da nanopore com este método, enquanto as do solo têm modas de 91–93 % e uma segunda de 97 % (Fig. 8). "
-          "Isto sugere que muitos géneros do solo divergem das sequências da base e que o erro de sequenciação, por si só, não explica a fraca classificação. "
-          f"Uma definição de identidade que conte os indels (estrita) baixa a fração classificada a 95 % de {pt(b95.pct_classificadas, 0)} % para {pt(b95_estrita.pct_classificadas, 0)} %: "
-          "o limiar de 95 % do wf-16s refere-se a correspondências sobre correspondências mais substituições, e não à identidade tipo BLAST. "
-          "A cobertura da referência quase não importa, porque quase todas as leituras alinham em mais de 95 % da referência (Fig. 8)."),
+    ("h2", "O que se mantém e o que depende de escolhas"),
+    ("p", f"A separação entre floresta e jardim mantém-se quando mudamos a janela, a aparagem, a identidade, a cobertura, o filtro, a base e o classificador (R² entre {pt(com_stat.R2.min(), 2)} e {pt(com_stat.R2.max(), 2)}). "
+          "A fração classificada, a riqueza e a lista de géneros dependem do limiar de identidade e da profundidade. "
+          f"O sentido da diferença de Shannon entre solos não é estável ({ROB_SHAN[0]} de {ROB_SHAN[1]} cenários) e não o tratamos como resultado. "
+          "A riqueza compara-se com rarefação e nunca entre bibliotecas de profundidades muito diferentes."),
+    ("h2", "O filo dominante e o limiar de identidade"),
+    ("p", f"Pseudomonadota é o filo mais abundante em todos os testes, mas {pt(ref.pct_Pseudomonadota, 0)} % é um valor da referência, e não da comunidade. "
+          f"Com identidade 80 %, SILVA ou Emu desce para {pt(emu.pct_Pseudomonadota, 0)}–{pt(a80.pct_Pseudomonadota, 0)} % e Acidobacteriota sobe de {pt(ref.pct_Acidobacteriota, 0)} % para 13–15 %. "
+          "Um limiar de 95 % deixa de fora mais leituras de filos mal representados na base (como Acidobacteriota) do que de Pseudomonadota, e por isso aumenta a parte destes. "
+          "As leituras de solo têm identidade modal de 91–93 %, contra cerca de 98 % na comunidade simulada (Fig. 10). Isto sugere que muitos géneros do solo divergem das sequências da base e que o erro de sequenciação não explica sozinho a baixa classificação. "
+          "Não temos uma comunidade de solo de composição conhecida e não podemos dizer qual dos perfis (referência, SILVA ou Emu) está mais perto da realidade. "
+          "A cobertura da referência quase não importa, porque quase todas as leituras alinham em mais de 95 % da referência."),
     ("fig", "results/python/figures/artigo/F6_identidade.png",
-     "Identidade (em cima) e cobertura da referência (em baixo) da melhor correspondência. A linha tracejada marca os limiares do guião."),
-    ("h2", "Limitações"),
-    ("p", "A nossa reclassificação com o minimap2 reproduz a tabela do EPI2ME com diferenças de 0,1–0,5 % nas leituras classificadas por biblioteca, mas usa só o alinhamento primário, o que pode favorecer géneros com muitas cópias na base. "
-          "Não temos o protocolo laboratorial completo (primers, extração, reagrupamento de barcodes), por isso as hipóteses sobre a falha das bibliotecas de 2026 ficam por testar. "
-          "As amostras de 2025 e de 2026 têm o mesmo código para solos distintos (SJ4), e foram tratadas como amostras diferentes."),
+     "Identidade (em cima) e cobertura da referência (em baixo) da melhor correspondência. A linha tracejada marca os limiares de referência."),
+    ("h2", "Comparação com Veselovsky et al. (2025)"),
+    ("p", "A separação que medimos com 3 amostras contra 3 é do tamanho das que se obtêm ao sortear 3 contra 3 num conjunto onde os solos se separam com folga (R² da PERMANOVA completa 0,41–0,45). "
+          "Isto não prova que floresta e jardim sejam diferentes: os solos, a região, a extração e o protocolo de Veselovsky são outros, e com 3 contra 3 o p mínimo é 0,1. "
+          "Mostra que um R² como o nosso é o que se espera quando há diferença real, e que o controlo dentro do solo dá o valor ao acaso. Com 4–6 amostras por grupo a divisão verdadeira seria sempre a melhor partição naquele conjunto."),
+    ("h2", "Limites"),
+    ("p", "Com três amostras por grupo a PERMANOVA não dá p < 0,1 em 2025; é uma propriedade do desenho. Juntar os dois anos aumenta o poder (p ≈ 0,03 com nove amostras independentes), mas só se o ano não tiver efeito. "
+          "As cinco amostras de 2026 geraram dez bibliotecas, e só três amostras (SJ4, SF4 e SJ5) têm dados utilizáveis. "
+          "A reclassificação em Python usa só o alinhamento primário. Não testámos o GTDB; a SILVA e o Emu foram corridos uma vez, o Emu sobre leituras de 800–2000 pb sem limiar de identidade. "
+          "Em Veselovsky, as 48 bibliotecas têm pseudo-replicação (duas profundidades por parcela), as bibliotecas foram subamostradas a 6 500 leituras e uma delas tem leituras mais curtas (26_ONT). "
+          "As amostras de 2025 e de 2026 têm o mesmo código para solos distintos (SJ4) e foram tratadas como amostras diferentes."),
 
     ("h1", "Conclusões"),
-    ("p", "O upstream (tabela de contagens idêntica nas 21 bibliotecas) e a análise a jusante do guião são reproduzíveis na linha de comandos, em Python e R. Há um ponto crítico: um limiar de identidade que deixa sem classificar cerca de dois terços das leituras de solo. A separação floresta/jardim é consistente, mas não pode ser confirmada com três réplicas por grupo, "
-          "e os dados de 2026 só têm três amostras utilizáveis. A solução mais eficaz é laboratorial (mais réplicas, agrupamento equimolar dos barcodes), não estatística."),
+    ("p", f"A separação entre floresta e jardim em 2025 mantém-se em {n_best} de {len(com_stat)} testes de parâmetros e com leituras aparadas, mas com 3 amostras por grupo o p exato mínimo é 0,1 e não a consideramos significativa. "
+          "O limiar de identidade, a base e o classificador mudam a fração classificada e o peso dos filos, e por isso as abundâncias absolutas dos filos não são resultado. "
+          "O conjunto de Veselovsky mostra que uma separação do tamanho da nossa aparece em sorteios de 3 contra 3 de solos que se separam com folga. "
+          "A melhoria mais eficaz é laboratorial: mais amostras independentes por solo e agrupamento equimolar dos barcodes."),
 
     ("h1", "Agradecimentos"),
-    ("p", "À equipa docente de Sequenciação de Genomas e Metagenomas, pelos dados, pelos metadados e pelo guião de R, e ao CIIMAR pela quantificação do DNA."),
+    ("p", "À equipa docente de Sequenciação de Genomas e Metagenomas, pelos dados, pelos metadados e pelo guião de análise em R, e ao CIIMAR pela quantificação do DNA."),
 
     ("h1", "Disponibilidade do código"),
-    ("p", "Todo o código (workflow, *Makefile*, receita do contentor, scripts de Python e R, parâmetros e tabelas) está no repositório *eDna_SGM*, e as tabelas completas em *results/python/tables/*."),
+    ("p", "Todo o código (workflow, *Makefile*, receita do contentor, scripts de Python e R, parâmetros e tabelas) está no repositório *eDna_SGM*, e as tabelas completas em *results/python/tables/*. "
+          "O caderno *notebooks/comparacao.ipynb* corre a partir dessas tabelas. As leituras de Veselovsky et al. são públicas (PRJNA1190309) e não estão no repositório."),
+
+    ("h1", "Material suplementar"),
+    ("table", "Tabela S1. Todos os testes de parâmetros (bibliotecas de solo de 2025), incluindo os que não favorecem a nossa leitura.",
+     ["Teste", "Classif. (%)", "R²", "p exato", "Pseudom. (%)", "Acidob. (%)"],
+     [[f"{r.grupo}: {r.opcao}", pt(r.pct_classificadas, 1), "–" if pd.isna(r.R2) else pt(r.R2), "–" if pd.isna(r.p_exato) else pt(r.p_exato, 1),
+       "–" if pd.isna(r.pct_Pseudomonadota) else pt(r.pct_Pseudomonadota, 1), "–" if pd.isna(r.pct_Acidobacteriota) else pt(r.pct_Acidobacteriota, 1)] for r in P1.itertuples()],
+     "Pseudom.: Pseudomonadota; Acidob.: Acidobacteriota; percentagens sobre as leituras brutas. Os testes com identidade 99 % e com indels a 99 % deixam bibliotecas sem leituras; os testes em que a identidade ou a base mudam o peso dos filos estão acima. "
+     "Em todos o valor de p exato é 0,1 (mínimo possível com 3 contra 3).",
+     [4.1, 0.9, 0.7, 0.7, 0.9, 0.9], 8.2),
 
     ("h1", "Referências"),
     ("refs",),
@@ -290,4 +360,9 @@ REFERENCES = [
     "Weiss, S. *et al.* Normalization and microbiome sampling depth. *Microbiome* **5**, 27 (2017).",
     "Gloor, G. B., Macklaim, J. M., Pawlowsky-Glahn, V. & Egozcue, J. J. Microbiome datasets are compositional: and this is not optional. *Front. Microbiol.* **8**, 2224 (2017).",
     "Mann, H. B. & Whitney, D. R. On a test of whether one of two random variables is stochastically larger than the other. *Ann. Math. Stat.* **18**, 50–60 (1947).",
+    "Veselovsky, A. *et al.* Dados de sequenciação nanopore do gene 16S completo de solos (Frontiers in Microbiology, 2025). doi:10.3389/fmicb.2025.1633360; leituras públicas no BioProject PRJNA1190309 (ENA).",
+    "Quast, C. *et al.* The SILVA ribosomal RNA gene database project: improved data processing and web-based tools. *Nucleic Acids Res.* **41**, D590–D596 (2013).",
+    "Curry, K. D. *et al.* Emu: species-level microbial community profiling of full-length 16S rRNA Oxford Nanopore sequencing data. *Nat. Methods* **19**, 845–853 (2022).",
+    "De Coster, W. & Rademakers, R. NanoPack2: population-scale evaluation of long-read sequencing data. *Bioinformatics* **39**, btad311 (2023).",
+    "Wick, R. R. Porechop. https://github.com/rrwick/Porechop (2018).",
 ]

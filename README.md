@@ -44,6 +44,9 @@ Requisitos: `make` e Apptainer. Os dados do curso são esperados em `../SGM_26/`
 make           # constrói a imagem e corre a análise, a estatística, as figuras e o artigo
 make upstream  # base de dados e wf-16s (Nextflow, fora da imagem)
 make paf       # alinhamentos para o varrimento de limiares
+make variante  # downstream completo com leituras aparadas e janela de 1300-1600 pb
+make veselovsky # leituras públicas de Veselovsky et al. 2025 (precisa de veselovsky/Table_S1.xlsx, fora do git)
+make notebook  # notebooks/comparacao.ipynb executado e exportado para HTML (usa o Jupyter do anfitrião: NBBIN=.../bin)
 make clean     # apaga os marcadores, para correr tudo outra vez
 ```
 
@@ -58,7 +61,11 @@ A imagem (`container/edna.def`) instala as versões fixadas em `container/lock.t
 | 5 | `python/08_scenarios.py` | uma tabela de contagens por cada escolha de análise |
 | 6 | `analysis/stats.R` | vegan: validação de `edna.py`, NMDS e robustez das conclusões |
 | 7 | `python/06_article_figs.py`, `07_workflow_fig.py`, `09_course_figs.py` | figuras |
-| 8 | `article/render.py` | artigo em DOCX e PDF |
+| 8 | `python/10_parametros.py` | 45 testes de parâmetros (janela, aparagem, identidade, cobertura, filtro, SILVA, Emu) em `P1_parametros.tsv` |
+| 9 | `python/11_variante_aparada.py` a `12_comparar_variante.py` | downstream completo em `results/variantes/aparada_1300_1600/` e comparação das 13 conclusões |
+| 10 | `python/13_veselovsky_subamostra.py`, `14_veselovsky.py`, `analysis/veselovsky.R` | Veselovsky et al. 2025: subamostra de 6 500 leituras, análise completa e sorteios de 3 contra 3 (`V1`–`V8`) |
+| 11 | `python/15_notebook.py`, `17_figuras_p_v.py` | caderno `notebooks/comparacao.ipynb` e figuras F8–F10 |
+| 12 | `article/render.py` | artigo em DOCX e PDF |
 
 `scripts/02_run_variant.sh <nome> [PARAM=valor ...]` corre o wf-16s com outros parâmetros. As tabelas ficam em `results/python/tables/` e as figuras em `results/python/figures/`. `article/assets/` não está no git (logótipo e imagem do modelo da UC).
 
@@ -72,9 +79,17 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 | Floresta/Jardim é a melhor das 10 partições (p exato = 0,1) | 50 de 52 |
 | Shannon maior na floresta | 31 de 52 (não é uma conclusão fiável) |
 
+### Parâmetros do upstream e comparação com Veselovsky et al. (2025)
+
+- A janela de comprimento só conta em leituras brutas e estreitas (1300–1600 pb deixa passar cerca de 61 %); com leituras aparadas e Q ≥ 10 nada muda, e o downstream completo sobre elas não altera nenhuma das 13 conclusões comparadas.
+- A identidade mínima, a base e o classificador mudam muito o perfil: Pseudomonadota vale 68 % com os parâmetros de referência e cerca de 44–47 % com identidade 80 %, SILVA ou Emu; Acidobacteriota sobe de 2,6 % para 13–15 %.
+- A divisão Floresta/Jardim é a melhor das 10 partições em todos os testes com estatística. Com 3 contra 3 o p mínimo é 0,1.
+- Nos dados públicos de Veselovsky et al. (reprocessados com os mesmos parâmetros e subamostrados a 6 500 leituras), sorteios de 3 amostras independentes contra 3 dão a divisão verdadeira como melhor partição em quase 100 % dos sorteios entre solos e em cerca de 10 % no controlo dentro do solo. O nosso R² (0,48) está dentro da gama dos sorteios.
+- Tudo está em `notebooks/comparacao.html`, que lê as tabelas `P1_*` e `V*` e corre em poucos minutos.
+
 ### O que se verificou
 
-- **O upstream é reproduzível.** Uma corrida limpa do wf-16s v1.6.1 com `MIN_LEN=800 MAX_LEN=2000` (os valores do commit inicial) dá uma tabela de contagens idêntica à da aula nas 21 colunas.
+- **O upstream é reproduzível.** Uma corrida limpa do wf-16s v1.6.1 com `MIN_LEN=800 MAX_LEN=2000` (os valores do commit inicial) dá uma tabela de contagens idêntica à tabela original de contagens do curso nas 21 colunas (validação, fora do artigo).
 - **A janela de comprimento conta.** As leituras brutas de 2025 medem cerca de 1,6 kb com os adaptadores (cerca de 1,47 kb depois de aparadas). Uma janela de 1000-1500 pb, testada no início, só deixava passar 4-11 % das leituras e nela os solos não se separavam. `config/params.sh` usa 800-2000.
 - **O limiar de identidade do wf-16s não conta indels** (correspondências / (correspondências + substituições)). Com essa definição, a reclassificação a partir dos PAF reproduz o wf-16s a 0,1-0,5 % (e, numa corrida com identidade 90 e cobertura 70, 76,6 % contra 76,5 %); com identidade que conta indels, a fração classificada a 95 % cai de 34 % para 18 %.
 - Seis das dez bibliotecas de 2026 têm menos de 100 leituras (cinco com 10 ou menos), sem relação com a concentração ou a pureza do DNA da folha de metadados.
@@ -83,7 +98,7 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 
 ## O que aprendi
 
-- **Reproduzir o upstream antes de o estender.** Só depois de a corrida limpa do wf-16s dar a tabela de contagens idêntica à da aula (21 colunas) fez sentido mexer em parâmetros.
+- **Reproduzir o upstream antes de o estender.** Só depois de a corrida limpa do wf-16s dar a tabela de contagens idêntica à tabela original do curso (21 colunas) fez sentido mexer em parâmetros.
 - **Os parâmetros por omissão são decisões, não factos.** A janela de comprimento, a identidade e a cobertura mudam a fração classificada. Guardar os alinhamentos (PAF) transformou um varrimento de dias em segundos, e foi assim que se viu que o limiar de identidade do wf-16s não conta indels.
 - **O desenho experimental limita mais do que o método.** Com 3 réplicas por grupo a PERMANOVA não consegue p < 0,1, e as bibliotecas de 10 e 20 ng da mesma amostra são pseudo-replicação. Contá-las como independentes dá confiança que os dados não têm.
 - **A profundidade é um resultado, não um detalhe.** Seis das dez bibliotecas de 2026 têm menos de 100 leituras, sem relação com a concentração ou a pureza do DNA. Ver o QC antes de interpretar a ecologia evita explicar com biologia o que é falha de biblioteca.
@@ -92,7 +107,7 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 ## Próximos passos
 
 1. **Desenho:** repetir as bibliotecas com poucas leituras e planear pelo menos 5 réplicas biológicas por grupo, com uma biblioteca por amostra.
-2. **Segundo classificador:** comparar com o Emu, feito para 16S completo em nanopore.
+2. **Mais classificadores e bases:** o Emu e a SILVA já estão testados; falta o GTDB.
 3. **Medir o viés do classificador:** sequenciar uma comunidade-modelo (mock community) de composição conhecida com o mesmo kit e ver o que o minimap2 e a base do NCBI recuperam ao nível do género.
 4. **Número de cópias do 16S:** corrigir as abundâncias relativas por cópias do gene (por exemplo com o rrnDB) e ver se as conclusões se mantêm.
-5. **Manuscrito:** terminar o artigo com os limites acima escritos de forma explícita.
+

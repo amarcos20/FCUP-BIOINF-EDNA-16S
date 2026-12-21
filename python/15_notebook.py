@@ -65,7 +65,7 @@ ndna = pd.DataFrame({
 })
 display(ndna)
 print(f"Em 2025 temos {len(s25)} bibliotecas de solo com leituras e {len(s26)} em 2026; as de 2026 têm entre {int(s26.Total.min())} e {int(s26.Total.max())} leituras. "
-      f"Os dados públicos de Veselovsky et al. têm {len(V0)} bibliotecas de {V0.solo.nunique()} solos de Ob, na Rússia, e servem de comparação.")
+      f"Os dados públicos de Veselovsky et al. têm {len(V0)} bibliotecas de {V0.solo.nunique()} tipos de solo, e servem de comparação.")
 ''')
 
 # ------------------------------------------------------------------------------------------------------------------ 2
