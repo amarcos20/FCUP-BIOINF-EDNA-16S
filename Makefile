@@ -17,7 +17,7 @@ T     := results/python/tables
 DADOS := $(COURSE)/metadados_25.csv $(COURSE)/metadados_26.xlsx $(COURSE)/epi2me_results/abundance_table_genus_25_26.tsv
 PAF   := results/python/paf
 
-.PHONY: all image lock upstream paf sets variante analysis article clean
+.PHONY: all image lock upstream paf sets variante veselovsky analysis article clean
 
 all: article
 
@@ -102,6 +102,18 @@ $(S)/variante: python/11_variante_aparada.py python/lineage.py python/12_compara
 	$(RUNV) Rscript analysis/variante.R
 	$(RUNV) python python/09_course_figs.py
 	$(RUNV) python python/12_comparar_variante.py
+	touch $@
+
+# Fase 3: leituras públicas de Veselovsky et al. 2025 (PRJNA1190309), subamostradas a 6 500 leituras por biblioteca.
+# Precisa de veselovsky/Table_S1.xlsx (Suplemento S1 do artigo, de terceiros, fora do git) e de veselovsky/ena_runs_PRJNA1190309.tsv.
+# A leitura e a subamostra correm no anfitrião (rede); a análise corre no contentor.
+veselovsky: $(S)/veselovsky
+$(S)/veselovsky: python/13_veselovsky_subamostra.py python/14_veselovsky.py python/upstream.py analysis/veselovsky.R scripts/09_align_veselovsky.sh $(S)/downstream | $(S)
+	test -s veselovsky/Table_S1.xlsx
+	python3 python/13_veselovsky_subamostra.py
+	bash scripts/09_align_veselovsky.sh
+	$(RUN) python python/14_veselovsky.py
+	$(RUN) Rscript analysis/veselovsky.R
 	touch $@
 
 $(S)/article: article/render.py article/content.py $(S)/figures $(S)/variante

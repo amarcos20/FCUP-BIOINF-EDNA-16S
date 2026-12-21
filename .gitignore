@@ -1,6 +1,8 @@
 # Dados do curso (não são meus para redistribuir) e ficheiros grandes
 refs/*
 !refs/checksums.sha256
+# suplemento e leituras de terceiros (Veselovsky et al. 2025): só se guardam as tabelas derivadas
+veselovsky/
 results/*
 !results/python/
 results/python/*
