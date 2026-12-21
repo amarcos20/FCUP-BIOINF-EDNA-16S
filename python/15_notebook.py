@@ -59,17 +59,17 @@ solo = dep[dep.Solo.isin(["Floresta", "Jardim"]) & dep.Total.notna()]
 s25, s26 = solo[solo.Ano == 2025], solo[solo.Ano == 2026]
 grp = lambda d: ", ".join(f"{k} ({n})" for k, n in d.Solo.value_counts().sort_index().items())
 ndna = pd.DataFrame({
-    "Conjunto": ["Nosso (2025)", "Nosso (2026)", "Veselovsky et al. (2025)"],
+    "Conjunto": ["2025", "2026", "Veselovsky et al. (2025)"],
     "Bibliotecas de solo": [len(s25), len(s26), len(V0)],
     "Grupos": [grp(s25), grp(s26), ", ".join(f"{s} ({n})" for s, n in V0.solo.value_counts().items())],
 })
 display(ndna)
-print(f"Em 2025 temos {len(s25)} bibliotecas de solo com leituras e {len(s26)} em 2026; as de 2026 têm entre {int(s26.Total.min())} e {int(s26.Total.max())} leituras. "
+print(f"Há {len(s25)} bibliotecas de solo com leituras em 2025 e {len(s26)} em 2026; as de 2026 têm entre {int(s26.Total.min())} e {int(s26.Total.max())} leituras. "
       f"Os dados públicos de Veselovsky et al. têm {len(V0)} bibliotecas de {V0.solo.nunique()} tipos de solo, e servem de comparação.")
 ''')
 
 # ------------------------------------------------------------------------------------------------------------------ 2
-md("## 2. A nossa análise",
+md("## 2. Análise dos solos de 2025 e 2026",
    "",
    "**Pergunta.** Com os parâmetros de referência, o que mostram os solos de 2025 e 2026?",
    "",
@@ -164,7 +164,7 @@ md("## 4. Veselovsky 2025 analisado sozinho",
    "",
    "**Pergunta.** Nos dados públicos de Veselovsky et al. (2025), com os mesmos parâmetros, os três solos separam-se?",
    "",
-   "Reprocessámos as leituras públicas (BioProject PRJNA1190309), subamostradas a 6 500 leituras brutas por biblioteca. Os dados são deles e não os juntamos com os nossos.")
+   "As leituras públicas (BioProject PRJNA1190309) foram reprocessadas e subamostradas a 6 500 leituras brutas por biblioteca. Estes dados não são juntados aos de 2025.")
 code('''
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
 for s, g in V8.groupby("solo"):
@@ -187,7 +187,7 @@ print(f"Nas 48 bibliotecas de Veselovsky, o solo explica R2 = {pt(ps.R2)} da com
 # ------------------------------------------------------------------------------------------------------------------ 5
 md("## 5. Comparação",
    "",
-   "**Pergunta.** A nossa separação entre solos (3 contra 3) é maior ou menor do que a que se obtém ao sortear 3 contra 3 amostras independentes de Veselovsky?")
+   "**Pergunta.** A separação entre solos de 2025 (3 contra 3) é maior ou menor do que a que se obtém ao sortear 3 contra 3 amostras independentes de Veselovsky?")
 code('''
 d = V2[(V2.tipo == "entre solos") & (V2.n == 3) & (V2.modo == "todas as profundidades")]
 sub = V1[(V1.tipo == "entre solos") & (V1.n == 3) & (V1.modo == "todas as profundidades")]
@@ -195,7 +195,7 @@ nossa = V2.dropna(subset=["nossa_R2"]).iloc[0]
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.6))
 for comp, g in sub.groupby("comparacao"):
     sns.kdeplot(g.R2, ax=ax[0], label=comp, bw_adjust=.8)
-ax[0].axvline(nossa.nossa_R2, color="k", ls="--", label="a nossa (Floresta/Jardim)"); ax[0].set_xlabel("R2 em sorteios 3 contra 3"); ax[0].legend(fontsize=6, frameon=False)
+ax[0].axvline(nossa.nossa_R2, color="k", ls="--", label="2025 (Floresta/Jardim)"); ax[0].set_xlabel("R2 em sorteios 3 contra 3"); ax[0].legend(fontsize=6, frameon=False)
 for comp, g in sub.groupby("comparacao"):
     sns.kdeplot(g.omega2, ax=ax[1], bw_adjust=.8)
 ax[1].axvline(nossa.nossa_omega2, color="k", ls="--"); ax[1].set_xlabel("ómega-quadrado em sorteios 3 contra 3")
@@ -206,7 +206,7 @@ code('''
 acertos = d.pct_melhor_particao.mean(); ctrl = V2[(V2.tipo == "dentro do solo") & (V2.n == 3) & (V2.modo == "todas as profundidades")].pct_melhor_particao.mean()
 print(f"Nos sorteios 3 contra 3 entre solos de Veselovsky, a divisão verdadeira é a melhor das 10 partições em {pt(acertos, 0)} % dos sorteios, "
       f"contra {pt(ctrl, 0)} % em divisões arbitrárias dentro do mesmo solo (o acaso dá 10 %). "
-      f"O R2 mediano é {pt(d.R2_mediana.mean())}, contra {pt(nossa.nossa_R2)} na nossa separação; {pt(d.pct_sorteios_R2_ge_nossa.mean(), 0)} % dos sorteios têm R2 igual ou maior do que o nosso.")
+      f"O R2 mediano é {pt(d.R2_mediana.mean())}, contra {pt(nossa.nossa_R2)} na separação de 2025; {pt(d.pct_sorteios_R2_ge_nossa.mean(), 0)} % dos sorteios têm R2 igual ou maior do que o de 2025.")
 ''')
 code('''
 n_ = V2[(V2.tipo == "entre solos") & (V2.modo == "todas as profundidades")].groupby("n").agg(acertos=("pct_melhor_particao", "mean"), R2=("R2_mediana", "mean"), omega2=("omega2_mediana", "mean"))
@@ -225,23 +225,23 @@ ax[0].axvline(95, color="k", ls=":"); ax[0].set_xlabel("Identidade da melhor cor
 top = V4.head(8); o = (100 - top.sum()).rename("Outros"); top = pd.concat([top, o.to_frame().T])
 top.T.plot(kind="barh", stacked=True, ax=ax[1], colormap="tab20", width=.8); ax[1].set_xlabel("Abundância relativa (%)"); ax[1].legend(fontsize=6, frameon=False, bbox_to_anchor=(1, 1))
 plt.tight_layout(); plt.show()
-v, n = res.loc["Veselovsky 2025"], res.loc["nosso 2025"]
-print(f"Com os mesmos parâmetros, classificamos {pt(n.pct_classificadas, 0)} % das leituras das nossas bibliotecas e {pt(v.pct_classificadas, 0)} % das de Veselovsky; "
-      f"a identidade mediana da melhor correspondência é {pt(n.ident_mediana, 1)} % nas nossas e {pt(v.ident_mediana, 1)} % nas deles.")
+v, n = res.loc["Veselovsky 2025"], res.loc["JBP 2025"]
+print(f"Com os mesmos parâmetros, são classificadas {pt(n.pct_classificadas, 0)} % das leituras de 2025 e {pt(v.pct_classificadas, 0)} % das de Veselovsky; "
+      f"a identidade mediana da melhor correspondência é {pt(n.ident_mediana, 1)} % em 2025 e {pt(v.ident_mediana, 1)} % em Veselovsky.")
 ''')
 
 # ------------------------------------------------------------------------------------------------------------------ 6
-md("## 6. O que concluímos e o que não podemos concluir")
+md("## 6. O que se conclui e o que não se pode concluir")
 code('''
 lin = []
-lin.append(f"**Concluímos.** A separação Floresta/Jardim em 2025 é a melhor das 10 partições possíveis em {n_sep} de {len(sep)} testes de parâmetros, e não muda com a aparagem das leituras nem com a janela de 1300–1600 pb.")
-lin.append(f"**Concluímos.** Os parâmetros que mais mudam o perfil são o limiar de identidade, a base de dados e o classificador. A percentagem de Pseudomonadota vai de {pt(P1.pct_Pseudomonadota.min(), 0)} % a {pt(P1.pct_Pseudomonadota.max(), 0)} %.")
-lin.append(f"**Concluímos.** Em Veselovsky, a separação entre solos em sorteios 3 contra 3 é recuperada em {pt(acertos, 0)} % dos sorteios, contra {pt(ctrl, 0)} % no controlo dentro do solo.")
-lin.append(f"**Não podemos concluir** que o p da nossa PERMANOVA seja significativo: com 3 contra 3 o p mínimo é 0,1 e obtivemos p = {pt(pm['p'], 2)}.")
-lin.append("**Não podemos concluir** a composição verdadeira dos solos: a fração classificada, o filo dominante e a riqueza dependem do limiar de identidade, da base e do classificador, e não temos uma referência independente para escolher entre eles.")
+lin.append(f"**Conclui-se.** A separação Floresta/Jardim em 2025 é a melhor das 10 partições possíveis em {n_sep} de {len(sep)} testes de parâmetros, e não muda com a aparagem das leituras nem com a janela de 1300–1600 pb.")
+lin.append(f"**Conclui-se.** Os parâmetros que mais mudam o perfil são o limiar de identidade, a base de dados e o classificador. A percentagem de Pseudomonadota vai de {pt(P1.pct_Pseudomonadota.min(), 0)} % a {pt(P1.pct_Pseudomonadota.max(), 0)} %.")
+lin.append(f"**Conclui-se.** Em Veselovsky, a separação entre solos em sorteios 3 contra 3 é recuperada em {pt(acertos, 0)} % dos sorteios, contra {pt(ctrl, 0)} % no controlo dentro do solo.")
+lin.append(f"**Não se pode concluir** que o p da PERMANOVA de 2025 seja significativo: com 3 contra 3 o p mínimo é 0,1 e o valor obtido foi p = {pt(pm['p'], 2)}.")
+lin.append("**Não se pode concluir** a composição verdadeira dos solos: a fração classificada, o filo dominante e a riqueza dependem do limiar de identidade, da base e do classificador, e não há uma referência independente para escolher entre eles.")
 pobres = int((s26.Retidas < 100).sum())
-lin.append(f"**Não podemos concluir** nada firme sobre as bibliotecas de 2026: {pobres} das {len(s26)} têm menos de 100 leituras retidas.")
-lin.append("**Não juntámos** os nossos dados com os de Veselovsky: os solos, as regiões e os protocolos são outros.")
+lin.append(f"**Não se pode concluir** nada firme sobre as bibliotecas de 2026: {pobres} das {len(s26)} têm menos de 100 leituras retidas.")
+lin.append("**Não se juntaram** os dados de 2025 aos de Veselovsky: os solos, as regiões e os protocolos são outros.")
 from IPython.display import Markdown
 Markdown("\\n\\n".join("- " + l for l in lin))
 ''')

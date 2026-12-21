@@ -84,7 +84,7 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 - A janela de comprimento só conta em leituras brutas e estreitas (1300–1600 pb deixa passar cerca de 61 %); com leituras aparadas e Q ≥ 10 nada muda, e o downstream completo sobre elas não altera nenhuma das 13 conclusões comparadas.
 - A identidade mínima, a base e o classificador mudam muito o perfil: Pseudomonadota vale 68 % com os parâmetros de referência e cerca de 44–47 % com identidade 80 %, SILVA ou Emu; Acidobacteriota sobe de 2,6 % para 13–15 %.
 - A divisão Floresta/Jardim é a melhor das 10 partições em todos os testes com estatística. Com 3 contra 3 o p mínimo é 0,1.
-- Nos dados públicos de Veselovsky et al. (reprocessados com os mesmos parâmetros e subamostrados a 6 500 leituras), sorteios de 3 amostras independentes contra 3 dão a divisão verdadeira como melhor partição em quase 100 % dos sorteios entre solos e em cerca de 10 % no controlo dentro do solo. O nosso R² (0,48) está dentro da gama dos sorteios.
+- Nos dados públicos de Veselovsky et al. (reprocessados com os mesmos parâmetros e subamostrados a 6 500 leituras), sorteios de 3 amostras independentes contra 3 dão a divisão verdadeira como melhor partição em quase 100 % dos sorteios entre solos e em cerca de 10 % no controlo dentro do solo. O R² de 2025 (0,48) está dentro da gama dos sorteios.
 - Tudo está em `notebooks/comparacao.html`, que lê as tabelas `P1_*` e `V*` e corre em poucos minutos.
 
 ### O que se verificou
@@ -96,10 +96,10 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 - Com 3 réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025 (10 partições distintas dos rótulos).
 - Estas leituras estão afetadas por pseudo-replicação em 2026 (as bibliotecas de 10 e 20 ng são da mesma amostra); a PERMANOVA com uma biblioteca por amostra (n = 9) dá R² = 0,26 e p = 0,033.
 
-## O que aprendi
+## Lições
 
 - **Reproduzir o upstream antes de o estender.** Só depois de a corrida limpa do wf-16s dar a tabela de contagens idêntica à tabela original do curso (21 colunas) fez sentido mexer em parâmetros.
-- **Os parâmetros por omissão são decisões, não factos.** A janela de comprimento, a identidade e a cobertura mudam a fração classificada. Guardar os alinhamentos (PAF) transformou um varrimento de dias em segundos, e foi assim que se viu que o limiar de identidade do wf-16s não conta indels.
+- **Os parâmetros por omissão são decisões, não factos.** A janela de comprimento, a identidade e a cobertura mudam a fração classificada. Guardar os alinhamentos (PAF) transformou um varrimento de dias em segundos, e o que mostrou que o limiar de identidade do wf-16s não conta indels.
 - **O desenho experimental limita mais do que o método.** Com 3 réplicas por grupo a PERMANOVA não consegue p < 0,1, e as bibliotecas de 10 e 20 ng da mesma amostra são pseudo-replicação. Contá-las como independentes dá confiança que os dados não têm.
 - **A profundidade é um resultado, não um detalhe.** Seis das dez bibliotecas de 2026 têm menos de 100 leituras, sem relação com a concentração ou a pureza do DNA. Ver o QC antes de interpretar a ecologia evita explicar com biologia o que é falha de biblioteca.
 - **Escrever os testes de permutação à mão ensina o que cada um mede**: a PERMANOVA testa diferença de centro, o PERMDISP diferença de dispersão, e podem discordar.

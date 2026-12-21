@@ -74,7 +74,7 @@ tab_n, met_n, hits_n = processar(NOSSAS, E.OUT / f"paf_nossas{N}", U.SOLO25)
 met_v = met_v.join(amostras[["solo", "variante", "profundidade", "unidade", "replica"]])
 met_v.insert(0, "conjunto", "Veselovsky 2025")
 met_n = met_n.join(meta.loc[U.SOLO25, ["Solo", "Amostra"]].rename(columns={"Solo": "solo", "Amostra": "variante"}).astype(str))
-met_n.insert(0, "conjunto", "nosso 2025")
+met_n.insert(0, "conjunto", "JBP 2025")
 pd.concat([met_v, met_n]).to_csv(E.TAB / "V3_bibliotecas.tsv", sep="\t", float_format="%.3f")
 
 fv = E.filter_counts(tab_v, MINABUND, 0.0, False)
@@ -86,7 +86,7 @@ P_v = (fv / fv.sum()).T                      # bibliotecas x géneros (proporç�
 # identidade da melhor correspondência (alinhamentos dentro da janela)
 bins = np.arange(60, 100.5, 1)
 hist = {}
-for nome, hs in (("Veselovsky 2025", hits_v), ("nosso 2025", hits_n)):
+for nome, hs in (("Veselovsky 2025", hits_v), ("JBP 2025", hits_n)):
     v = pd.concat([h[(h.ql >= LMIN) & (h.ql <= LMAX)].ident for h in hs.values()])
     hist[nome] = np.histogram(v.dropna(), bins=bins)[0] / v.notna().sum()
 pd.DataFrame(hist, index=bins[:-1]).rename_axis("identidade_min").to_csv(E.TAB / "V6_identidade.tsv", sep="\t", float_format="%.5f")
@@ -101,7 +101,7 @@ for solo, d in amostras.groupby("solo"):
     comp[f"Veselovsky: {solo}"] = filo_v[d.index].mean(axis=1)
 for solo in ("Floresta", "Jardim"):
     cols = [b for b in U.SOLO25 if str(meta.loc[b, "Solo"]) == solo]
-    comp[f"nosso: {solo}"] = filo_n[cols].mean(axis=1)
+    comp[f"JBP: {solo}"] = filo_n[cols].mean(axis=1)
 comp = pd.DataFrame(comp).fillna(0)
 comp = comp.loc[comp.mean(axis=1).sort_values(ascending=False).index]
 comp.rename_axis("filo").to_csv(E.TAB / "V4_filos.tsv", sep="\t", float_format="%.3f")
@@ -142,7 +142,7 @@ cols_f = [b for b in U.SOLO25 if str(meta.loc[b, "Solo"]) == "Floresta"]
 cols_j = [b for b in U.SOLO25 if str(meta.loc[b, "Solo"]) == "Jardim"]
 P_n = (fn / fn.sum()).T
 nossa = teste_nn(d2_de(P_n, cols_f + cols_j), 3)
-print("nossa separação (subamostra de 6 500 leituras):", {k: round(v, 3) if isinstance(v, float) else v for k, v in nossa.items()})
+print("separação de 2025 (subamostra de 6 500 leituras):", {k: round(v, 3) if isinstance(v, float) else v for k, v in nossa.items()})
 
 # ------------------------------------------------------------------ sorteios
 rng = np.random.default_rng(SEMENTE)

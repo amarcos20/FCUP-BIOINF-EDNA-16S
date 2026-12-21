@@ -57,7 +57,7 @@ nossa = V2.dropna(subset=["nossa_R2"]).iloc[0]
 fig, ax = plt.subplots(2, 1, figsize=(W, 4.6))
 for comp, g in d3.groupby("comparacao"):
     ax[0].hist(g.R2, bins=np.linspace(0, 1, 41), histtype="step", lw=1.2, density=True, label=comp.replace(" meadow black", " meadow").replace("Black leached", "Black l."))
-ax[0].axvline(nossa.nossa_R2, color="k", ls="--", lw=1, label="nossa (Floresta/Jardim)")
+ax[0].axvline(nossa.nossa_R2, color="k", ls="--", lw=1, label="2025 (Floresta/Jardim)")
 ax[0].set_xlabel("R² em sorteios de 3 contra 3"); ax[0].set_ylabel("Densidade"); ax[0].legend(frameon=False, fontsize=5.5)
 e = V2[(V2.tipo == "entre solos") & (V2.modo == "todas as profundidades")].groupby("n").pct_melhor_particao.mean()
 c = V2[(V2.tipo == "dentro do solo") & (V2.modo == "todas as profundidades")].groupby("n").pct_melhor_particao.mean()
@@ -68,13 +68,13 @@ ax[1].plot(acaso.index, acaso.values, "k:", label="esperado ao acaso")
 ax[1].set_xlabel("Amostras independentes por grupo"); ax[1].set_ylabel("% de sorteios em que a divisão\nverdadeira é a melhor partição"); ax[1].set_xticks(sorted(V2.n.unique())); ax[1].legend(frameon=False, fontsize=6)
 sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F9_sorteios.png", dpi=300); plt.close()
 
-# F10: identidade e filos, nosso contra Veselovsky
+# F10: identidade e filos, 2025 contra Veselovsky
 fig, ax = plt.subplots(2, 1, figsize=(W, 4.6))
 for c_, cor in zip(V6.columns, ("#c2791c", "#2b7a4b")):
     ax[0].step(V6.index, V6[c_], where="post", color=cor, lw=1.2, label=c_)
 ax[0].axvline(95, color="k", ls=":", lw=.8); ax[0].set_xlabel("Identidade da melhor correspondência (%)"); ax[0].set_ylabel("Fração de leituras"); ax[0].legend(frameon=False, fontsize=6)
 top = V4.head(7); top = pd.concat([top, (100 - top.sum()).rename("Outros").to_frame().T])
-top.T.rename(index=lambda s: s.replace("Veselovsky: ", "V: ").replace("nosso: ", "N: ").replace(" meadow black", " meadow")).plot(kind="barh", stacked=True, ax=ax[1], colormap="tab20", width=.8)
+top.T.rename(index=lambda s: s.replace("Veselovsky: ", "V: ").replace("JBP: ", "JBP: ").replace(" meadow black", " meadow")).plot(kind="barh", stacked=True, ax=ax[1], colormap="tab20", width=.8)
 ax[1].set_xlabel("Abundância relativa (%)"); ax[1].legend(frameon=False, fontsize=5, bbox_to_anchor=(1, 1), loc="upper left"); ax[1].tick_params(axis="y", labelsize=6)
 sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F10_comparacao.png", dpi=300); plt.close()
 print("figuras:", sorted(p.name for p in OUT.glob("F*.png")))
