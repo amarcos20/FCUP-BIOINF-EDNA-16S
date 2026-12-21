@@ -1,5 +1,6 @@
 """Funções partilhadas da análise downstream em Python (réplica e extensão do guião em R)."""
 import warnings; warnings.filterwarnings("ignore")
+import os
 import re
 from pathlib import Path
 
@@ -9,9 +10,13 @@ from scipy.spatial.distance import pdist, squareform
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT.parent / "SGM_26"
-OUT = ROOT / "results" / "python"
-FIG = OUT / "figures"
-TAB = OUT / "tables"
+OUT = ROOT / "results" / "python"            # entradas partilhadas (PAF, comprimentos, QC)
+# EDNA_VARIANTE escolhe outra análise (por exemplo "aparada_1300_1600"): as tabelas e figuras vão para results/variantes/<nome>/
+# e as contagens vêm de results/variantes/<nome>/contagens_genero.tsv. Sem a variável, corre a referência (results/python/).
+VARIANTE = os.environ.get("EDNA_VARIANTE", "")
+SAIDA = ROOT / "results" / "variantes" / VARIANTE if VARIANTE else OUT
+FIG = SAIDA / "figures"
+TAB = SAIDA / "tables"
 for p in (FIG, TAB):
     p.mkdir(parents=True, exist_ok=True)
 
@@ -74,7 +79,7 @@ def load_metadata():
 # ----------------------------------------------------------------- contagens
 def load_counts(path=None):
     """Tabela género x biblioteca (índice = linhagem completa)."""
-    path = path or COURSE / "epi2me_results" / "abundance_table_genus_25_26.tsv"
+    path = path or (SAIDA / "contagens_genero.tsv" if VARIANTE else COURSE / "epi2me_results" / "abundance_table_genus_25_26.tsv")
     a = pd.read_csv(path, sep="\t", index_col=0)
     return a.drop(columns=[c for c in ("total",) if c in a.columns])
 

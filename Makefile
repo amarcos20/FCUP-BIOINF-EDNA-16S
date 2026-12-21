@@ -17,7 +17,7 @@ T     := results/python/tables
 DADOS := $(COURSE)/metadados_25.csv $(COURSE)/metadados_26.xlsx $(COURSE)/epi2me_results/abundance_table_genus_25_26.tsv
 PAF   := results/python/paf
 
-.PHONY: all image lock upstream paf sets analysis article clean
+.PHONY: all image lock upstream paf sets variante analysis article clean
 
 all: article
 
@@ -91,7 +91,20 @@ $(S)/figures: $(S)/p1 python/06_article_figs.py python/07_workflow_fig.py python
 analysis: $(S)/figures
 
 article: $(S)/article
-$(S)/article: article/render.py article/content.py $(S)/figures
+# Fase 2: o mesmo downstream, sobre as leituras aparadas e a janela 1300-1600 pb, em results/variantes/aparada_1300_1600/
+VAR  := aparada_1300_1600
+RUNV := $(subst --cleanenv,--cleanenv --env EDNA_VARIANTE=$(VAR),$(RUN))
+variante: $(S)/variante
+$(S)/variante: python/11_variante_aparada.py python/lineage.py python/12_comparar_variante.py analysis/variante.R python/02_downstream.py python/03_explore.py python/09_course_figs.py $(S)/sets $(S)/stats
+	$(RUNV) python python/11_variante_aparada.py
+	$(RUNV) python python/02_downstream.py
+	$(RUNV) python python/03_explore.py
+	$(RUNV) Rscript analysis/variante.R
+	$(RUNV) python python/09_course_figs.py
+	$(RUNV) python python/12_comparar_variante.py
+	touch $@
+
+$(S)/article: article/render.py article/content.py $(S)/figures $(S)/variante
 	$(RUN) python $<
 	touch $@
 

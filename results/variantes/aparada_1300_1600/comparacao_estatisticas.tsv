@@ -1,0 +1,63 @@
+grupo	estatistica	referencia	aparada_1300_1600	diferenca
+PERMANOVA	PERMANOVA solo, 2025 (n = 6): R2	0.4755	0.4746	-0.0009
+PERMANOVA	PERMANOVA solo, 2025 (n = 6): p	0.1003	0.1003	0.0000
+PERMANOVA	PERMANOVA solo, 10 bibliotecas: R2	0.2499	0.2525	0.0026
+PERMANOVA	PERMANOVA solo, 10 bibliotecas: p	0.0406	0.0406	0.0000
+PERMANOVA	PERMANOVA ano, 10 bibliotecas: R2	0.1323	0.1340	0.0017
+PERMANOVA	PERMANOVA ano, 10 bibliotecas: p	0.2568	0.2484	-0.0084
+PERMANOVA	PERMANOVA solo, uma biblioteca por amostra (n = 9): R2	0.2640	0.2656	0.0016
+PERMANOVA	PERMANOVA solo, uma biblioteca por amostra (n = 9): p	0.0334	0.0334	0.0000
+PERMANOVA	PERMANOVA ano, uma biblioteca por amostra (n = 9): R2	0.1198	0.1223	0.0025
+PERMANOVA	PERMANOVA ano, uma biblioteca por amostra (n = 9): p	0.4122	0.4119	-0.0003
+ANOSIM	ANOSIM solo 2025: R	0.6296	0.6296	0.0000
+ANOSIM	ANOSIM solo 2025: p	0.1003	0.1003	0.0000
+PERMDISP	PERMDISP solo 2025: F	9.4873	9.5131	0.0258
+PERMDISP	PERMDISP solo 2025: p	0.1003	0.1003	0.0000
+Mantel	Mantel (geografia x Bray): r	0.3929	0.3929	0.0000
+Mantel	Mantel: p	0.1481	0.1481	0.0000
+distâncias	bray_intra_ano	0.5238	0.5218	-0.0019
+distâncias	bray_entre_anos	0.5578	0.5571	-0.0007
+distâncias	bray_medio_entre_solos_2025	0.5033	0.5020	-0.0013
+distâncias	replica_tecnica_SJ4_bray	0.3610	0.3346	-0.0265
+distâncias	jaccard_generos_entre_anos	0.3168	0.3187	0.0020
+géneros e taxa diferenciais	generos_2025	310.0000	310.0000	0.0000
+géneros e taxa diferenciais	generos_2026	114.0000	112.0000	-2.0000
+géneros e taxa diferenciais	generos_partilhados	102.0000	102.0000	0.0000
+géneros e taxa diferenciais	x7_n_testados	132.0000	135.0000	3.0000
+géneros e taxa diferenciais	x7_min_q	0.3882	0.3649	-0.0234
+géneros e taxa diferenciais	n_bibliotecas_modelo_conjunto	10.0000	10.0000	0.0000
+comunidade simulada	comunidade simulada: total	11738.0000	10757.0000	-981.0000
+comunidade simulada	comunidade simulada: nao_classif_pct	12.9068	5.3639	-7.5428
+comunidade simulada	comunidade simulada: top3_pct	96.5568	96.5619	0.0051
+comunidade simulada	comunidade simulada: n_generos	10.0000	9.0000	-1.0000
+rarefação	riqueza rarefeita a 130 leituras, 2025	60.0000	63.3300	3.3300
+rarefação	riqueza rarefeita a 130 leituras, 2026	62.7500	62.7500	0.0000
+diversidade alfa	alfa Riqueza: p exato Floresta vs Jardim	0.3000	0.3000	0.0000
+diversidade alfa	alfa Shannon: p exato Floresta vs Jardim	1.0000	1.0000	0.0000
+diversidade alfa	alfa Simpson: p exato Floresta vs Jardim	0.9000	0.9000	0.0000
+diversidade alfa	alfa Pielou: p exato Floresta vs Jardim	0.2000	0.2000	0.0000
+diversidade alfa	alfa Hill1: p exato Floresta vs Jardim	0.8000	0.8000	0.0000
+diversidade alfa	alfa Hill2: p exato Floresta vs Jardim	1.0000	1.0000	0.0000
+profundidade	bibliotecas com leituras retidas (todas)	11.0000	11.0000	0.0000
+profundidade	leituras retidas, soma	25182.0000	25183.0000	1.0000
+profundidade	bibliotecas de 2026 com >= 100 leituras retidas	4.0000	4.0000	0.0000
+R2 por nível e distância	R2 Filo, bray	0.5745	0.5684	-0.0061
+R2 por nível e distância	R2 Filo, jaccard	0.4615	0.3728	-0.0887
+R2 por nível e distância	R2 Filo, hellinger	0.5423	0.5378	-0.0045
+R2 por nível e distância	R2 Filo, aitchison	0.5943	0.5818	-0.0125
+R2 por nível e distância	R2 Classe, bray	0.4626	0.4586	-0.0040
+R2 por nível e distância	R2 Classe, jaccard	0.3237	0.2937	-0.0300
+R2 por nível e distância	R2 Classe, hellinger	0.4897	0.4853	-0.0044
+R2 por nível e distância	R2 Classe, aitchison	0.4381	0.4372	-0.0009
+R2 por nível e distância	R2 Ordem, bray	0.5469	0.5447	-0.0022
+R2 por nível e distância	R2 Ordem, jaccard	0.3812	0.3654	-0.0158
+R2 por nível e distância	R2 Ordem, hellinger	0.4857	0.4824	-0.0033
+R2 por nível e distância	R2 Ordem, aitchison	0.4270	0.4208	-0.0062
+R2 por nível e distância	R2 Familia, bray	0.5436	0.5433	-0.0003
+R2 por nível e distância	R2 Familia, jaccard	0.3720	0.3630	-0.0090
+R2 por nível e distância	R2 Familia, hellinger	0.5041	0.5034	-0.0007
+R2 por nível e distância	R2 Familia, aitchison	0.4206	0.4183	-0.0023
+R2 por nível e distância	R2 Genero, bray	0.4755	0.4746	-0.0009
+R2 por nível e distância	R2 Genero, jaccard	0.3167	0.3084	-0.0083
+R2 por nível e distância	R2 Genero, hellinger	0.4441	0.4413	-0.0028
+R2 por nível e distância	R2 Genero, aitchison	0.3498	0.3453	-0.0045

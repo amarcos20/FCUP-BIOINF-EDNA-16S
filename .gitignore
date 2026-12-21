@@ -7,6 +7,12 @@ results/python/*
 !results/python/tables/
 !results/python/figures/
 !results/python/fastq_qc.tsv
+!results/variantes/
+results/variantes/*/*
+!results/variantes/*/tables/
+!results/variantes/*/figures/
+!results/variantes/*/comparacao_*.tsv
+results/variantes/*/tables/metadados.tsv
 *.fastq.gz
 *.bam
 *.bai
