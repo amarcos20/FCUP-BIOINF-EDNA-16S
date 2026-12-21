@@ -1,6 +1,8 @@
-"""Gera article/artigo.html: o mesmo artigo (article/content.py) numa página única, com figuras embutidas."""
+"""Gera article/artigo.html: o relatório com o aspeto do DOCX (folha A4, logótipo e banner do modelo, resumo em caixa cinzenta,
+texto a duas colunas), numa página única com figuras embutidas. O conteúdo vem de article/content.py."""
 import base64
 import html
+import io
 import re
 import sys
 from pathlib import Path
@@ -11,7 +13,7 @@ import content as C  # noqa: E402
 
 
 def inline(text):
-    """*itálico*, **negrito**, ^citações^ -> HTML (as citações ligam às referências)."""
+    """*itálico*, **negrito**, ^citações^ -> HTML (as citações numéricas ligam às referências)."""
     out = []
     for part in re.split(r"(\*\*.+?\*\*|\*.+?\*|\^.+?\^)", str(text)):
         if not part:
@@ -23,8 +25,7 @@ def inline(text):
         elif part.startswith("^"):
             nums = [n.strip() for n in part[1:-1].split(",")]
             if all(n.isdigit() for n in nums):
-                links = ",".join(f'<a href="#ref-{n}">{n}</a>' for n in nums)
-                out.append(f"<sup>{links}</sup>")
+                out.append("<sup>" + ",".join(f'<a href="#ref-{n}">{n}</a>' for n in nums) + "</sup>")
             else:
                 out.append(f"<sup>{html.escape(part[1:-1])}</sup>")
         else:
@@ -32,74 +33,86 @@ def inline(text):
     return "".join(out)
 
 
-def img(path):
-    p = ROOT / path
-    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+def modelo(nome, largura=None):
+    """Imagem do modelo da UC (article/assets, fora do git). O banner é convertido para JPEG leve."""
+    f = ROOT / "article" / "assets" / nome
+    if not f.exists():
+        return ""
+    if largura is None:
+        return "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
+    from PIL import Image
+    im = Image.open(f).convert("RGB")
+    im = im.resize((largura, round(im.height * largura / im.width)))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=82)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-body, nfig, ntab, h1_atual = [], 0, 0, ""
+def figura(path):
+    return "data:image/png;base64," + base64.b64encode((ROOT / path).read_bytes()).decode()
+
+
+body, nfig, ntab = [], 0, 0
 for blk in C.BLOCKS:
     k = blk[0]
     if k == "h1":
-        h1_atual = blk[1]
-        body.append(f'<h2 id="s{len(body)}">{inline(blk[1])}</h2>')
+        body.append(f"<h2>{inline(blk[1])}</h2>")
     elif k == "h2":
         body.append(f"<h3>{inline(blk[1])}</h3>")
     elif k == "p":
         body.append(f"<p>{inline(blk[1])}</p>")
     elif k == "fig":
         nfig += 1
-        body.append(f'<figure id="fig{nfig}"><img src="{img(blk[1])}" alt="Figura {nfig}" loading="eager">'
+        body.append(f'<figure id="fig{nfig}"><img src="{figura(blk[1])}" alt="Figura {nfig}">'
                     f"<figcaption><strong>Figura {nfig}</strong> – {inline(blk[2])}</figcaption></figure>")
     elif k == "table":
         ntab += 1
+        larga = len(blk[2]) >= 7 or len(blk[3]) > 14          # ocupa as duas colunas (como uma secção contínua no Word)
         head = "".join(f"<th>{inline(h)}</th>" for h in blk[2])
         rows = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in blk[3])
         nota = f'<p class="nota">{inline(blk[4])}</p>' if len(blk) > 4 and blk[4] else ""
-        longa = " longa" if len(blk[3]) > 14 else ""
-        body.append(f'<figure class="tabela{longa}" id="tab{ntab}"><figcaption><strong>Tabela {ntab}</strong> – {inline(blk[1])}</figcaption>'
+        body.append(f'<figure class="tabela{" larga" if larga else ""}" id="tab{ntab}"><figcaption><strong>Tabela {ntab}</strong> – {inline(blk[1])}</figcaption>'
                     f'<div class="rolagem"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>{nota}</figure>')
     elif k == "refs":
-        itens = "".join(f'<li id="ref-{i}">{inline(r)}</li>' for i, r in enumerate(C.REFERENCES, 1))
-        body.append(f'<ol class="refs">{itens}</ol>')
+        body.append('<ol class="refs">' + "".join(f'<li id="ref-{i}">{inline(r)}</li>' for i, r in enumerate(C.REFERENCES, 1)) + "</ol>")
 
-autores = inline(re.sub(r"\s*\(\d+\)", "", C.AUTHORS.replace("^a^", "")))  # sem números de estudante
+autores = inline(re.sub(r"\s*\(\d+\)", "", C.AUTHORS.replace("^a^", "")))   # sem números de estudante
 afil = "".join(f"<p>{inline(a)}</p>" for a in C.AFFILIATIONS)
-resumo = inline(C.ABSTRACT)
-toc = "".join(f'<a href="#s{i}">{html.escape(b[1])}</a>' for i, b in enumerate(C.BLOCKS) if b[0] == "h1" and b[1] != "Referências" for i in [i])
-
+logo, banner = modelo("tpl-000.png"), modelo("tpl-001.png", 1000)
+imgs = (f'<img class="logo" src="{logo}" alt="Logótipo">' if logo else "") + (f'<img class="banner" src="{banner}" alt="">' if banner else "")
 CSS = (ROOT / "article" / "artigo.css").read_text(encoding="utf-8")
+
 doc = f"""<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Microbiomas do solo por 16S nanopore</title>
-<meta name="claude:search" content="Artigo científico em português sobre microbiomas de solo do Jardim Botânico do Porto por sequenciação nanopore do gene 16S completo. Apresenta resumo, métodos, resultados com figuras e tabelas, discussão e referências, e compara os parâmetros de análise com um conjunto público. Lê-se como um artigo de revista numa só coluna.">
+<meta name="claude:search" content="Relatório científico em português sobre microbiomas de solo do Jardim Botânico do Porto por sequenciação nanopore do gene 16S completo, numa folha A4 com resumo em caixa cinzenta e texto a duas colunas. Tem figuras, tabelas, discussão e referências, e compara os parâmetros de análise com um conjunto público.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 {CSS}
 </style>
 </head>
 <body>
+<div class="folha">
 <header class="topo">
-<p class="tipo">Artigo · Sequenciação de Genomas e Metagenomas</p>
+{imgs}
 <h1>{inline(C.TITLE)}</h1>
-<p class="autores">{autores}</p>
+<p class="autores">{autores}<sup>a</sup></p>
 <div class="afil">{afil}</div>
+<section class="resumo"><h2>Resumo</h2><p>{inline(C.ABSTRACT)}</p><p class="palavras"><strong>Palavras-chave:</strong> {html.escape(C.KEYWORDS)}</p></section>
 </header>
-<main>
-<section class="resumo"><h2>Resumo</h2><p>{resumo}</p><p class="palavras"><strong>Palavras-chave:</strong> {html.escape(C.KEYWORDS)}</p></section>
-<nav class="indice" aria-label="Secções">{toc}</nav>
-<article>
+<main class="corpo">
 {chr(10).join(body)}
-</article>
 </main>
+<footer class="rodape">{html.escape(C.SHORT_AUTHORS)} (2026) · Microbiomas do solo por 16S nanopore (FCUP, 2026)</footer>
+</div>
 </body>
 </html>
 """
 out = ROOT / "article" / "artigo.html"
 out.write_text(doc, encoding="utf-8")
-print("escrito", out, f"{len(doc)/1e6:.2f} MB", nfig, "figuras", ntab, "tabelas")
+print("escrito", out, f"{len(doc)/1e6:.2f} MB;", nfig, "figuras,", ntab, "tabelas")

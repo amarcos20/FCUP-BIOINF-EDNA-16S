@@ -147,6 +147,10 @@ def build_docx(path):
     # ---- primeira secção (1 coluna): logótipo, banner, autores, resumo
     doc.add_picture(str(HERE / "assets/tpl-000.png"), width=Cm(3.6))
     doc.add_picture(str(HERE / "assets/tpl-001.png"), width=Cm(12.2))
+    tp = doc.add_paragraph()
+    tp.paragraph_format.space_before = Pt(6)
+    tp.paragraph_format.space_after = Pt(4)
+    run(tp, C.TITLE, "b", 14, None, "Open Sans")
     para(f"{C.AUTHORS}^a^", "l", 9.5, 0)
     for line in C.AFFILIATIONS:
         p = para(line, "l", 7, 0, color="7F7F7F")
@@ -239,7 +243,7 @@ def build_docx(path):
             n_tab += 1
             add_table(f"**Tabela {n_tab}** – {blk[1]}", blk[2], blk[3], blk[4] if len(blk) > 4 else None,
                       blk[5] if len(blk) > 5 else None,
-                      blk[6] if len(blk) > 6 else 7.5)
+                      7.0)  # tamanho de letra igual em todas as tabelas
         elif kind == "refs":
             for i, r in enumerate(C.REFERENCES, 1):
                 p = para(f"{i}. {r}", "l", 8, 2)
@@ -356,7 +360,7 @@ def build_pdf(path):
         elif kind == "table":
             n_tab += 1
             header, rows = blk[2], blk[3]
-            table_fs = blk[6] if len(blk) > 6 else 6.8
+            table_fs = 7.0  # tamanho de letra igual em todas as tabelas
             table_tc = ParagraphStyle(f"tc{n_tab}", parent=tc, fontSize=table_fs, leading=table_fs + 1.2)
             table_tch = ParagraphStyle(f"tch{n_tab}", parent=table_tc, fontName="AR-B")
             data = [[Paragraph(mk(h), table_tch) for h in header]] + [[Paragraph(mk(str(v)), table_tc) for v in r] for r in rows]
