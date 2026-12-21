@@ -237,7 +237,7 @@ BLOCKS = [
     ("p", f"A distância e o nível taxonómico alteram o R² do solo entre {pt(X2.R2.min())} e {pt(X2.R2.max())} (Tab. 4); Jaccard dá valores mais baixos e o Aitchison dá mais peso a géneros raros. "
           f"Dos {K['x7_n_testados']} géneros testados, nenhum é diferencial após correção para múltiplos testes (menor q = {pt(K['x7_min_q'])}). "
           f"No SIMPER, os que mais contribuem são {', '.join(list(K['simper_top5'])[:4])}; *Massilia* e *Sporosarcina* são mais abundantes no jardim e *Usitatibacter*, *Ferruginibacter* e *Terrimonas* na floresta. "
-          "Tratamo-las como hipóteses."),
+          "São hipóteses."),
     ("table", "Separação Floresta/Jardim em 2025 (PERMANOVA, R²) por nível taxonómico e distância.",
      ["Nível", "Bray", "Jaccard", "Hellinger", "Aitchison"],
      [[lv] + [pt(X2[(X2.Nivel == lv) & (X2.Metrica == m)].R2.iloc[0]) for m in ("bray", "jaccard", "hellinger", "aitchison")] for lv in ("Filo", "Classe", "Ordem", "Familia", "Genero")],
@@ -265,8 +265,8 @@ BLOCKS = [
     ("p", f"Nas {n_ves} bibliotecas públicas, o solo explica R² = {pt(ves_solo.R2)} da composição (PERMANOVA, p = {pt(ves_solo.p, 4)}); com uma biblioteca por parcela (n = {int(ves_solo_u.n)}), R² = {pt(ves_solo_u.R2)}. "
           f"O PERMDISP também é significativo (F = {pt(ves_disp.F, 1)}), por isso parte da diferença pode ser de dispersão. "
           f"A riqueza não difere entre solos (Kruskal-Wallis p = {pt(ves_ri.p, 2)}), mas o Shannon sim, e é mais baixo no solo Black leached (Fig. 10). "
-          f"Com os nossos parâmetros, {pt(vm.pct_classificadas, 0)} % das leituras recebem género, contra {pt(nm.pct_classificadas, 0)} % nas nossas seis bibliotecas, e a identidade mediana da melhor correspondência é {pt(vm.ident_mediana, 1)} % e {pt(nm.ident_mediana, 1)} %. "
-          "A composição por filo é outra: Bacillota e Actinomycetota pesam mais nos solos deles do que nos nossos. Um dos 48 conjuntos (26_ONT) tem comprimento médio de 1 151 pb e foi mantido."),
+          f"Com os mesmos parâmetros, {pt(vm.pct_classificadas, 0)} % das leituras recebem género, contra {pt(nm.pct_classificadas, 0)} % nas nossas seis bibliotecas, e a identidade mediana da melhor correspondência é {pt(vm.ident_mediana, 1)} % e {pt(nm.ident_mediana, 1)} %. "
+          "A composição por filo é outra: Bacillota e Actinomycetota pesam mais nos solos deles do que nos nossos. Uma das 48 bibliotecas (26_ONT) tem comprimento médio de 1 151 pb e foi mantido."),
     ("h2", "Comparação: a nossa separação e os sorteios de 3 contra 3"),
     ("p", f"Em sorteios de 3 amostras independentes contra 3 entre solos de Veselovsky, a divisão verdadeira é a melhor das 10 partições em {pt(V2e.pct_melhor_particao.min(), 1)}–{pt(V2e.pct_melhor_particao.max(), 1)} % dos sorteios; "
           f"em divisões arbitrárias dentro do mesmo solo, em {pt(V2d.pct_melhor_particao.min(), 1)}–{pt(V2d.pct_melhor_particao.max(), 1)} % (o acaso dá 10 %) (Fig. 9, Tab. 6). "
@@ -292,9 +292,9 @@ BLOCKS = [
           f"O sentido da diferença de Shannon entre solos não é estável ({ROB_SHAN[0]} de {ROB_SHAN[1]} cenários) e não o tratamos como resultado. "
           "A riqueza compara-se com rarefação e nunca entre bibliotecas de profundidades muito diferentes."),
     ("h2", "O filo dominante e o limiar de identidade"),
-    ("p", f"Pseudomonadota é o filo mais abundante em todos os testes, mas {pt(ref.pct_Pseudomonadota, 0)} % é um valor da referência, e não da comunidade. "
+    ("p", f"Pseudomonadota é o filo mais abundante em todos os testes, mas os {pt(ref.pct_Pseudomonadota, 0)} % pertencem aos parâmetros de referência e não são uma medida da comunidade. "
           f"Com identidade 80 %, SILVA ou Emu desce para {pt(emu.pct_Pseudomonadota, 0)}–{pt(a80.pct_Pseudomonadota, 0)} % e Acidobacteriota sobe de {pt(ref.pct_Acidobacteriota, 0)} % para 13–15 %. "
-          "Um limiar de 95 % deixa de fora mais leituras de filos mal representados na base (como Acidobacteriota) do que de Pseudomonadota, e por isso aumenta a parte destes. "
+          "Uma explicação possível, que não testámos, é que o limiar de 95 % exclui mais leituras de filos mal representados na base (como Acidobacteriota) e, por isso, aumenta a parte de Pseudomonadota. "
           "As leituras de solo têm identidade modal de 91–93 %, contra cerca de 98 % na comunidade simulada (Fig. 11). Isto sugere que muitos géneros do solo divergem das sequências da base e que o erro de sequenciação não explica sozinho a baixa classificação. "
           "Não temos uma comunidade de solo de composição conhecida e não podemos dizer qual dos perfis (referência, SILVA ou Emu) está mais perto da realidade. "
           "A cobertura da referência quase não importa, porque quase todas as leituras alinham em mais de 95 % da referência."),
@@ -303,7 +303,7 @@ BLOCKS = [
     ("h2", "Comparação com Veselovsky et al. (2025)"),
     ("p", "A separação que medimos com 3 amostras contra 3 é do tamanho das que se obtêm ao sortear 3 contra 3 num conjunto onde os solos se separam com folga (R² da PERMANOVA completa 0,41–0,45). "
           "Isto não prova que floresta e jardim sejam diferentes: os solos, a região, a extração e o protocolo de Veselovsky são outros, e com 3 contra 3 o p mínimo é 0,1. "
-          "Mostra que um R² como o nosso é o que se espera quando há diferença real, e que o controlo dentro do solo dá o valor ao acaso. Com 4–6 amostras por grupo a divisão verdadeira seria sempre a melhor partição naquele conjunto."),
+          "Mostra que um R² como o nosso é o que se obtém quando há diferença real, e que o controlo dentro do solo dá o valor esperado ao acaso. Com 4–6 amostras por grupo, a divisão verdadeira é sempre a melhor partição nesse conjunto."),
     ("h2", "Limites"),
     ("p", "Com três amostras por grupo a PERMANOVA não dá p < 0,1 em 2025; é uma propriedade do desenho. Juntar os dois anos aumenta o poder (p ≈ 0,03 com nove amostras independentes), mas só se o ano não tiver efeito. "
           "As cinco amostras de 2026 geraram dez bibliotecas, e só três amostras (SJ4, SF4 e SJ5) têm dados utilizáveis. "
@@ -315,7 +315,7 @@ BLOCKS = [
     ("p", f"A separação entre floresta e jardim em 2025 mantém-se em {n_best} de {len(com_stat)} testes de parâmetros e com leituras aparadas, mas com 3 amostras por grupo o p exato mínimo é 0,1 e não a consideramos significativa. "
           "O limiar de identidade, a base e o classificador mudam a fração classificada e o peso dos filos, e por isso as abundâncias absolutas dos filos não são resultado. "
           "O conjunto de Veselovsky mostra que uma separação do tamanho da nossa aparece em sorteios de 3 contra 3 de solos que se separam com folga. "
-          "A melhoria mais eficaz é laboratorial: mais amostras independentes por solo e agrupamento equimolar dos barcodes."),
+          "A melhoria mais provável é laboratorial: mais amostras independentes por solo e agrupamento equimolar dos barcodes."),
 
     ("h1", "Agradecimentos"),
     ("p", "À equipa docente de Sequenciação de Genomas e Metagenomas, pelos dados, pelos metadados e pelo guião de análise em R, e ao CIIMAR pela quantificação do DNA."),
