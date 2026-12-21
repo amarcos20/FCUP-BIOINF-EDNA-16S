@@ -362,7 +362,7 @@ REFERENCES = [
     "Weiss, S. *et al.* Normalization and microbiome sampling depth. *Microbiome* **5**, 27 (2017).",
     "Gloor, G. B., Macklaim, J. M., Pawlowsky-Glahn, V. & Egozcue, J. J. Microbiome datasets are compositional: and this is not optional. *Front. Microbiol.* **8**, 2224 (2017).",
     "Mann, H. B. & Whitney, D. R. On a test of whether one of two random variables is stochastically larger than the other. *Ann. Math. Stat.* **18**, 50–60 (1947).",
-    "Veselovsky, A. *et al.* Dados de sequenciação nanopore do gene 16S completo de solos (Frontiers in Microbiology, 2025). doi:10.3389/fmicb.2025.1633360; leituras públicas no BioProject PRJNA1190309 (ENA).",
+    "Veselovsky *et al.* *Front. Microbiol.* (2025). doi:10.3389/fmicb.2025.1633360. Leituras públicas: BioProject PRJNA1190309 (ENA).",
     "Quast, C. *et al.* The SILVA ribosomal RNA gene database project: improved data processing and web-based tools. *Nucleic Acids Res.* **41**, D590–D596 (2013).",
     "Curry, K. D. *et al.* Emu: species-level microbial community profiling of full-length 16S rRNA Oxford Nanopore sequencing data. *Nat. Methods* **19**, 845–853 (2022).",
     "De Coster, W. & Rademakers, R. NanoPack2: population-scale evaluation of long-read sequencing data. *Bioinformatics* **39**, btad311 (2023).",
