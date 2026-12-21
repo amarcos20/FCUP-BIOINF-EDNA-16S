@@ -17,7 +17,7 @@ T     := results/python/tables
 DADOS := $(COURSE)/metadados_25.csv $(COURSE)/metadados_26.xlsx $(COURSE)/epi2me_results/abundance_table_genus_25_26.tsv
 PAF   := results/python/paf
 
-.PHONY: all image lock upstream paf sets variante veselovsky analysis article clean
+.PHONY: all image lock upstream paf sets variante veselovsky notebook analysis article clean
 
 all: article
 
@@ -116,7 +116,21 @@ $(S)/veselovsky: python/13_veselovsky_subamostra.py python/14_veselovsky.py pyth
 	$(RUN) Rscript analysis/veselovsky.R
 	touch $@
 
-$(S)/article: article/render.py article/content.py $(S)/figures $(S)/variante
+# Figuras F8-F10 (parâmetros, sorteios, comparação) a partir das tabelas P1 e V*
+$(S)/figuras_pv: python/17_figuras_p_v.py $(S)/p1 $(S)/veselovsky
+	$(RUN) python python/17_figuras_p_v.py
+	touch $@
+
+# Caderno de comparação. O contentor não tem Jupyter (a imagem não cabia no disco ao reconstruir): corre com o Jupyter do
+# anfitrião (NBBIN=pasta bin de um ambiente com nbconvert e ipykernel). Só lê tabelas já calculadas.
+NBBIN ?= $(HOME)/miniconda3/envs/ml2/bin
+notebook: $(S)/notebook
+$(S)/notebook: python/15_notebook.py $(S)/p1 $(S)/variante $(S)/veselovsky
+	python3 python/15_notebook.py
+	PATH="$(NBBIN):$$PATH" jupyter nbconvert --to html --execute notebooks/comparacao.ipynb
+	touch $@
+
+$(S)/article: article/render.py article/content.py $(S)/figures $(S)/variante $(S)/p1 $(S)/figuras_pv
 	$(RUN) python $<
 	touch $@
 
