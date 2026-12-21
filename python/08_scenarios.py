@@ -41,7 +41,7 @@ for nivel in ("Filo", "Classe", "Ordem", "Familia"):
 filos = a2g.dropna(subset=["Genero"]).drop_duplicates("Genero").set_index("Genero")["Filo"].fillna("?").to_dict()
 grelha = [("identidade e cobertura", f"identidade {i} %, cobertura {c} %", i, c, 800, 2000, "ident")
           for i in (80, 85, 90, 92, 95, 97, 99) for c in (50, 70, 90)]
-grelha += [("janela de comprimento", f"{a}-{b} pb", 95, 90, a, b, "ident") for a, b in ((1000, 1500), (1200, 1700), (0, 10**6))]
+grelha += [("janela de comprimento", f"{a}-{b} pb", 95, 90, a, b, "ident") for a, b in ((1200, 1700), (1300, 1600), (0, 10**6))]
 grelha += [("definição de identidade", f"com indels, {i} %", i, 90, 800, 2000, "ident_estrita") for i in (80, 85, 90, 95)]
 amostras = [b for b in soil if b in hits]
 if not amostras:

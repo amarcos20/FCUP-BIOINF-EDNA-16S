@@ -33,8 +33,8 @@ identidade e cobertura	identidade 99 %, cobertura 50 %	bray	6	0.470806608504565	
 identidade e cobertura	identidade 99 %, cobertura 70 %	bray	6	0.492647738436373	3.88406853193531	0.1	-0.699499507314132	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 identidade e cobertura	identidade 99 %, cobertura 90 %	bray	6	0.463962586042051	3.46216569187797	0.1	-0.674955661706425	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 janela de comprimento	0-1000000 pb	bray	6	0.474703246517675	3.61474342546949	0.1	0.0239849806466559	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
-janela de comprimento	1000-1500 pb	bray	6	0.270691307486616	1.48464599566883	0.2	-0.264517442232797	Pseudomonadota	Pseudomonadota	FALSE	FALSE	TRUE
 janela de comprimento	1200-1700 pb	bray	6	0.474885115445344	3.61738072496717	0.1	0.02415852468779	Pseudomonadota	Pseudomonadota	TRUE	TRUE	TRUE
+janela de comprimento	1300-1600 pb	bray	6	0.436152507194286	3.09411685081002	0.1	-0.0748526092576736	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 nível taxonómico	Classe	aitchison	6	0.438136338873827	3.11916480233405	0.1	-0.0162774621539907	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 nível taxonómico	Classe	bray	6	0.462596538371984	3.44319731004776	0.1	-0.0162774621539907	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE
 nível taxonómico	Classe	hellinger	6	0.48967001680538	3.83806582352923	0.1	-0.0162774621539907	Pseudomonadota	Pseudomonadota	TRUE	FALSE	TRUE

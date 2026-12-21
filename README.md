@@ -75,7 +75,7 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 ### O que se verificou
 
 - **O upstream é reproduzível.** Uma corrida limpa do wf-16s v1.6.1 com `MIN_LEN=800 MAX_LEN=2000` (os valores do commit inicial) dá uma tabela de contagens idêntica à da aula nas 21 colunas.
-- **A janela 1000-1500 pb estraga a análise.** Essa janela só deixa passar 4-11 % das leituras de 2025 (medem cerca de 1,6 kb) e classifica 0,5 % delas. `config/params.sh` usa 800-2000.
+- **A janela de comprimento conta.** As leituras brutas de 2025 medem cerca de 1,6 kb com os adaptadores (cerca de 1,47 kb depois de aparadas). Uma janela de 1000-1500 pb, testada no início, só deixava passar 4-11 % das leituras e nela os solos não se separavam. `config/params.sh` usa 800-2000.
 - **O limiar de identidade do wf-16s não conta indels** (correspondências / (correspondências + substituições)). Com essa definição, a reclassificação a partir dos PAF reproduz o wf-16s a 0,1-0,5 % (e, numa corrida com identidade 90 e cobertura 70, 76,6 % contra 76,5 %); com identidade que conta indels, a fração classificada a 95 % cai de 34 % para 18 %.
 - Seis das dez bibliotecas de 2026 têm menos de 100 leituras (cinco com 10 ou menos), sem relação com a concentração ou a pureza do DNA da folha de metadados.
 - Com 3 réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025 (10 partições distintas dos rótulos).

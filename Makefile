@@ -17,7 +17,7 @@ T     := results/python/tables
 DADOS := $(COURSE)/metadados_25.csv $(COURSE)/metadados_26.xlsx $(COURSE)/epi2me_results/abundance_table_genus_25_26.tsv
 PAF   := results/python/paf
 
-.PHONY: all image lock upstream paf analysis article clean
+.PHONY: all image lock upstream paf sets analysis article clean
 
 all: article
 
@@ -37,6 +37,16 @@ upstream:
 paf: $(S)/paf
 $(S)/paf: scripts/03_minimap_paf.sh | $(S)
 	if ! ls $(PAF)/*.paf.gz >/dev/null 2>&1; then bash $<; fi
+	touch $@
+
+# leituras aparadas (Porechop, Chopper), SILVA e Emu para os testes de parâmetros do upstream (python/10_parametros.py).
+# Usam o ambiente conda "edna-upstream" (porechop 0.2.4, chopper 0.15.0, emu 3.6.2) e a imagem do wf-16s; ficam fora do contentor.
+sets: $(S)/sets
+$(S)/sets: scripts/04_trim.sh scripts/05_align_set.sh scripts/06_silva_db.sh scripts/07_emu.sh scripts/08_prepare_sets.sh | $(S)
+	bash scripts/04_trim.sh
+	bash scripts/06_silva_db.sh
+	bash scripts/08_prepare_sets.sh
+	bash scripts/07_emu.sh
 	touch $@
 
 $(S):
@@ -67,7 +77,12 @@ $(S)/stats: analysis/stats.R $(S)/scenarios $(S)/explore
 	$(RUN) Rscript $<
 	touch $@
 
-$(S)/figures: python/06_article_figs.py python/07_workflow_fig.py python/09_course_figs.py $(S)/stats
+$(S)/p1: python/10_parametros.py python/upstream.py python/emu_tabela.py $(S)/sets $(S)/qc $(S)/downstream
+	$(RUN) python python/emu_tabela.py
+	$(RUN) python $<
+	touch $@
+
+$(S)/figures: $(S)/p1 python/06_article_figs.py python/07_workflow_fig.py python/09_course_figs.py $(S)/stats
 	$(RUN) python python/06_article_figs.py
 	$(RUN) python python/07_workflow_fig.py
 	$(RUN) python python/09_course_figs.py

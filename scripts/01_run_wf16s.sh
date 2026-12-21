@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 source config/params.sh
 
 # O 16S completo mede cerca de 1,5 kb. Uma janela mais estreita do que 800-2000 descarta quase todas as
-# leituras (1000-1500 deixou passar só 4-11 % das de 2025), por isso avisa-se em vez de correr em silêncio.
+# leituras (as leituras brutas medem cerca de 1,6 kb com os adaptadores), por isso avisa-se em vez de correr em silêncio.
 if [ "$MIN_LEN" -gt 800 ] || [ "$MAX_LEN" -lt 2000 ]; then
     echo "AVISO: janela de comprimento ${MIN_LEN}-${MAX_LEN} pb, mais estreita do que 800-2000. Ver README (O que se verificou)." >&2
     sleep 5

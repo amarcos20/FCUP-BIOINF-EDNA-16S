@@ -1,5 +1,5 @@
 """QC das leituras brutas: nº de leituras, distribuição de comprimentos e qualidade média por barcode.
-Serve para perceber porque é que algumas bibliotecas de 2026 ficam quase vazias depois do filtro 1000-1500 pb."""
+Serve para ver quantas leituras passam cada janela de comprimento e porque é que algumas bibliotecas de 2026 ficam quase vazias."""
 import gzip, glob, os, sys
 import numpy as np, pandas as pd
 
@@ -24,7 +24,7 @@ for d in sorted(glob.glob(f"{RAW}/*")):
     rows.append(dict(amostra=name, n_reads=len(L), bases_Mb=L.sum()/1e6, len_mediana=np.median(L) if len(L) else np.nan,
                      len_p10=np.percentile(L,10) if len(L) else np.nan, len_p90=np.percentile(L,90) if len(L) else np.nan,
                      q_medio=Q.mean() if len(L) else np.nan,
-                     frac_1000_1500=np.mean((L>=1000)&(L<=1500)) if len(L) else np.nan,
+                     frac_1300_1600=np.mean((L>=1300)&(L<=1600)) if len(L) else np.nan,
                      frac_1200_1600=np.mean((L>=1200)&(L<=1600)) if len(L) else np.nan,
                      frac_300_700=np.mean((L>=300)&(L<=700)) if len(L) else np.nan))
     print(name, len(L), file=sys.stderr)

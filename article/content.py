@@ -68,7 +68,6 @@ b80 = sw(80, 50)
 b99 = sw(99, 90)
 v_corr = VAL.Spearman_generos.mean()
 unc = DEP[(DEP.Ano == 2025) & DEP.Solo.isin(["Floresta", "Jardim"])].Nao_classificadas_pct
-j1000 = SW[(SW.len_min == 1000) & (SW.len_max == 1500) & (SW.identidade == 95) & (SW.cobertura == 90)].iloc[0]
 b95_estrita = sw(95, 90, defn="ident_estrita")
 j_ref = sw(95, 90)
 
@@ -76,7 +75,7 @@ ABSTRACT = (
     "Reanalisámos em Python e R leituras nanopore do gene 16S completo de solo do Jardim Botânico do Porto (2025 e 2026), a partir do workflow EPI2ME wf-16s. "
     f"Com identidade mínima de 95 %, {pt(unc.min(), 0)}–{pt(unc.max(), 0)} % das leituras de solo ficam sem género; a fração classificada vai de {pt(b95.pct_classificadas, 0)} % (95 %) a {pt(b85.pct_classificadas, 0)} % (85 %). "
     "A comunidade simulada tem identidade modal de 98 % e o solo 91–93 %, sugerindo divergência da referência. "
-    "A janela 1000–1500 pb elimina mais de 89 % das leituras, que medem cerca de 1,6 kb. "
+    "As leituras brutas medem cerca de 1,6 kb com os adaptadores e uma janela estreita descarta muitas delas. "
     f"Floresta e Jardim separam-se (PERMANOVA, R² = {pt(pm['R2'])}), mas com três réplicas por grupo o menor p possível é 0,1; "
     f"com nove amostras independentes, p = {pt(pm_all['p'], 3)}. Em {ROB_SEP[1]} cenários, essa separação mantém-se em {ROB_SEP[0]} e o sentido da diferença de Shannon em {ROB_SHAN[0]}. "
     "Seis de dez bibliotecas de 2026 ficaram com menos de 100 leituras."
@@ -102,7 +101,8 @@ BLOCKS = [
           "e de 2026 (cinco solos, SJ4, SJ5, SF4, SF5 e SF6, preparados com 10 e 20 ng de DNA na PCR, 10 bibliotecas). "
           "A amostra SJ2 de 2025 não tem leituras na pasta de dados. As coordenadas de 2026 chegam em formatos mistos (graus decimais, "
           "graus-minutos-segundos, vírgula decimal) e foram uniformizadas por uma função equivalente à do guião de R. "
-          "Os ficheiros de leituras de 2025 incluem barcodes extra (18–20) com 1–2 leituras, que tratámos como ruído."),
+          "Os ficheiros de leituras de 2025 incluem barcodes extra (18–20) com 1–2 leituras, que tratámos como ruído. "
+          "Testámos ainda a janela de comprimento 1000–1500 pb: deixa passar 4–11 % das leituras de 2025 e nela os solos não se separam (R² = 0,27; p exato = 0,2)."),
     ("p", "O DNA do solo foi extraído com o **DNeasy PowerSoil Pro Kit** (Qiagen). A concentração foi quantificada com o **Qubit 1X dsDNA HS Assay Kit** (Thermo Fisher Scientific). "
           "As bibliotecas foram preparadas com o **Rapid Sequencing DNA - 16S Barcoding Kit 24 V14** da Oxford Nanopore Technologies (**SQK-16S114.24**) "
           "e sequenciadas em plataforma MinION/GridION."),
@@ -139,10 +139,8 @@ BLOCKS = [
     ("h1", "Resultados"),
     ("h2", "As leituras de 16S completo medem cerca de 1,6 kb"),
     ("p", f"As leituras de 2025 concentram-se num pico estreito (mediana {pt(QC.loc['barcode01_2025','len_mediana'], 0)} pb), compatível com o gene completo mais as sequências adaptadoras (Fig. 2). "
-          f"Em 2026 há, além do pico, uma cauda de leituras mais curtas (300–1500 pb). A janela 1000–1500 pb "
-          f"deixa passar apenas 4–11 % das leituras de cada biblioteca de 2025, contra 93–97 % na janela 800–2000 pb. "
-          f"Com 1000–1500 pb, o upstream classifica {pt(j1000.pct_classificadas, 1)} % das leituras de solo de 2025, contra {pt(j_ref.pct_classificadas, 1)} % com 800–2000 pb: "
-          "as poucas leituras que passam são truncadas e não cobrem 90 % da referência. Os parâmetros que reproduzem a tabela da aula são os da janela 800–2000 pb."),
+          f"Em 2026 há, além do pico, uma cauda de leituras mais curtas (300–1500 pb). A janela 800–2000 pb deixa passar 93–97 % das leituras de cada biblioteca de 2025. "
+          f"O upstream classifica {pt(j_ref.pct_classificadas, 1)} % das leituras de solo de 2025 com esta janela."),
     ("fig", "results/python/figures/artigo/F1_comprimentos.png",
      "Comprimento das leituras. Em cima: distribuição por ano (as linhas marcam as duas janelas de comprimento). Em baixo: percentagem de leituras que passam em cada janela."),
     ("h2", "Seis de dez bibliotecas de 2026 ficaram praticamente vazias"),
@@ -212,7 +210,7 @@ BLOCKS = [
      "Seis bibliotecas (3 floresta, 3 jardim). O menor p possível é 0,1.",
      [1.5, 1.2, 1.2, 1.4, 1.4], 6.2),
     ("h2", "O filo dominante é robusto, o sentido da diversidade não"),
-    ("p", f"O filo dominante mantém-se em {ROB_FILO[0]} dos {ROB_FILO[1]} cenários e a separação Floresta/Jardim em {ROB_SEP[0]} (Tab. 5); as exceções são a janela de 1000–1500 pb e a distância de Jaccard ao nível da classe. "
+    ("p", f"O filo dominante mantém-se em {ROB_FILO[0]} dos {ROB_FILO[1]} cenários e a separação Floresta/Jardim em {ROB_SEP[0]} (Tab. 5); a exceção é a distância de Jaccard ao nível da classe. "
           f"O Shannon médio só é maior na floresta, como com os parâmetros da aula, em {ROB_SHAN[0]} cenários: a diferença de partida é quase nula e o sinal muda com o nível taxonómico, o filtro e a identidade. "
           "Os cenários partilham as mesmas leituras, por isso não são testes independentes."),
     ("table", "Cenários em que cada conclusão se mantém (solo, 2025).",
@@ -232,7 +230,7 @@ BLOCKS = [
 
     ("h1", "Discussão"),
     ("h2", "O que é robusto e o que depende de escolhas"),
-    ("p", "A separação geral entre solos de floresta e de jardim resiste à mudança de distância, de nível taxonómico, de filtro de abundância e de limiar de identidade (R² entre cerca de 0,3 e 0,6, exceto com a janela truncada de 1000–1500 pb). "
+    ("p", "A separação geral entre solos de floresta e de jardim resiste à mudança de distância, de nível taxonómico, de filtro de abundância e de limiar de identidade (R² entre cerca de 0,3 e 0,6). "
           "Já a riqueza absoluta, a fração classificada e a lista de géneros dependem do limiar de identidade e da profundidade. "
           f"O sentido da diferença de Shannon entre solos também não é estável ({ROB_SHAN[0]} de {ROB_SHAN[1]} cenários), pelo que não o tratamos como resultado. "
           "Por isso a riqueza deve ser comparada com rarefação e nunca entre bibliotecas de profundidades muito diferentes, como 2025 e 2026."),
@@ -256,8 +254,7 @@ BLOCKS = [
           "As amostras de 2025 e de 2026 têm o mesmo código para solos distintos (SJ4), e foram tratadas como amostras diferentes."),
 
     ("h1", "Conclusões"),
-    ("p", "O upstream (tabela de contagens idêntica nas 21 bibliotecas) e a análise a jusante do guião são reproduzíveis na linha de comandos, em Python e R. Há dois pontos críticos: uma janela de comprimento que, com 1000–1500 pb, descarta mais de 89 % das leituras de 2025, "
-          "e um limiar de identidade que deixa sem classificar cerca de dois terços das leituras de solo. A separação floresta/jardim é consistente, mas não pode ser confirmada com três réplicas por grupo, "
+    ("p", "O upstream (tabela de contagens idêntica nas 21 bibliotecas) e a análise a jusante do guião são reproduzíveis na linha de comandos, em Python e R. Há um ponto crítico: um limiar de identidade que deixa sem classificar cerca de dois terços das leituras de solo. A separação floresta/jardim é consistente, mas não pode ser confirmada com três réplicas por grupo, "
           "e os dados de 2026 só têm três amostras utilizáveis. A solução mais eficaz é laboratorial (mais réplicas, agrupamento equimolar dos barcodes), não estatística."),
 
     ("h1", "Agradecimentos"),

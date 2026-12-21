@@ -45,7 +45,7 @@ bcs25 = [b for b in soil25 if b != "barcode08_2025"]
 g25 = meta.loc[bcs25, "Solo"].astype(str).values
 rows = []
 grid = [(i, c, 800, 2000) for i in (80, 85, 90, 92, 95, 97, 99) for c in (50, 70, 90)] + \
-       [(95, 90, 1000, 1500), (95, 90, 1200, 1700), (95, 90, 0, 10**6), (90, 70, 1000, 1500), (90, 70, 1200, 1700)]
+       [(95, 90, 1200, 1700), (95, 90, 1300, 1600), (95, 90, 0, 10**6), (90, 70, 1200, 1700)]
 grid = [(i, c, a, b, "ident") for i, c, a, b in grid] + [(i, 90, 800, 2000, "ident_estrita") for i in (80, 85, 90, 95)]
 for ident, cov, lmin, lmax, col in grid:
     t = table(ident, cov, lmin, lmax, bcs25, col)

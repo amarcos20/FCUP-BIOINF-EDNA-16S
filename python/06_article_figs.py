@@ -17,12 +17,12 @@ fig, ax = plt.subplots(2, 1, figsize=(W, 4.0), gridspec_kw={"height_ratios": [1,
 for yr, col in ((2025, "#2b7a4b"), (2026, "#7a3b8f")):
     v = np.concatenate([L[k] for k in L.files if k.endswith(str(yr)) and not k.startswith("unclass")])
     ax[0].hist(v, bins=np.arange(0, 2600, 25), histtype="stepfilled", alpha=.5, color=col, density=True, label=f"{yr} (n = {len(v):,})".replace(",", " "))
-for (a, b, ls), lab in zip(((800, 2000, "-"), (1000, 1500, "--")), ("janela 800–2000 pb", "janela 1000–1500 pb")):
+for (a, b, ls), lab in zip(((800, 2000, "-"), (1300, 1600, "--")), ("janela 800–2000 pb", "janela 1300–1600 pb")):
     ax[0].axvline(a, color="k", ls=ls, lw=.7, label=lab); ax[0].axvline(b, color="k", ls=ls, lw=.7)
 ax[0].set_xlabel("Comprimento da leitura (pb)"); ax[0].set_ylabel("Densidade"); ax[0].legend(frameon=False); ax[0].set_xlim(0, 2500)
 r = pd.read_csv(E.TAB / "S2_leituras_por_janela.tsv", sep="\t", index_col=0)
 r = r[[c for c in r.index if not c.startswith("unclass")]] if False else r.loc[[i for i in r.index if not i.startswith("unclass")]]
-r[["800–2000 pb", "1000–1500 pb"]].plot(kind="bar", ax=ax[1], width=.8, color=["#4292c6", "#d94801"])
+r[["800–2000 pb", "1300–1600 pb"]].plot(kind="bar", ax=ax[1], width=.8, color=["#4292c6", "#d94801"])
 ax[1].set_ylabel("% de leituras que passam"); ax[1].set_xticklabels([i.replace("barcode", "bc").replace("_20", "/") for i in r.index], rotation=70, ha="right"); ax[1].set_ylim(0, 118); ax[1].legend(frameon=False, loc="upper center", ncol=2)
 sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F1_comprimentos.png", dpi=300); plt.close()
 
