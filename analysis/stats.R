@@ -110,3 +110,24 @@ gravar(val, "validacao_vegan.tsv")
 maus <- val[val$dif > 1e-3, ]      # o X2 está gravado com 4 casas decimais
 cat("validação edna.py vs vegan:", nrow(val) - nrow(maus), "de", nrow(val), "iguais\n")
 if (nrow(maus)) { print(maus, row.names = FALSE); quit(status = 1) }
+
+# --------------------------------------------------------------- extras do sgm_26.Rmd (só 2026)
+# Bray sobre contagens brutas (sem converter em proporções) e NMDS numa dimensão contra a quantidade de DNA.
+r26 <- cen[cen$familia == "referencia" & grepl("_2026$", cen$barcode), ]
+m26 <- matriz(r26)
+bruto <- vegdist(m26, "bray")
+prop <- vegdist(decostand(m26, "total"), "bray")
+par26 <- data.frame(as.table(as.matrix(bruto)))
+names(par26) <- c("a", "b", "bray_bruto")
+par26$bray_proporcoes <- as.vector(as.matrix(prop))
+par26 <- par26[as.character(par26$a) < as.character(par26$b), ]
+par26$mesma_amostra <- meta[as.character(par26$a), "Amostra"] == meta[as.character(par26$b), "Amostra"]
+gravar(par26, "bray_bruto_2026.tsv")
+set.seed(2026)
+nm1 <- metaMDS(bruto, k = 1, trace = 0, halfchange = FALSE)
+s1 <- data.frame(Barcode = rownames(m26), NMDS1 = as.numeric(scores(nm1, display = "sites")[, 1]))
+s1 <- cbind(s1, meta[s1$Barcode, c("Amostra", "Solo", "DNA_ng")], stress = nm1$stress)
+gravar(s1, "nmds1d_2026.tsv")
+cat("2026: NMDS 1D (Bray bruto) stress", round(nm1$stress, 3), "; |dif| Bray bruto vs proporções (máx.):",
+    round(max(abs(par26$bray_bruto - par26$bray_proporcoes)), 3), "\n")
+print(par26[par26$mesma_amostra, ], row.names = FALSE)

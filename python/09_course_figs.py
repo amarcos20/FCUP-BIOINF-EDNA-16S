@@ -87,3 +87,18 @@ for a, m in zip(ax, ("Riqueza", "Shannon")):
     a.set_xlabel("DNA na PCR (ng)")
     a.set_ylabel(m)
 guardar("13_alfa_10_20ng.png")
+
+# NMDS numa dimensão (Bray sobre contagens brutas, do vegan) contra a quantidade de DNA, como no sgm_26.Rmd
+n1 = pd.read_csv(E.TAB / "nmds1d_2026.tsv", sep="\t")
+n1["DNA"] = n1.DNA_ng.astype(int).astype(str) + " ng"
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.scatter([], [])
+ax.set_yticks([0, 1]); ax.set_yticklabels(["10 ng", "20 ng"])
+for solo, d in n1.groupby("Solo"):
+    ax.scatter(d.NMDS1, d.DNA.map({"10 ng": 0, "20 ng": 1}), color=E.COL_SOLO[solo], label=solo, s=40)
+    for _, r in d.iterrows():
+        ax.annotate(r.Amostra, (r.NMDS1, {"10 ng": 0, "20 ng": 1}[r.DNA]), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=8)
+ax.set_xlabel(f"NMDS (uma dimensão; stress {n1.stress.iloc[0]:.3f})")
+ax.set_ylabel("Quantidade de DNA")
+ax.legend(frameon=False, fontsize=8)
+guardar("14_nmds_1d_dna_2026.png")
