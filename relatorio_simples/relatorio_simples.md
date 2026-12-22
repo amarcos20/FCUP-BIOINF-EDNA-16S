@@ -1,4 +1,4 @@
-# O solo da floresta e o do jardim são diferentes? O que os nossos dados permitem dizer
+# Estudo da diversidade de procariotas em amostras naturais complexas em solo de jardim e de floresta: Sequenciação por Oxford Nanopore MinION do gene 16S rRNA
 
 *Microbiomas do solo do Jardim Botânico do Porto, 16S completo por nanopore, 2025 e 2026. Unidade curricular de Sequenciação de Genomas e Metagenomas.*
 

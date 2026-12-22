@@ -46,5 +46,5 @@ h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2.2rem;border-bottom:1px soli
 table{border-collapse:collapse;margin:1rem 0;font-size:.92rem}th,td{border:1px solid #ccc;padding:.35rem .6rem;vertical-align:top}th{background:#f2f2f2;text-align:left}
 figure{margin:1rem 0;text-align:center}img{max-width:100%}code{background:#f2f2f2;padding:0 .2rem}"""
 (HERE / "relatorio_simples.html").write_text(
-    f'<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>O solo da floresta e o do jardim são diferentes?</title><style>{css}</style></head><body>' + "\n".join(out) + "</body></html>", encoding="utf8")
+    f'<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Estudo da diversidade de procariotas em solo de jardim e de floresta (16S rRNA, MinION)</title><style>{css}</style></head><body>' + "\n".join(out) + "</body></html>", encoding="utf8")
 print("ok")
