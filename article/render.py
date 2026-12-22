@@ -161,7 +161,7 @@ def build_docx(path):
     tp.paragraph_format.space_before = Pt(6)
     tp.paragraph_format.space_after = Pt(4)
     run(tp, C.TITLE, "b", 14, None, "Open Sans")
-    para(f"{C.AUTHORS}^a^", "l", 9.5, 0)
+    para(C.AUTHORS if "^" in C.AUTHORS else f"{C.AUTHORS}^a^", "l", 9.5, 0)
     for line in C.AFFILIATIONS:
         p = para(line, "l", 7, 0, color="7F7F7F")
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
@@ -355,7 +355,7 @@ def build_pdf(path):
     st.append(hdr_tbl)
     st.append(Spacer(1, 6))
     st.append(Paragraph(mk(C.TITLE_LINE), ParagraphStyle("tt", parent=au, fontName="TNR-B", fontSize=11, leading=13, spaceAfter=3)))
-    st.append(Paragraph(mk(f"{C.AUTHORS}^a^"), au))
+    st.append(Paragraph(mk(C.AUTHORS if "^" in C.AUTHORS else f"{C.AUTHORS}^a^"), au))
     for line in C.AFFILIATIONS:
         st.append(Paragraph(mk(line), af))
     st.append(Spacer(1, 5))
