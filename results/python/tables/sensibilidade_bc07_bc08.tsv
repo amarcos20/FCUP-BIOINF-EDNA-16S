@@ -1,0 +1,14 @@
+tipo	rotulos	conjunto	n	Floresta	Jardim	R2	F	p_exato	atribuicoes_melhores	atribuicoes	barcode	biblioteca	solo	bray
+PERMANOVA solo	originais	todas as bibliotecas	10	4	6	0.2855	3.1968	0.0333	6	210				
+PERMANOVA solo	originais	uma biblioteca por amostra	9	4	5	0.2956	2.9369	0.0317	3	126				
+PERMANOVA solo	07 e 08 trocados	todas as bibliotecas	10	5	5	0.4036	5.4146	0.0079	0	252				
+PERMANOVA solo	07 e 08 trocados	uma biblioteca por amostra	8	4	4	0.4201	4.3468	0.0286	0	70				
+Bray-Curtis a barcode08_2026											barcode03_2026	2026 SF4 · 10 ng	Floresta	0.2483
+Bray-Curtis a barcode08_2026											barcode02_2025	2025 SF2	Floresta	0.2703
+Bray-Curtis a barcode08_2026											barcode03_2025	2025 SF3	Floresta	0.3201
+Bray-Curtis a barcode08_2026											barcode01_2025	2025 SF1	Floresta	0.3229
+Bray-Curtis a barcode08_2026											barcode06_2025	2025 SJ3	Jardim	0.5080
+Bray-Curtis a barcode08_2026											barcode06_2026	2026 SJ4 · 20 ng	Jardim	0.5165
+Bray-Curtis a barcode08_2026											barcode01_2026	2026 SJ4 · 10 ng	Jardim	0.5512
+Bray-Curtis a barcode08_2026											barcode07_2025	2025 SJ4	Jardim	0.5578
+Bray-Curtis a barcode08_2026											barcode04_2025	2025 SJ1	Jardim	0.5796

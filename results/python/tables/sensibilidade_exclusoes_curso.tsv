@@ -1,0 +1,5 @@
+regra	conjunto	n	Floresta	Jardim	R2	F	p_exato	atribuicoes_melhores	atribuicoes	bibliotecas_2026
+>= 100 leituras retidas	todas as bibliotecas	10	4	6	0.2855	3.1968	0.0333	6	210	01, 03, 06, 08
+>= 100 leituras retidas	uma biblioteca por amostra	9	4	5	0.2956	2.9369	0.0317	3	126	01, 03, 06, 08
+exclusoes_qc.R do curso	todas as bibliotecas	11	5	6	0.2726	3.3735	0.0108	4	462	01, 03, 06, 08, 10
+exclusoes_qc.R do curso	uma biblioteca por amostra	10	5	5	0.2714	2.9796	0.0317	6	252	01, 03, 06, 08, 10
