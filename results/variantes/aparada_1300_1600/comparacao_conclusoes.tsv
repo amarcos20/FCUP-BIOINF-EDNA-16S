@@ -1,14 +1,14 @@
 conclusao	referencia	aparada_1300_1600	muda
 Floresta e Jardim separam-se em 2025 (PERMANOVA; p mínimo possível 0,1)	R2 0.476, p 0.1003	R2 0.475, p 0.1003	False
-Com 10 bibliotecas, o solo separa-se (p < 0,05)	p 0.0406	p 0.0406	False
-Com uma biblioteca por amostra (n = 9), o solo separa-se (p < 0,05)	p 0.0334	p 0.0334	False
-O ano (2025/2026) não explica a composição (p > 0,05)	p 0.2568	p 0.2484	False
+Com 10 bibliotecas, o solo separa-se (p < 0,05)	p 0.0351	p 0.0351	False
+Com uma biblioteca por amostra (n = 9), o solo separa-se (p < 0,05)	p 0.0346	p 0.0252	False
+O ano (2025/2026) não explica a composição (p > 0,05)	p 0.6011	p 0.5867	False
 Dispersão dos grupos (PERMDISP) não é homogénea (p <= 0,1)	p 0.1003	p 0.1003	False
 Mantel: a distância geográfica não explica o Bray (p > 0,05)	r 0.393, p 0.1481	r 0.393, p 0.1481	False
 Os cinco géneros que mais contribuem para a diferença (SIMPER)	Massilia, Bradyrhizobium, Sporosarcina, Usitatibacter, Ferruginibacter	Massilia, Bradyrhizobium, Sporosarcina, Usitatibacter, Ferruginibacter	False
 Nenhum género diferencial resiste à correção de BH (q < 0,05)	q mínimo 0.388	q mínimo 0.365	False
 Shannon maior na floresta do que no jardim (2025)	sim	sim	False
 Filo dominante	Pseudomonadota	Pseudomonadota	False
-Pseudomonadota, % média das bibliotecas com leituras retidas	65.9 %	65.9 %	False
+Pseudomonadota, % média das bibliotecas usadas na análise	64.3 %	64.3 %	False
 Seis das dez bibliotecas de 2026 têm menos de 100 leituras retidas	6 de 10	6 de 10	False
 Comunidade simulada: três géneros de Yersiniaceae somam > 95 % das classificadas	96.6 %	96.6 %	False

@@ -1,28 +1,28 @@
 grupo	estatistica	referencia	aparada_1300_1600	diferenca
 PERMANOVA	PERMANOVA solo, 2025 (n = 6): R2	0.4755	0.4746	-0.0009
 PERMANOVA	PERMANOVA solo, 2025 (n = 6): p	0.1003	0.1003	0.0000
-PERMANOVA	PERMANOVA solo, 10 bibliotecas: R2	0.2499	0.2525	0.0026
-PERMANOVA	PERMANOVA solo, 10 bibliotecas: p	0.0406	0.0406	0.0000
-PERMANOVA	PERMANOVA ano, 10 bibliotecas: R2	0.1323	0.1340	0.0017
-PERMANOVA	PERMANOVA ano, 10 bibliotecas: p	0.2568	0.2484	-0.0084
-PERMANOVA	PERMANOVA solo, uma biblioteca por amostra (n = 9): R2	0.2640	0.2656	0.0016
-PERMANOVA	PERMANOVA solo, uma biblioteca por amostra (n = 9): p	0.0334	0.0334	0.0000
-PERMANOVA	PERMANOVA ano, uma biblioteca por amostra (n = 9): R2	0.1198	0.1223	0.0025
-PERMANOVA	PERMANOVA ano, uma biblioteca por amostra (n = 9): p	0.4122	0.4119	-0.0003
+PERMANOVA	PERMANOVA solo, 10 bibliotecas: R2	0.2855	0.2859	0.0004
+PERMANOVA	PERMANOVA solo, 10 bibliotecas: p	0.0351	0.0351	0.0000
+PERMANOVA	PERMANOVA ano, 10 bibliotecas: R2	0.0966	0.0972	0.0006
+PERMANOVA	PERMANOVA ano, 10 bibliotecas: p	0.6011	0.5867	-0.0144
+PERMANOVA	PERMANOVA solo, uma biblioteca por amostra (n = 9): R2	0.2956	0.2965	0.0009
+PERMANOVA	PERMANOVA solo, uma biblioteca por amostra (n = 9): p	0.0346	0.0252	-0.0094
+PERMANOVA	PERMANOVA ano, uma biblioteca por amostra (n = 9): R2	0.0813	0.0822	0.0009
+PERMANOVA	PERMANOVA ano, uma biblioteca por amostra (n = 9): p	0.7863	0.7649	-0.0214
 ANOSIM	ANOSIM solo 2025: R	0.6296	0.6296	0.0000
 ANOSIM	ANOSIM solo 2025: p	0.1003	0.1003	0.0000
 PERMDISP	PERMDISP solo 2025: F	9.4873	9.5131	0.0258
 PERMDISP	PERMDISP solo 2025: p	0.1003	0.1003	0.0000
 Mantel	Mantel (geografia x Bray): r	0.3929	0.3929	0.0000
 Mantel	Mantel: p	0.1481	0.1481	0.0000
-distâncias	bray_intra_ano	0.5238	0.5218	-0.0019
-distâncias	bray_entre_anos	0.5578	0.5571	-0.0007
+distâncias	bray_intra_ano	0.4825	0.4813	-0.0012
+distâncias	bray_entre_anos	0.4727	0.4719	-0.0008
 distâncias	bray_medio_entre_solos_2025	0.5033	0.5020	-0.0013
-distâncias	replica_tecnica_SJ4_bray	0.3610	0.3346	-0.0265
-distâncias	jaccard_generos_entre_anos	0.3168	0.3187	0.0020
+distâncias	replica_tecnica_SJ4_bray	0.1924	0.1894	-0.0030
+distâncias	jaccard_generos_entre_anos	0.5538	0.5565	0.0027
 géneros e taxa diferenciais	generos_2025	310.0000	310.0000	0.0000
-géneros e taxa diferenciais	generos_2026	114.0000	112.0000	-2.0000
-géneros e taxa diferenciais	generos_partilhados	102.0000	102.0000	0.0000
+géneros e taxa diferenciais	generos_2026	268.0000	269.0000	1.0000
+géneros e taxa diferenciais	generos_partilhados	206.0000	207.0000	1.0000
 géneros e taxa diferenciais	x7_n_testados	132.0000	135.0000	3.0000
 géneros e taxa diferenciais	x7_min_q	0.3882	0.3649	-0.0234
 géneros e taxa diferenciais	n_bibliotecas_modelo_conjunto	10.0000	10.0000	0.0000
@@ -30,16 +30,16 @@ comunidade simulada	comunidade simulada: total	11738.0000	10757.0000	-981.0000
 comunidade simulada	comunidade simulada: nao_classif_pct	12.9068	5.3639	-7.5428
 comunidade simulada	comunidade simulada: top3_pct	96.5568	96.5619	0.0051
 comunidade simulada	comunidade simulada: n_generos	10.0000	9.0000	-1.0000
-rarefação	riqueza rarefeita a 130 leituras, 2025	60.0000	63.3300	3.3300
-rarefação	riqueza rarefeita a 130 leituras, 2026	62.7500	62.7500	0.0000
+rarefação	riqueza rarefeita a 130 leituras, 2025	62.6700	60.5000	-2.1700
+rarefação	riqueza rarefeita a 130 leituras, 2026	61.7500	61.0000	-0.7500
 diversidade alfa	alfa Riqueza: p exato Floresta vs Jardim	0.3000	0.3000	0.0000
 diversidade alfa	alfa Shannon: p exato Floresta vs Jardim	1.0000	1.0000	0.0000
 diversidade alfa	alfa Simpson: p exato Floresta vs Jardim	0.9000	0.9000	0.0000
 diversidade alfa	alfa Pielou: p exato Floresta vs Jardim	0.2000	0.2000	0.0000
 diversidade alfa	alfa Hill1: p exato Floresta vs Jardim	0.8000	0.8000	0.0000
 diversidade alfa	alfa Hill2: p exato Floresta vs Jardim	1.0000	1.0000	0.0000
-profundidade	bibliotecas com leituras retidas (todas)	11.0000	11.0000	0.0000
-profundidade	leituras retidas, soma	25182.0000	25183.0000	1.0000
+profundidade	bibliotecas com leituras retidas (todas)	16.0000	16.0000	0.0000
+profundidade	leituras retidas, soma	33916.0000	33904.0000	-12.0000
 profundidade	bibliotecas de 2026 com >= 100 leituras retidas	4.0000	4.0000	0.0000
 R2 por nível e distância	R2 Filo, bray	0.5745	0.5684	-0.0061
 R2 por nível e distância	R2 Filo, jaccard	0.4615	0.3728	-0.0887

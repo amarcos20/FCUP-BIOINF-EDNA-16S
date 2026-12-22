@@ -11,7 +11,11 @@
  },
  "permdisp_solo_2025": {
   "F": 9.51314891289708,
-  "p": 0.1003
+  "p": 0.1003,
+  "dist_centroide": {
+   "Floresta": 0.1729665307437924,
+   "Jardim": 0.29071364867977534
+  }
  },
  "n_2025": {
   "Floresta": 3,
@@ -20,12 +24,12 @@
  "perm_distintas_min_p": 0.05,
  "riqueza_rarefeita130_por_ano": {
   "mean": {
-   "2025": 63.33,
-   "2026": 62.75
+   "2025": 60.5,
+   "2026": 61.0
   },
   "std": {
-   "2025": 6.12,
-   "2026": 6.4
+   "2025": 8.22,
+   "2026": 7.7
   },
   "count": {
    "2025": 6,
@@ -33,37 +37,37 @@
   }
  },
  "permanova_ano_todas": {
-  "F": 1.2377947466253503,
-  "R2": 0.1339924495591903,
-  "p": 0.2484,
+  "F": 0.8613420699884403,
+  "R2": 0.09720221420022035,
+  "p": 0.5867,
   "n": 10
  },
  "permanova_solo_todas": {
-  "F": 2.7021306911016287,
-  "R2": 0.25248530120720136,
-  "p": 0.0406,
+  "F": 3.2028023584175744,
+  "R2": 0.2858929628452339,
+  "p": 0.0351,
   "n": 10
  },
  "n_bibliotecas_modelo_conjunto": 10,
  "generos_2025": 310,
- "generos_2026": 112,
- "generos_partilhados": 102,
- "jaccard_generos_entre_anos": 0.31875,
- "bray_intra_ano": 0.5218486959863694,
- "bray_entre_anos": 0.5570850099082487,
+ "generos_2026": 269,
+ "generos_partilhados": 207,
+ "jaccard_generos_entre_anos": 0.5564516129032258,
+ "bray_intra_ano": 0.4813046802138746,
+ "bray_entre_anos": 0.4719006949728038,
  "2026_leituras_por_ng": {
-  "10": 8.0,
-  "20": 39.0
+  "10": 59.0,
+  "20": 299.0
  },
  "2026_utilizaveis_por_ng": {
   "10": 2,
   "20": 2
  },
- "replica_tecnica_SJ4_bray": 0.334569836293974,
- "replica_tecnica_SJ4_bray_rarefeita130": 0.44615384615384596,
+ "replica_tecnica_SJ4_bray": 0.1893873556274575,
+ "replica_tecnica_SJ4_bray_rarefeita130": 0.4384615384615384,
  "bray_SJ4_20ng_vs_outros_solos_2026": [
-  0.656,
-  0.643
+  0.536,
+  0.514
  ],
  "bray_medio_entre_solos_2025": 0.5019671901252802,
  "bray_min_max_entre_solos_2025": [
@@ -71,16 +75,16 @@
   0.6844246822820077
  ],
  "permanova_solo_sem_pseudorep": {
-  "F": 2.532226461472155,
-  "R2": 0.2656490035887249,
-  "p": 0.0334,
+  "F": 2.9501111458081866,
+  "R2": 0.2964902705685874,
+  "p": 0.0252,
   "n": 9
  },
  "n_sem_pseudorep": 9,
  "permanova_ano_sem_pseudorep": {
-  "F": 0.9755325680855752,
-  "R2": 0.12231566478572344,
-  "p": 0.4119,
+  "F": 0.6269329317796476,
+  "R2": 0.08219987475795999,
+  "p": 0.7649,
   "n": 9
  },
  "dna_vs_leituras_spearman": {

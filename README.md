@@ -101,7 +101,7 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 
 ### Parâmetros do upstream e comparação com Veselovsky et al. (2025)
 
-- A janela de comprimento só conta em leituras brutas e estreitas (1300–1600 pb deixa passar cerca de 61 %); com leituras aparadas e Q ≥ 10 nada muda, e o downstream completo sobre elas não altera nenhuma das 13 conclusões comparadas (comparação feita com a versão anterior dos dados de 2026; `make variante` atualiza-a).
+- A janela de comprimento só conta em leituras brutas e estreitas (1300–1600 pb deixa passar cerca de 61 %); com leituras aparadas e Q ≥ 10 nada muda, e o downstream completo sobre elas não altera nenhuma das 13 conclusões comparadas.
 - A identidade mínima, a base e o classificador mudam muito o perfil: Pseudomonadota vale 68 % com os parâmetros de referência e cerca de 44–47 % com identidade 80 %, SILVA ou Emu; Acidobacteriota sobe de 2,6 % para 13–15 %.
 - A divisão Floresta/Jardim é a melhor das 10 partições em todos os testes com estatística. Com 3 contra 3 o p mínimo é 0,1.
 - Nos dados públicos de Veselovsky et al. (reprocessados com os mesmos parâmetros e subamostrados a 6 500 leituras), sorteios de 3 amostras independentes contra 3 dão a divisão verdadeira como melhor partição em quase 100 % dos sorteios entre solos e em cerca de 10 % no controlo dentro do solo. O R² de 2025 (0,48) está dentro da gama dos sorteios.

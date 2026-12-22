@@ -9,6 +9,6 @@ Feito: `make` corre a análise toda dentro do Apptainer; figuras do guião de R 
 - [ ] Artigo: rever o título (diz só "réplica em Python")
 - [ ] Rever o manuscrito
 - [ ] Confirmar com o docente ou no registo do laboratório os barcodes 07 (SF4 20 ng) e 08 (SJ5 20 ng) de 2026: podem estar trocados (ver README). Se estiverem, corrigir os metadados e correr tudo outra vez
-- [ ] Refazer os alinhamentos de 2026 e correr `make analysis`, `make variante` e `make notebook` com os dados novos
+- [x] Refazer os alinhamentos de 2026 e correr `make analysis`, `make variante` e `make notebook` com os dados novos
 
 Os passos experimentais (mais réplicas, comunidade-modelo, correção por número de cópias do 16S) estão na secção "Próximos passos" do README.
