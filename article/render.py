@@ -199,9 +199,29 @@ def build_docx(path):
         t = doc.add_table(rows=1 + len(rows), cols=len(header))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         borders(t)
+        colw_cm = 8.2
+        fs = 6.0 if len(header) >= 7 else 6.5
+        t.autofit = False
+        tblPr = t._tbl.tblPr
+        for tag in ("w:tblW", "w:tblLayout", "w:tblCellMar"):
+            for old in tblPr.findall(qn(tag)):
+                tblPr.remove(old)
+        tblW = OxmlElement("w:tblW")
+        tblW.set(qn("w:w"), str(int(Cm(colw_cm).twips)))
+        tblW.set(qn("w:type"), "dxa")
+        tblPr.append(tblW)
+        tblLayout = OxmlElement("w:tblLayout")
+        tblLayout.set(qn("w:type"), "fixed")
+        tblPr.append(tblLayout)
+        tblCellMar = OxmlElement("w:tblCellMar")
+        for side, val in (("top", 20), ("bottom", 20), ("left", 24), ("right", 24)):
+            m = OxmlElement(f"w:{side}")
+            m.set(qn("w:w"), str(val))
+            m.set(qn("w:type"), "dxa")
+            tblCellMar.append(m)
+        tblPr.append(tblCellMar)
         # Evita linhas isoladas no fim das colunas; repete o cabeçalho quando a
         # tabela ocupar mais do que uma coluna de texto.
-        tblPr = t._tbl.tblPr
         tblHeader = OxmlElement("w:tblHeader")
         tblHeader.set(qn("w:val"), "true")
         t.rows[0]._tr.get_or_add_trPr().append(tblHeader)
@@ -236,10 +256,24 @@ def build_docx(path):
             e.set(qn("w:color"), "000000")
             b.append(e)
             tcPr.append(b)
-        if widths:
-            for row in t.rows:
-                for j, w in enumerate(widths):
-                    row.cells[j].width = Cm(w)
+        scaled_w = [w * (colw_cm / sum(widths)) for w in widths] if widths else [colw_cm / len(header)] * len(header)
+        tblGrid = t._tbl.tblGrid
+        for old in list(tblGrid):
+            tblGrid.remove(old)
+        for w in scaled_w:
+            gc = OxmlElement("w:gridCol")
+            gc.set(qn("w:w"), str(int(Cm(w).twips)))
+            tblGrid.append(gc)
+        for row in t.rows:
+            for j, w in enumerate(scaled_w):
+                row.cells[j].width = Cm(w)
+                tcPr = row.cells[j]._tc.get_or_add_tcPr()
+                for old in tcPr.findall(qn("w:tcW")):
+                    tcPr.remove(old)
+                tcW = OxmlElement("w:tcW")
+                tcW.set(qn("w:w"), str(int(Cm(w).twips)))
+                tcW.set(qn("w:type"), "dxa")
+                tcPr.append(tcW)
         if foot:
             para(foot, "j", 7, 6)
         else:
