@@ -26,13 +26,13 @@ depth["Nao_classificadas_pct"] = 100 * raw.loc[raw.index.str.startswith("Unclass
 depth.to_csv(E.TAB / "profundidade.tsv", sep="\t", index=False, float_format="%.2f")
 print(depth[["Ano", "Barcode", "Biblioteca", "Solo", "Total", "Retidas", "Nao_classificadas_pct"]].to_string())
 
-# --- bibliotecas de solo com leituras retidas
-solos = meta[meta.Solo.isin(["Floresta", "Jardim"]) & meta.Barcode.isin(cols)]
+# --- bibliotecas de solo com leituras suficientes (MIN_RETIDAS, config/params.sh)
 filt = E.filter_counts(raw)
-c = filt[[b for b in solos.Barcode if b in filt.columns]]
-c = c.loc[:, c.sum() > 0]
-sol = solos.set_index("Barcode").loc[c.columns]
-print("\nBibliotecas de solo com leituras retidas:", list(c.columns))
+uteis = E.bibliotecas_uteis(raw, meta.set_index("Barcode"))
+c = filt[[b for b in meta.Barcode if b in uteis]]          # ordem: ano, barcode
+c = c.loc[(c > 0).any(axis=1)]
+sol = meta.set_index("Barcode").loc[c.columns]
+print(f"\nBibliotecas de solo com pelo menos {E.MIN_RETIDAS} leituras retidas:", list(c.columns))
 
 # --- alfa
 al = E.alpha_table(c).join(sol[["Ano", "Biblioteca", "Solo", "DNA_ng"]])

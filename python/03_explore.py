@@ -13,7 +13,7 @@ sns.set_theme(style="ticks", context="paper")
 meta = E.load_metadata().set_index("Barcode")
 raw = E.load_counts()
 key = {}
-solo_bc = [b for b in raw.columns if b in meta.index and meta.loc[b, "Solo"] in ("Floresta", "Jardim")]
+solo_bc = E.bibliotecas_uteis(raw, meta)          # só as que têm MIN_RETIDAS leituras (config/params.sh)
 NPERM = 4999
 
 def sub(c, bcs):
@@ -28,6 +28,7 @@ for name, kw in {"sem filtro": dict(min_abund=1), "≥2 leituras (referência)":
                  "≥1 % da biblioteca": dict(min_abund=1, min_rel=0.01)}.items():
     c = sub(E.filter_counts(raw, **kw), solo_bc)
     c = c.loc[:, [b for b in c.columns if meta.loc[b, "Ano"] == 2025]]  # 2025: desenho completo
+    c = c.loc[(c > 0).any(axis=1)]                                     # sem os géneros que só aparecem em 2026
     if c.shape[1] < 4: continue
     g = meta.loc[c.columns, "Solo"].astype(str).values
     D = E.distance_matrix(c, "bray")
@@ -56,7 +57,7 @@ ax.set_xlabel(""); ax.set_ylabel(""); plt.tight_layout(); plt.savefig(E.FIG / "0
 D = E.distance_matrix(c0, "bray")
 key["permanova_solo_2025_bray_genero"] = E.permanova(D, g25, 9999)
 key["anosim_solo_2025"] = E.anosim(D, g25, 9999)
-key["permdisp_solo_2025"] = E.permdisp(D, g25, 9999)
+key["permdisp_solo_2025"] = E.permdisp(D, g25, 9999)          # inclui a distância média ao centroide de cada solo
 key["n_2025"] = dict(zip(*np.unique(g25, return_counts=True)))
 key["n_2025"] = {k: int(v) for k, v in key["n_2025"].items()}
 # número de permutações distintas possíveis (n=6, 3 vs 3 → C(6,3)/2)
@@ -93,7 +94,7 @@ ax.plot([], [], color=E.COL_SOLO["Floresta"], label="Floresta"); ax.plot([], [],
 ax.plot([], [], "k-", label="2025"); ax.plot([], [], "k--", label="2026")
 ax.set_xlabel("Leituras classificadas (subamostradas)"); ax.set_ylabel("Géneros observados"); ax.legend(frameon=False, fontsize=7); sns.despine()
 plt.tight_layout(); plt.savefig(E.FIG / "04_rarefacao.png", dpi=200); plt.close()
-# rarefazer a 137 leituras (menor biblioteca de 2026 útil) – iguala a profundidade
+# rarefazer a 130 leituras: profundidade comum, escolhida com a versão anterior dos dados de 2026 e mantida para comparar
 depth = 130
 rar = {}
 for b in craw.columns:
@@ -123,7 +124,7 @@ key["bray_intra_ano"] = float(D.values[iu][same].mean()); key["bray_entre_anos"]
 # 2026: 10 vs 20 ng
 p = meta[(meta.Ano == 2026)].copy()
 p["Retidas"] = E.filter_counts(raw).sum().reindex(p.index).values; p["Total"] = raw.sum().reindex(p.index).values
-p["Util"] = p.Retidas >= 100
+p["Util"] = p.Retidas >= E.MIN_RETIDAS
 tab = p.reset_index()[["Barcode", "Amostra", "DNA_ng", "Total", "Retidas", "Util"]]
 tab.to_csv(E.TAB / "X5_dna_ng_2026.tsv", sep="\t", index=False); print(tab.to_string())
 key["2026_leituras_por_ng"] = {int(k): v for k, v in p.groupby("DNA_ng")["Total"].agg(["median"])["median"].items()}

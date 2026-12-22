@@ -31,7 +31,7 @@ d = pd.read_csv(E.TAB / "profundidade.tsv", sep="\t"); d = d[d.Total.notna()].so
 fig, ax = plt.subplots(figsize=(W, 3.1))
 y = np.arange(len(d)); ax.barh(y, d.Total, color="#c8c8c8", label="Total"); ax.barh(y, d.Retidas, color="#2b7a4b", label="Classificadas (género, abund. ≥ 2)")
 ax.set_yticks(y); ax.set_yticklabels([f"{b.split('_')[1]} {s}" for b, s in zip(d.Barcode, d.Biblioteca)], fontsize=5.5); ax.set_xscale("symlog"); ax.set_xlabel("Leituras (escala symlog)")
-ax.legend(frameon=False, loc="upper right"); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F2_profundidade.png", dpi=300); plt.close()
+ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(.4, 1), ncol=2); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F2_profundidade.png", dpi=300); plt.close()
 
 # F3 varrimento de identidade
 if (E.TAB / "S1_varrimento_upstream.tsv").exists():
@@ -55,7 +55,7 @@ for b, r in nm.iterrows():
     ax.annotate(r.Biblioteca.replace(" · ", " ").replace(" ng", "ng"), (r.NMDS1, r.NMDS2), fontsize=5.5, xytext=(3, 3), textcoords="offset points")
 ax.scatter([], [], c=E.COL_SOLO["Floresta"], label="Floresta", s=20, edgecolor="k", lw=.5); ax.scatter([], [], c=E.COL_SOLO["Jardim"], label="Jardim", s=20, edgecolor="k", lw=.5)
 ax.scatter([], [], c="w", edgecolor="k", marker="o", label="2025", s=20); ax.scatter([], [], c="w", edgecolor="k", marker="^", label="2026", s=20)
-ax.legend(frameon=False, ncol=2, loc="lower center"); ax.set_xlabel("NMDS1"); ax.set_ylabel("NMDS2"); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F4_nmds.png", dpi=300); plt.close()
+ax.legend(frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(.5, 1), columnspacing=1, handletextpad=.2); ax.set_xlabel("NMDS1"); ax.set_ylabel("NMDS2"); sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F4_nmds.png", dpi=300); plt.close()
 
 # F5 composição por filo
 g = pd.read_csv(E.TAB / "composicao_filo.tsv", sep="\t", index_col=0)
@@ -88,8 +88,7 @@ sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F6_identidade.png", dpi=30
 
 # F7 rarefação
 raw = E.load_counts(); rng = np.random.default_rng(2026)
-solo_bc = [b for b in raw.columns if b in meta.index and meta.loc[b, "Solo"] in ("Floresta", "Jardim")]
-craw = E.filter_counts(raw, min_abund=1)[solo_bc]; craw = craw.loc[:, craw.sum() >= 100]
+craw = E.filter_counts(raw, min_abund=1)[E.bibliotecas_uteis(raw, meta)]
 fig, ax = plt.subplots(figsize=(W, 2.8))
 for b in craw.columns:
     v = craw[b].values.astype(int); N = v.sum(); steps = np.unique(np.linspace(10, N, 18).astype(int)); pool = np.repeat(np.arange(len(v)), v)

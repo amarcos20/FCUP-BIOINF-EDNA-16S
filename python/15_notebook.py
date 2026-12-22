@@ -111,7 +111,7 @@ comp = pd.read_csv(T / "composicao_filo.tsv", sep="\\t", index_col=0)
 meta = pd.read_csv(T / "metadados.tsv", sep="\\t").set_index("Barcode") if (T / "metadados.tsv").exists() else None
 fl = comp.drop(index="Outros", errors="ignore")
 dom = fl.mean(axis=1).idxmax()
-print(f"O filo dominante é {dom}, com {pt(fl.loc[dom].mean(), 1)} % em média das bibliotecas com leituras retidas.")
+print(f"O filo dominante é {dom}, com {pt(fl.loc[dom].mean(), 1)} % em média das bibliotecas usadas na análise.")
 x7 = pd.read_csv(T / "X7_taxa_diferenciais.tsv", sep="\\t")
 print(f"Entre {K['x7_n_testados']} géneros testados, nenhum é diferencial depois da correção para múltiplos testes (menor q = {pt(K['x7_min_q'])}).")
 ''')

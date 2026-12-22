@@ -17,8 +17,7 @@ sns.set_theme(style="ticks", context="paper")
 meta = E.load_metadata().set_index("Barcode")
 raw = E.load_counts()
 filt = E.filter_counts(raw)
-solos = [b for b in filt.columns if b in meta.index and str(meta.loc[b, "Solo"]) in ("Floresta", "Jardim")]
-c = filt[solos].loc[:, lambda d: d.sum() > 0]
+c = filt[E.bibliotecas_uteis(raw, meta)]
 info = meta.loc[c.columns]
 ordem = info.sort_values(["Ano", "Solo"]).index
 rotulo = [f"{info.loc[b, 'Ano']} {info.loc[b, 'Biblioteca']}" for b in ordem]
@@ -33,8 +32,9 @@ def guardar(nome):
 
 # cobertura por ano
 todos = meta[meta.Solo.isin(["Floresta", "Jardim"]) & meta.index.isin(raw.columns)]
-cob = todos.assign(com=filt.sum().reindex(todos.index).fillna(0) > 0).groupby("Ano").com.agg(["size", "sum"])
-cob.columns = ["Bibliotecas", "Com_leituras_retidas"]
+ret = filt.sum().reindex(todos.index).fillna(0)
+cob = todos.assign(com=ret > 0, uteis=ret >= E.MIN_RETIDAS).groupby("Ano").agg(Bibliotecas=("com", "size"), Com_leituras_retidas=("com", "sum"),
+                                                                              Usadas_na_analise=("uteis", "sum"))
 cob.to_csv(E.TAB / "cobertura_ano.tsv", sep="\t")
 
 # riqueza e Shannon por biblioteca

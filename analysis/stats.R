@@ -7,6 +7,11 @@ gravar <- function(x, f) write.table(x, file.path(TAB, f), sep = "\t", row.names
 meta <- ler("metadados.tsv")
 rownames(meta) <- meta$Barcode
 cen <- ler("cenarios.tsv.gz", quote = "")
+# só bibliotecas com MIN_RETIDAS leituras retidas na referência (o 08_scenarios.py já as escolhe; aqui garante-se)
+MIN_RETIDAS <- as.integer(sub("^MIN_RETIDAS=", "", grep("^MIN_RETIDAS=", readLines("config/params.sh"), value = TRUE)))
+stopifnot(length(MIN_RETIDAS) == 1, !is.na(MIN_RETIDAS))
+ret <- with(cen[cen$familia == "referencia", ], tapply(n, barcode, sum))
+cen <- cen[cen$barcode %in% names(ret)[ret >= MIN_RETIDAS], ]
 
 matriz <- function(d) {                      # bibliotecas x táxons
   m <- tapply(d$n, list(d$barcode, d$taxon), sum)

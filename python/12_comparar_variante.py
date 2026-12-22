@@ -98,7 +98,7 @@ fr_, fv_ = tsv(R, "composicao_filo.tsv", index_col=0), tsv(V, "composicao_filo.t
 dom = lambda f: f.drop(index="Outros", errors="ignore").mean(axis=1).idxmax()
 c("Filo dominante", dom(fr_), dom(fv_), dom(fr_) != dom(fv_))
 pse = lambda f: float(f.loc["Pseudomonadota"].mean())
-c("Pseudomonadota, % média das bibliotecas com leituras retidas", f"{pse(fr_):.1f} %", f"{pse(fv_):.1f} %", abs(pse(fr_) - pse(fv_)) > 2)
+c("Pseudomonadota, % média das bibliotecas usadas na análise", f"{pse(fr_):.1f} %", f"{pse(fv_):.1f} %", abs(pse(fr_) - pse(fv_)) > 2)
 c("Seis das dez bibliotecas de 2026 têm menos de 100 leituras retidas",
   f"{int(((pr.Ano == 2026) & (pr.Retidas < 100)).sum())} de {int((pr.Ano == 2026).sum())}", f"{int(((pv.Ano == 2026) & (pv.Retidas < 100)).sum())} de {int((pv.Ano == 2026).sum())}",
   ((pr.Ano == 2026) & (pr.Retidas < 100)).sum() != ((pv.Ano == 2026) & (pv.Retidas < 100)).sum())

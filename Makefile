@@ -41,7 +41,7 @@ upstream:
 
 paf: $(S)/paf
 $(S)/paf: scripts/03_minimap_paf.sh | $(S)
-	if ! ls $(PAF)/*.paf.gz >/dev/null 2>&1; then bash $<; fi
+	bash $<   # salta as bibliotecas que já têm PAF
 	touch $@
 
 # leituras aparadas (Porechop, Chopper), SILVA e Emu para os testes de parâmetros do upstream (python/10_parametros.py).
@@ -62,7 +62,7 @@ $(S)/qc: python/01_fastq_qc.py $(SIF) | $(S)
 	$(RUN) python python/05_qc_figs.py
 	touch $@
 
-$(S)/downstream: python/02_downstream.py python/edna.py $(DADOS) $(SIF) | $(S)
+$(S)/downstream: python/02_downstream.py python/edna.py config/params.sh refs/sgm26.sha256 $(DADOS) $(SIF) | $(S)
 	$(RUN) python $<
 	touch $@
 
@@ -93,7 +93,12 @@ $(S)/figures: $(S)/p1 python/06_article_figs.py python/07_workflow_fig.py python
 	$(RUN) python python/09_course_figs.py
 	touch $@
 
-analysis: $(S)/figures
+# sensibilidade: possível troca dos barcodes 07 e 08 de 2026 e exclusões do guião do curso
+$(S)/sensibilidade: python/19_sensibilidade_2026.py $(S)/downstream
+	$(RUN) python $<
+	touch $@
+
+analysis: $(S)/figures $(S)/sensibilidade
 
 article: $(S)/article
 # Fase 2: o mesmo downstream, sobre as leituras aparadas e a janela 1300-1600 pb, em results/variantes/aparada_1300_1600/

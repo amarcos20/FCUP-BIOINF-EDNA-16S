@@ -15,7 +15,10 @@ a[a < 2] <- 0
 a <- a[rowSums(a) > 0, , drop = FALSE]
 solo <- intersect(colnames(a), meta$Barcode[meta$Solo %in% c("Floresta", "Jardim")])
 m <- t(as.matrix(a[, solo, drop = FALSE]))
-m <- m[rowSums(m) > 0, colSums(m) > 0, drop = FALSE]      # só bibliotecas com leituras retidas
+MIN_RETIDAS <- as.integer(sub("^MIN_RETIDAS=", "", grep("^MIN_RETIDAS=", readLines("config/params.sh"), value = TRUE)))
+stopifnot(length(MIN_RETIDAS) == 1, !is.na(MIN_RETIDAS))
+m <- m[rowSums(m) >= MIN_RETIDAS, , drop = FALSE]        # o mesmo mínimo de leituras retidas da referência
+m <- m[, colSums(m) > 0, drop = FALSE]
 
 distancia <- function(m, metrica) switch(metrica,
   bray = vegdist(decostand(m, "total"), "bray"),
@@ -28,7 +31,7 @@ pseudo_F <- function(d, g) {
   ((sst - ssw) / (length(unique(g)) - 1)) / (ssw / (n - length(unique(g))))
 }
 
-# NMDS 2D (todas as bibliotecas de solo com leituras, 2025 e 2026)
+# NMDS 2D (bibliotecas de solo com MIN_RETIDAS leituras, 2025 e 2026)
 set.seed(2026)
 nm <- metaMDS(distancia(m, "bray"), k = 2, trymax = 100, trace = 0, halfchange = FALSE)
 xy <- as.data.frame(scores(nm, display = "sites"))

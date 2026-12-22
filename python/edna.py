@@ -1,7 +1,9 @@
 """Funções partilhadas da análise a jusante em Python."""
 import warnings; warnings.filterwarnings("ignore")
+import hashlib
 import os
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +21,31 @@ FIG = SAIDA / "figures"
 TAB = SAIDA / "tables"
 for p in (FIG, TAB):
     p.mkdir(parents=True, exist_ok=True)
+
+
+
+def parametro(nome):
+    """Valor de config/params.sh (NOME=valor), para Python, R e bash usarem o mesmo."""
+    m = re.search(rf"^{nome}=(\S+)", (ROOT / "config" / "params.sh").read_text(encoding="utf-8"), re.M)
+    if not m:
+        sys.exit(f"Falta {nome} em config/params.sh")
+    return m.group(1)
+
+
+MIN_RETIDAS = int(parametro("MIN_RETIDAS"))
+
+
+def verificar_curso():
+    """Para se os dados do SGM_26 não forem os da versão fixada em config/params.sh (hashes em refs/sgm26.sha256)."""
+    for linha in (ROOT / "refs" / "sgm26.sha256").read_text().splitlines():
+        esperado, nome = linha.split(maxsplit=1)
+        f = COURSE / nome
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != esperado:
+            c = parametro("SGM26_COMMIT")
+            sys.exit(f"ERRO: {f} {'não existe' if not f.exists() else 'não é o da versão fixada'} (SGM_26, commit {c[:7]}).\n"
+                     f"Corre: git -C {COURSE} checkout {c}\n"
+                     "Se quiseres mesmo outra versão dos dados, atualiza config/params.sh e refs/sgm26.sha256 e regenera os intermédios (scripts/10_limpar_2026.sh).")
+
 
 RANKS = ["Dominio", "SuperReino", "Filo", "Classe", "Ordem", "Familia", "Genero"]
 COL_SOLO = {"Floresta": "#2b7a4b", "Jardim": "#c2791c", "Comunidade simulada": "#6b6b6b"}
@@ -44,6 +71,7 @@ def graus_decimais(txt, sinal_local):
 
 
 def load_metadata():
+    verificar_curso()
     m25 = pd.read_csv(COURSE / "metadados_25.csv", dtype=str)
     m25 = pd.DataFrame({
         "Ano": 2025,
@@ -79,6 +107,7 @@ def load_metadata():
 # ----------------------------------------------------------------- contagens
 def load_counts(path=None):
     """Tabela género x biblioteca (índice = linhagem completa)."""
+    verificar_curso()
     path = path or (SAIDA / "contagens_genero.tsv" if VARIANTE else COURSE / "epi2me_results" / "abundance_table_genus_25_26.tsv")
     a = pd.read_csv(path, sep="\t", index_col=0)
     return a.drop(columns=[c for c in ("total",) if c in a.columns])
@@ -100,6 +129,14 @@ def filter_counts(a, min_abund=2, min_rel=0.0, drop_unclass=True):
         rel = b / b.sum().replace(0, np.nan)
         b = b.where(rel.fillna(0) >= min_rel, 0)
     return b.loc[(b > 0).any(axis=1)]
+
+
+def bibliotecas_uteis(raw, meta, minimo=None):
+    """Barcodes de solo com pelo menos MIN_RETIDAS leituras retidas pelo filtro de referência.
+    meta: metadados com o Barcode no índice. As outras bibliotecas só entram nas tabelas e figuras de profundidade."""
+    ret = filter_counts(raw).sum()
+    solo = meta.index[meta["Solo"].isin(["Floresta", "Jardim"])]
+    return [b for b in raw.columns if b in solo and ret[b] >= (MIN_RETIDAS if minimo is None else minimo)]
 
 
 def collapse(a, rank):
@@ -237,7 +274,7 @@ def permdisp(D, groups, n_perm=9999, seed=2026):
     F = F_of(g)
     rng = np.random.default_rng(seed)
     cnt = 1 + sum(F_of(rng.permutation(g)) >= F - 1e-12 for _ in range(n_perm))
-    return dict(F=F, p=cnt / (n_perm + 1))
+    return dict(F=F, p=cnt / (n_perm + 1), dist_centroide={str(l): float(dist[g == l].mean()) for l in np.unique(g)})
 
 
 def anosim(D, groups, n_perm=9999, seed=2026):

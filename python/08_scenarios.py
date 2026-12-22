@@ -11,7 +11,8 @@ from paflib import a2g, hits, table
 
 meta = E.load_metadata().set_index("Barcode")
 raw = E.load_counts()
-soil = [b for b in meta.index if str(meta.loc[b, "Solo"]) in ("Floresta", "Jardim")]
+uteis = E.bibliotecas_uteis(raw, meta)
+soil = [b for b in meta.index if b in uteis]
 out = []
 
 
