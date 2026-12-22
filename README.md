@@ -11,6 +11,8 @@ O upstream usa o workflow EPI2ME [wf-16s](https://github.com/epi2me-labs/wf-16s)
 
 O diagrama do fluxo laboratorial e bioinformático está em `article/assets/F0_fluxo_trabalho.png` e é incluído no artigo.
 
+A versão final do artigo (Word) está em [`artigo_final/Artigo_eDNA_16S_final_v4.docx`](artigo_final/Artigo_eDNA_16S_final_v4.docx). Os ficheiros `article/relatorio_edna_16s.*` são a versão gerada automaticamente por `article/render.py`.
+
 Uma nota de arquitetura a preto e branco, com o fluxo de análise e a justificação de cada etapa, está em [`ARCHITECTURE.pdf`](ARCHITECTURE.pdf).
 
 ## Estrutura
