@@ -33,3 +33,6 @@ container/edna.sif
 .stamps/
 # derivado das contagens do curso; o "make" volta a gerar
 results/python/tables/cenarios.tsv.gz
+graphify-out/
+
+docs/

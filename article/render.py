@@ -144,9 +144,19 @@ def build_docx(path):
         fp2 = foot.add_paragraph()
         run(fp2, f"{C.SHORT_AUTHORS} (2026) · {RUNNING}", "i", 7.5, "7F7F7F", "Avenir LT Pro")
 
-    # ---- primeira secção (1 coluna): logótipo, banner, autores, resumo
-    doc.add_picture(str(HERE / "assets/tpl-000.png"), width=Cm(3.6))
-    doc.add_picture(str(HERE / "assets/tpl-001.png"), width=Cm(12.2))
+    # ---- primeira secção (1 coluna): logótipo e banner lado a lado, autores, resumo
+    hdr_tbl = doc.add_table(rows=1, cols=2)
+    hdr_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    borders(hdr_tbl, top=False, mid=False, bottom=False)
+    c0, c1 = hdr_tbl.rows[0].cells[0], hdr_tbl.rows[0].cells[1]
+    c0.width, c1.width = Cm(7.4), Cm(10.0)
+    p0 = c0.paragraphs[0]
+    p0.paragraph_format.space_after = Pt(0)
+    p0.add_run().add_picture(str(HERE / "assets/tpl-000.png"), width=Cm(4.2))
+    p1 = c1.paragraphs[0]
+    p1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p1.paragraph_format.space_after = Pt(0)
+    p1.add_run().add_picture(str(HERE / "assets/tpl-001.png"), width=Cm(8.6))
     tp = doc.add_paragraph()
     tp.paragraph_format.space_before = Pt(6)
     tp.paragraph_format.space_after = Pt(4)
@@ -183,7 +193,8 @@ def build_docx(path):
         p.add_run().add_picture(str(HERE.parent / path), width=Cm(width_cm))
         para(caption, "j", 8, 6)
 
-    def add_table(caption, header, rows, foot=None, widths=None, fs=7.5):
+    def add_table(caption, header, rows, foot=None, widths=None, fs=7.5, center_all=False):
+        from docx.enum.table import WD_ALIGN_VERTICAL
         para(caption, "j", 8, 2, keep_next=True)
         t = doc.add_table(rows=1 + len(rows), cols=len(header))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -200,14 +211,20 @@ def build_docx(path):
             trPr.append(cantSplit)
         for j, h in enumerate(header):
             cell = t.rows[0].cells[j]
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
             cell.paragraphs[0].paragraph_format.space_after = Pt(0)
             for tx, s in tokens(h):
                 run(cell.paragraphs[0], tx, "b" if s != "i" else "bi", fs, None, "Open Sans")
         for i, r in enumerate(rows):
             for j, v in enumerate(r):
+                txt = str(v)
+                is_long = (not center_all) and len(txt) > 14 and any(c.isalpha() for c in txt)
                 cell = t.rows[i + 1].cells[j]
+                cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT if is_long else WD_ALIGN_PARAGRAPH.CENTER
                 cell.paragraphs[0].paragraph_format.space_after = Pt(0)
-                for tx, s in tokens(str(v)):
+                for tx, s in tokens(txt):
                     run(cell.paragraphs[0], tx, s, fs, None, "Open Sans")
         # linha por baixo do cabeçalho
         for cell in t.rows[0].cells:
@@ -243,7 +260,7 @@ def build_docx(path):
             n_tab += 1
             add_table(f"**Tabela {n_tab}** – {blk[1]}", blk[2], blk[3], blk[4] if len(blk) > 4 else None,
                       blk[5] if len(blk) > 5 else None,
-                      7.0)  # tamanho de letra igual em todas as tabelas
+                      7.0, center_all=(n_tab < 7))  # tamanho de letra igual em todas as tabelas
         elif kind == "refs":
             for i, r in enumerate(C.REFERENCES, 1):
                 p = para(f"{i}. {r}", "l", 8, 2)
@@ -264,10 +281,17 @@ def build_pdf(path):
 
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    fd = "/usr/share/fonts/truetype/msttcorefonts/"
-    for nm, fn in (("TNR", "Times_New_Roman.ttf"), ("TNR-B", "Times_New_Roman_Bold.ttf"), ("TNR-I", "Times_New_Roman_Italic.ttf"),
-                   ("TNR-BI", "Times_New_Roman_Bold_Italic.ttf"), ("AR", "Arial.ttf"), ("AR-B", "Arial_Bold.ttf"),
-                   ("AR-I", "Arial_Italic.ttf"), ("AR-BI", "Arial_Bold_Italic.ttf")):
+    lin_dir = Path("/usr/share/fonts/truetype/msttcorefonts")
+    if lin_dir.exists():
+        fonts = (("TNR", "Times_New_Roman.ttf"), ("TNR-B", "Times_New_Roman_Bold.ttf"), ("TNR-I", "Times_New_Roman_Italic.ttf"),
+                 ("TNR-BI", "Times_New_Roman_Bold_Italic.ttf"), ("AR", "Arial.ttf"), ("AR-B", "Arial_Bold.ttf"),
+                 ("AR-I", "Arial_Italic.ttf"), ("AR-BI", "Arial_Bold_Italic.ttf"))
+        fd = str(lin_dir) + "/"
+    else:
+        fonts = (("TNR", "times.ttf"), ("TNR-B", "timesbd.ttf"), ("TNR-I", "timesi.ttf"), ("TNR-BI", "timesbi.ttf"),
+                 ("AR", "arial.ttf"), ("AR-B", "arialbd.ttf"), ("AR-I", "ariali.ttf"), ("AR-BI", "arialbi.ttf"))
+        fd = "C:/Windows/Fonts/"
+    for nm, fn in fonts:
         pdfmetrics.registerFont(TTFont(nm, fd + fn))
     pdfmetrics.registerFontFamily("TNR", normal="TNR", bold="TNR-B", italic="TNR-I", boldItalic="TNR-BI")
     pdfmetrics.registerFontFamily("AR", normal="AR", bold="AR-B", italic="AR-I", boldItalic="AR-BI")
@@ -310,7 +334,7 @@ def build_pdf(path):
         canv.drawString(M, 0.8 * cm, f"{C.SHORT_AUTHORS} (2026) · {RUNNING}")
         canv.restoreState()
 
-    top_h = 13.6 * cm
+    top_h = 11.2 * cm
     f_top = Frame(M, H - M - top_h, W - 2 * M, top_h, id="top", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     first_cols = [Frame(M, M + 0.4 * cm, colw, H - 2 * M - top_h - 0.4 * cm, id="c1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
                   Frame(M + colw + gap, M + 0.4 * cm, colw, H - 2 * M - top_h - 0.4 * cm, id="c2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)]
@@ -322,10 +346,14 @@ def build_pdf(path):
                           PageTemplate("later", later_cols, onPage=on_page)])
 
     st = []
-    st.append(Image(str(HERE / "assets/tpl-000.png"), width=3.6 * cm, height=3.6 * cm * 141 / 356, hAlign="LEFT"))
-    st.append(Spacer(1, 3))
-    st.append(Image(str(HERE / "assets/tpl-001.png"), width=11.5 * cm, height=11.5 * cm * 444 / 964, hAlign="LEFT"))
-    st.append(Spacer(1, 4))
+    img_logo = Image(str(HERE / "assets/tpl-000.png"), width=4.2 * cm, height=4.2 * cm * 141 / 356)
+    img_banner = Image(str(HERE / "assets/tpl-001.png"), width=8.6 * cm, height=8.6 * cm * 444 / 964)
+    hdr_tbl = Table([[img_logo, img_banner]], colWidths=[W - 2 * M - 8.8 * cm, 8.8 * cm])
+    hdr_tbl.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (1, 0), (1, 0), "RIGHT"),
+                                 ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                 ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+    st.append(hdr_tbl)
+    st.append(Spacer(1, 6))
     st.append(Paragraph(mk(C.TITLE_LINE), ParagraphStyle("tt", parent=au, fontName="TNR-B", fontSize=11, leading=13, spaceAfter=3)))
     st.append(Paragraph(mk(f"{C.AUTHORS}^a^"), au))
     for line in C.AFFILIATIONS:
@@ -361,15 +389,19 @@ def build_pdf(path):
             n_tab += 1
             header, rows = blk[2], blk[3]
             table_fs = 7.0  # tamanho de letra igual em todas as tabelas
-            table_tc = ParagraphStyle(f"tc{n_tab}", parent=tc, fontSize=table_fs, leading=table_fs + 1.2)
-            table_tch = ParagraphStyle(f"tch{n_tab}", parent=table_tc, fontName="AR-B")
-            data = [[Paragraph(mk(h), table_tch) for h in header]] + [[Paragraph(mk(str(v)), table_tc) for v in r] for r in rows]
+            table_tc_c = ParagraphStyle(f"tc{n_tab}c", parent=tc, fontSize=table_fs, leading=table_fs + 1.2, alignment=TA_CENTER)
+            table_tc_l = ParagraphStyle(f"tc{n_tab}l", parent=tc, fontSize=table_fs, leading=table_fs + 1.2, alignment=TA_LEFT)
+            table_tch = ParagraphStyle(f"tch{n_tab}", parent=table_tc_c, fontName="AR-B", alignment=TA_CENTER)
+            data = [[Paragraph(mk(h), table_tch) for h in header]] + [
+                [Paragraph(mk(str(v)), table_tc_l if (n_tab >= 7 and len(str(v)) > 14 and any(c.isalpha() for c in str(v))) else table_tc_c) for v in r]
+                for r in rows
+            ]
             widths = blk[5] if len(blk) > 5 and blk[5] else [colw / len(header)] * len(header)
             widths = [w * cm if w < 50 else w for w in widths]
             scale = colw / sum(widths)
             t = Table(data, colWidths=[w * scale for w in widths], repeatRows=1)
             t.setStyle(TableStyle([("LINEABOVE", (0, 0), (-1, 0), 0.8, colors.black), ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.black),
-                                   ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.black), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                   ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                                    ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
                                    ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
             items = [Paragraph(mk(f"**Tabela {n_tab}** – {blk[1]}"), capt), t]
