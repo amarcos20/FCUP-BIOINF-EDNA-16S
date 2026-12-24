@@ -133,13 +133,14 @@ BLOCKS = [
     ("h1", "Material e Métodos"),
     ("h2", "Dados"),
     ("p", "As turmas de 2025 e de 2026 da unidade curricular de Sequenciação de Genomas e Metagenomas colheram o solo e sequenciaram as bibliotecas. "
-          "Em 2025 foram obtidas leituras FASTQ de sete amostras de solo, três de floresta, SF1–SF3, e quatro de jardim, SJ1–SJ4, além de uma comunidade simulada. "
-          "Em 2026 foram amostrados cinco solos, SJ4, SJ5, SF4, SF5 e SF6, preparados com 10 e 20 ng de DNA na reação de PCR, perfazendo 10 bibliotecas. "
+          "Em 2025 foram obtidas leituras FASTQ de sete amostras de solo, três de floresta, SF1–SF3, e quatro de jardim, SJ1–SJ4, além de uma comunidade simulada constituída por sete isolados bacterianos de folhas e raízes de eucalipto: "
+          "*Curtobacterium flaccumfaciens*, *Bacillus* (*B. altitudinis*/*B. stratosphericus*/*B. aerius*/*B. aerophilus*), *Rossellomorea* (*R. marisflavi*/*R. aquimaris*), *Janthinobacterium* (*J. psychrotolerans*/*J. lividum*), *Rahnella victoriana*, *Pseudomonas* (*P. lurida*/*P. tolaasii*) e *Novosphingobium* (*N. rosa*/*N. terrae*/*N. arvoryzae*). "
+          "Em 2026, a colheita decorreu a 9 de novembro de 2026 até cerca de 1 cm de profundidade em cinco solos, SJ4, SJ5, SF4, SF5 e SF6, preparados com 10 e 20 ng de DNA na reação de PCR, perfazendo 10 bibliotecas; após confirmação laboratorial com a equipa docente, corrigiu-se nos metadados a troca entre os barcodes 07 (SJ5 20 ng) e 08 (SF4 20 ng). "
           "A amostra SJ2 de 2025 não possui leituras na pasta de dados, pelo que a comparação desse ano utiliza seis bibliotecas de solo. "
           "As coordenadas de 2026 encontram-se em formatos heterogéneos e foram uniformizadas para a área do Jardim Botânico do Porto, em torno de 41,15° N e 8,64° O. Os barcodes 18–20 de 2025 contêm apenas 1–2 leituras e foram tratados como ruído."),
-    ("p", "O DNA do solo foi extraído com o DNeasy PowerSoil Pro Kit da Qiagen e quantificado com o Qubit 1X dsDNA HS Assay Kit da Thermo Fisher Scientific. "
+    ("p", "O DNA do solo foi extraído com o DNeasy PowerSoil Pro Kit da Qiagen; em 2026, devido a extrações insuficientes em aula, as extrações foram repetidas e quantificadas no CIIMAR, utilizando-se essas concentrações para a preparação das reações de PCR. "
           "As bibliotecas foram preparadas com o Rapid Sequencing DNA - 16S Barcoding Kit 24 V14 da Oxford Nanopore Technologies, referência SQK-16S114.24, "
-          "e sequenciadas em plataforma MinION/GridION."),
+          "e sequenciadas em plataforma MinION/GridION com célula de fluxo R10.4.1, gerida pelo software MinKNOW v6.5.7 da Oxford Nanopore Technologies, Oxford, UK, que executa automaticamente o *basecalling* integrado através do Dorado com o modelo *High Accuracy* v5.0.0, dna_r10.4.1_e8.2_400bps_hac@v5.0.0."),
     ("p", "A Figura 1 resume todas as etapas laboratoriais e bioinformáticas seguidas desde a colheita do solo até à análise estatística."),
     ("fig", "article/assets/F0_fluxo_trabalho.png",
      "Fluxo experimental e bioinformático. Do solo à extração, quantificação, barcoding e sequenciação Nanopore; as leituras passam pelo wf-16s e a contagem resultante é analisada em Python e R."),
@@ -230,7 +231,7 @@ BLOCKS = [
           f"Contudo, com três amostras por grupo existem apenas 10 partições possíveis dos rótulos, pelo que o menor valor de p obtenível é 0,1, precisamente o valor observado ({pt(pm['p'], 2)}), não atingindo significância estatística convencional. "
           f"Tanto o ANOSIM, com R = {pt(K['anosim_solo_2025']['R'])}, como o PERMDISP, com F = {pt(K['permdisp_solo_2025']['F'], 1)} e p = {pt(K['permdisp_solo_2025']['p'], 2)}, apresentam o mesmo valor de p. "
           "A distância média ao centroide é cerca de 1,7 vezes superior no jardim, com 0,29 face a 0,17 na floresta, o que sugere que o resultado da PERMANOVA pode refletir simultaneamente diferenças de localização e de dispersão. "
-          f"Ao incluir as {K['n_sem_pseudorep']} amostras independentes de 2025 e 2026, obtém-se R² = {pt(pm_all['R2'])} e p = {pt(pm_all['p'], 3)}, sem efeito detetável do ano (R² = {pt(pm_ano['R2'])}; p = {pt(pm_ano['p'], 2)}); mantendo a biblioteca SF6 20 ng segundo o critério original do guião do curso, o resultado é semelhante (R² = 0,27; p = 0,011)."),
+          f"Ao incluir as {K['n_sem_pseudorep']} amostras independentes de 2025 e 2026, obtém-se R² = {pt(pm_all['R2'])} e p = {pt(pm_all['p'], 3)}, sem efeito detetável do ano (R² = {pt(pm_ano['R2'])}; p = {pt(pm_ano['p'], 2)})."),
     ("p", f"A dissimilaridade de Bray-Curtis não se correlaciona com a distância geográfica em 2025 (Mantel, ρ = {pt(K['mantel_2025']['r_spearman'])}; p = {pt(K['mantel_2025']['p'])}), "
           f"embora as amostras distem no máximo {pt(K['mantel_2025']['dist_max_m'], 0)} m e o teste abranja apenas uma escala local. "
           "Sem filtro de abundância, a cobertura de Good situa-se entre 0,95 e 0,98 em 2025 e entre 0,94 e 0,98 nas quatro bibliotecas utilizáveis de 2026."),
@@ -243,7 +244,7 @@ BLOCKS = [
     ("p", "As curvas de rarefação da Figura 5 ilustram esta relação com a profundidade: as quatro bibliotecas utilizáveis de 2026 ultrapassam amplamente as 1 000 leituras, tal como as de 2025, ao passo que as seis bibliotecas excluídas ficam abaixo do patamar de comparação de 130 leituras."),
     ("fig", "results/python/figures/artigo/F7_rarefacao.png",
      "Curvas de rarefação dos géneros observados. A linha vertical marca as 130 leituras usadas para igualar a profundidade."),
-    ("p", "A ordenação NMDS da Figura 6 mostra a distribuição global das comunidades: as amostras de floresta e de jardim ocupam zonas distintas do gráfico, com exceção da biblioteca SJ5 20 ng de 2026, que se agrupa junto às amostras de floresta."),
+    ("p", "A ordenação NMDS da Figura 6 mostra a distribuição global das comunidades: as amostras de floresta e de jardim ocupam zonas distintas do gráfico, mantendo-se essa separação visual entre as amostras de 2025 e as bibliotecas utilizáveis de 2026."),
     ("fig", "results/python/figures/artigo/F4_nmds.png",
      f"Ordenação NMDS com distância de Bray-Curtis ao nível do género das bibliotecas de solo. Círculos: 2025; triângulos: 2026. Tensão = {pt(STRESS)}."),
     ("p", f"A escolha da distância e do nível taxonómico faz variar o R² do solo entre {pt(X2.R2.min())} e {pt(X2.R2.max())} (Tab. 4), com a distância de Jaccard a produzir valores inferiores e a de Aitchison a atribuir maior peso aos géneros raros. "
@@ -257,7 +258,7 @@ BLOCKS = [
      "Seis bibliotecas (3 floresta, 3 jardim). O menor p possível é 0,1.",
      [1.5, 1.2, 1.2, 1.4, 1.4], 6.2),
     ("p", "Pseudomonadota, Bacillota e Bacteroidota dominam as bibliotecas (Fig. 7), não tendo sido detetadas arqueias em nenhuma amostra. Em 2026, as duas bibliotecas da amostra SJ4 apresentam 32 % e 29 % de Bacillota, quase o dobro do máximo registado em 2025, de 17 % em SJ1. "
-          f"Na comunidade simulada, três géneros de Yersiniaceae, nomeadamente *Rahnella*, *Ewingella* e *Rouxiella*, perfazem {pt(K['mock']['top3_pct'], 1)} % das leituras classificadas, sendo detetados {K['mock']['n_generos']} géneros no total, dos quais três com abundância inferior a 0,1 %. "
+          f"Na comunidade simulada, três géneros de Yersiniaceae, nomeadamente *Rahnella*, *Ewingella* e *Rouxiella*, perfazem {pt(K['mock']['top3_pct'], 1)} % das leituras classificadas, sendo detetados {K['mock']['n_generos']} géneros no total, dos quais três com abundância inferior a 0,1 %; dos sete isolados esperados, recuperaram-se *Rahnella*, *Pseudomonas* (2,2 %), *Bacillus* (0,7 %) e *Curtobacterium* (0,03 %). "
           f"A réplica técnica SJ4 de 10 e 20 ng exibe uma dissimilaridade de Bray-Curtis de {pt(K['replica_tecnica_SJ4_bray'])}, inferior à média observada entre solos distintos em 2025, que é de {pt(K['bray_medio_entre_solos_2025'])} num intervalo de {pt(K['bray_min_max_entre_solos_2025'][0])} a {pt(K['bray_min_max_entre_solos_2025'][1])}."),
     ("p", "Globalmente, a Figura 7 mostra que o perfil ao nível do filo é dominado pelos mesmos três grandes grupos em todas as amostras de solo, contrastando com a composição simplificada da comunidade simulada."),
     ("fig", "results/python/figures/artigo/F5_filos.png",
@@ -268,7 +269,7 @@ BLOCKS = [
     ("h2", f"{pobres26} das {len(dep26)} bibliotecas de 2026 retiveram menos de 100 leituras classificadas"),
     ("p", f"Em 2025, cada biblioteca de solo conta com 5 500–7 600 leituras, ao passo que em 2026 cinco das dez bibliotecas apresentam menos de 100 leituras totais e {pobres26} retiveram menos de 100 leituras classificadas (Fig. 9, Tab. 5). "
           f"Com n = 5, não se detetou associação com a concentração nem com a pureza do DNA, apresentando correlações de Spearman com o máximo de leituras de ρ = {pt(K['dna_vs_leituras_spearman']['DNA_ng_ul'][0])} para a concentração e ρ = {pt(K['dna_vs_leituras_spearman']['A260_230'][0])} para a razão A260/230. "
-          "A amostra SF5, com razão A260/230 de 0,83, falhou em ambas as quantidades, enquanto a SJ4, com 0,77, produziu o maior número de leituras."),
+          "As amostras SF5 e SJ5 falharam em ambas as quantidades, enquanto a SJ4, com razão A260/230 de 0,77, produziu o maior número de leituras."),
     ("p", "A Figura 9 compara o número total de leituras e de leituras classificadas por biblioteca, destacando a quebra acentuada de profundidade em 2026."),
     ("fig", "results/python/figures/artigo/F2_profundidade.png",
      "Leituras por biblioteca: total e classificadas ao nível do género com abundância ≥ 2, em escala symlog."),
@@ -318,7 +319,7 @@ BLOCKS = [
           f"Com identidade de 80 %, base SILVA ou classificador Emu, esta proporção desce para {pt(p_min, 0)}–{pt(p_max, 0)} %, enquanto Acidobacteriota sobe de {pt(ref.pct_Acidobacteriota, 0)} % para 13–15 %. "
           "Uma explicação possível, ainda que não testada, é que o limiar de 95 % exclui preferencialmente leituras de filos menos representados na base de referência, como Acidobacteriota, inflacionando a fração relativa de Pseudomonadota. "
           "As leituras de solo apresentam uma identidade modal de 91–93 %, contra cerca de 98 % na comunidade simulada (Fig. 12), o que sugere que muitos géneros do solo divergem das sequências de referência e que a baixa taxa de classificação não decorre apenas de erros de sequenciação. "
-          f"Na comunidade simulada, a concentração de {pt(K['mock']['top3_pct'], 1)} % das leituras em três géneros de Yersiniaceae confirma a fidelidade geral do alinhamento, enquanto a deteção de {K['mock']['n_generos']} géneros no total, incluindo três abaixo de 0,1 %, reflete ruído residual de sequenciação ou de atribuição não eliminado pelo filtro de duas leituras. "
+          f"Na comunidade simulada, a concentração de {pt(K['mock']['top3_pct'], 1)} % das leituras em três géneros de Yersiniaceae confirma a fidelidade ao nível da família para *Rahnella victoriana*, embora o alinhamento em 16S completo com erros nanopore distribua parte das leituras por géneros próximos como *Ewingella* e *Rouxiella*, enquanto *Rossellomorea*, *Janthinobacterium* e *Novosphingobium* não foram detetados a 95 % de identidade. A deteção de {K['mock']['n_generos']} géneros no total, incluindo três abaixo de 0,1 %, reflete igualmente ruído residual de atribuição não eliminado pelo filtro de duas leituras. "
           "Sem uma comunidade de solo de composição conhecida, não é possível determinar qual dos perfis obtidos, seja referência, SILVA ou Emu, se aproxima mais da realidade. "
           "A cobertura da referência exerce um efeito negligenciável, visto que quase todas as leituras alinham em mais de 95 % do comprimento da sequência de referência."),
     ("h2", "Composição microbiana e contexto ecológico"),
@@ -335,13 +336,12 @@ BLOCKS = [
           "Este resultado não demonstra por si só que floresta e jardim sejam distintos, uma vez que os solos, a região, a extração e o protocolo de Veselovsky são diferentes e o desenho 3 contra 3 limita o p mínimo a 0,1. "
           "Indica, contudo, que um R² semelhante ao de 2025 é compatível com uma diferença real entre comunidades, enquanto o controlo intrassolo se mantém próximo do acaso. Com 4 a 6 amostras por grupo, a divisão verdadeira constitui sistematicamente a melhor partição nesse conjunto público."),
     ("h2", "Limitações do estudo"),
-    ("p", "O reduzido poder estatístico em 2025 decorre diretamente do número limitado de réplicas independentes por solo. A combinação dos dois anos aumenta o poder estatístico para p ≈ 0,03 com nove amostras independentes, mas pressupõe a ausência de efeito do ano. "
-          "Das cinco amostras de 2026 resultaram dez bibliotecas, mas apenas três amostras, nomeadamente SJ4, SF4 e SJ5, forneceram dados utilizáveis. "
+    ("p", "O reduzido poder estatístico em 2025 decorre diretamente do número limitado de réplicas independentes por solo. A combinação dos dois anos aumenta o poder estatístico para p ≈ 0,03 com oito amostras independentes, mas pressupõe a ausência de efeito do ano. "
+          "Das cinco amostras de 2026 resultaram dez bibliotecas, mas apenas duas amostras, nomeadamente SJ4 e SF4, forneceram dados utilizáveis em ambas as quantidades de DNA (10 e 20 ng), tendo sido corrigida nos metadados a troca laboratorial confirmada entre os barcodes 07 e 08. "
           "Como a concentração e a razão A260/230 não explicam a perda de profundidade em 2026, esta falha poderá dever-se a inibidores de PCR como ácidos húmicos não detetados por espectrofotometria, fragmentação do DNA que impeça a amplificação completa de ~1,5 kb, perdas na purificação ou desequilíbrio no agrupamento dos barcodes antes da sequenciação. "
           "A reclassificação em Python considera apenas o alinhamento primário. Adicionalmente, não foram detetadas arqueias devido à especificidade bacteriana dos iniciadores do kit SQK-16S114.24, a base GTDB não foi avaliada, e tanto a SILVA como o Emu foram executados uma única vez, tendo o Emu sido aplicado sobre leituras de 800–2000 pb sem limiar de identidade. "
           "No conjunto de Veselovsky, as 48 bibliotecas incluem pseudo-replicação por existirem duas profundidades por parcela, foram subamostradas a 6 500 leituras e uma delas, 26_ONT, apresenta leituras mais curtas. "
-          "Por fim, as amostras de 2025 e de 2026 partilham a designação SJ4 para solos distintos, tendo sido tratadas como amostras independentes. "
-          "Adicionalmente, a biblioteca SJ5 20 ng de 2026 aproxima-se das amostras de floresta no NMDS e na distância de Bray-Curtis (0,25–0,32 face a 0,51–0,58 para o jardim), sugerindo uma possível troca de etiquetas com SF4 20 ng; uma análise de sensibilidade mostra que a eventual correção aumentaria o R² das 10 bibliotecas de 0,29 para 0,40, mantendo-se os rótulos originais até confirmação laboratorial."),
+          "Por fim, as amostras de 2025 e de 2026 partilham a designação SJ4 para solos distintos, tendo sido tratadas como amostras independentes."),
 
     ("h1", "Conclusões"),
     ("p", f"A separação entre floresta e jardim em 2025 mantém-se em {n_best} de {len(com_stat)} testes de parâmetros e após a aparagem das leituras, embora o reduzido número de réplicas de 2025 não permita confirmar significância estatística formal. "

@@ -90,10 +90,12 @@ def load_metadata():
     am = am.assign(Grupo=lambda d: "Grupo " + d["Grupo"].astype(str), Amostra=lambda d: d["Amostra"].astype(str).str.strip())
     pr = x.iloc[16:26, [1, 3]]
     pr.columns = ["Prep", "BC"]
+    # Troca laboratorial confirmada pela docente entre barcode07_2026 (SF4 20 ng) e barcode08_2026 (SJ5 20 ng).
+    pr["BC"] = pr["BC"].astype(int).replace({7: 8, 8: 7})
     pr = pr.assign(
         Amostra=pr["Prep"].str.replace(r" [0-9]+\s*ng$", "", regex=True).str.strip(),
         DNA_ng=pr["Prep"].str.extract(r"([0-9]+)\s*ng$")[0].astype(float),
-        Barcode=pr["BC"].astype(int).map(lambda n: f"barcode{n:02d}_2026"), Ano=2026)
+        Barcode=pr["BC"].map(lambda n: f"barcode{n:02d}_2026"), Ano=2026)
     m26 = pr.merge(am, on="Amostra", how="left").drop(columns=["Prep", "BC"])
     m = pd.concat([m25, m26], ignore_index=True)
     m["Latitude"] = [graus_decimais(v, 1) for v in m["Lat_orig"]]

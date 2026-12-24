@@ -69,22 +69,23 @@ sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F5_filos.png", dpi=300); p
 print("figuras:", sorted(p.name for p in OUT.glob("*.png")))
 
 # F6 identidade e cobertura (a partir dos PAF)
-import gzip, re
-def paf(s):
-    rows = []
-    with gzip.open(E.OUT / "paf" / f"{s}.paf.gz", "rt") as fh:
-        for line in fh:
-            p = line.split("\t"); cg = next((x[5:] for x in p[12:] if x.startswith("cg:Z:")), "")
-            m = sum(int(n) for n, o in re.findall(r"(\d+)([MID])", cg) if o == "M")
-            if m: rows.append((100 * int(p[9]) / m, 100 * (int(p[8]) - int(p[7])) / int(p[6])))
-    return np.array(rows)
-fig, ax = plt.subplots(2, 1, figsize=(W, 4.2))
-for s_, col, lab in (("barcode01_2025", "#2b7a4b", "Floresta SF1 (2025)"), ("barcode06_2025", "#c2791c", "Jardim SJ3 (2025)"), ("barcode08_2025", "#6b6b6b", "Comunidade simulada (2025)")):
-    a = paf(s_); ax[0].hist(a[:, 0], bins=np.arange(70, 100.5, 1), histtype="step", density=True, color=col, lw=1.2, label=lab)
-    ax[1].hist(a[:, 1], bins=np.arange(0, 101, 5), histtype="step", density=True, color=col, lw=1.2)
-ax[0].axvline(95, color="k", ls=":", lw=.8); ax[1].axvline(90, color="k", ls=":", lw=.8)
-ax[0].set_xlabel("Identidade (%)"); ax[0].set_ylabel("Densidade"); ax[1].set_xlabel("Cobertura da referência (%)"); ax[1].set_ylabel("Densidade"); ax[0].legend(frameon=False, loc="upper left")
-sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F6_identidade.png", dpi=300); plt.close()
+if (E.OUT / "paf" / "barcode01_2025.paf.gz").exists():
+    import gzip, re
+    def paf(s):
+        rows = []
+        with gzip.open(E.OUT / "paf" / f"{s}.paf.gz", "rt") as fh:
+            for line in fh:
+                p = line.split("\t"); cg = next((x[5:] for x in p[12:] if x.startswith("cg:Z:")), "")
+                m = sum(int(n) for n, o in re.findall(r"(\d+)([MID])", cg) if o == "M")
+                if m: rows.append((100 * int(p[9]) / m, 100 * (int(p[8]) - int(p[7])) / int(p[6])))
+        return np.array(rows)
+    fig, ax = plt.subplots(2, 1, figsize=(W, 4.2))
+    for s_, col, lab in (("barcode01_2025", "#2b7a4b", "Floresta SF1 (2025)"), ("barcode06_2025", "#c2791c", "Jardim SJ3 (2025)"), ("barcode08_2025", "#6b6b6b", "Comunidade simulada (2025)")):
+        a = paf(s_); ax[0].hist(a[:, 0], bins=np.arange(70, 100.5, 1), histtype="step", density=True, color=col, lw=1.2, label=lab)
+        ax[1].hist(a[:, 1], bins=np.arange(0, 101, 5), histtype="step", density=True, color=col, lw=1.2)
+    ax[0].axvline(95, color="k", ls=":", lw=.8); ax[1].axvline(90, color="k", ls=":", lw=.8)
+    ax[0].set_xlabel("Identidade (%)"); ax[0].set_ylabel("Densidade"); ax[1].set_xlabel("Cobertura da referência (%)"); ax[1].set_ylabel("Densidade"); ax[0].legend(frameon=False, loc="upper left")
+    sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F6_identidade.png", dpi=300); plt.close()
 
 # F7 rarefação
 raw = E.load_counts(); rng = np.random.default_rng(2026)
