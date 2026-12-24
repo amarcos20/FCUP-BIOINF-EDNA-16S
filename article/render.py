@@ -279,6 +279,7 @@ def build_docx(path):
         else:
             doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
+    WIDE_FIGS = {"results/python/figures/02_composicao_genero.png"}
     for blk in C.BLOCKS:
         kind = blk[0]
         if kind == "h1":
@@ -289,7 +290,14 @@ def build_docx(path):
             para(blk[1])
         elif kind == "fig":
             n_fig += 1
-            add_fig(blk[1], f"**Figura {n_fig}** – {blk[2]}")
+            if blk[1] in WIDE_FIGS:
+                s_wide = doc.add_section(WD_SECTION.CONTINUOUS)
+                set_cols(s_wide, 1)
+                add_fig(blk[1], f"**Figura {n_fig}** – {blk[2]}", width_cm=16.8)
+                s_two = doc.add_section(WD_SECTION.CONTINUOUS)
+                set_cols(s_two, 2)
+            else:
+                add_fig(blk[1], f"**Figura {n_fig}** – {blk[2]}")
         elif kind == "table":
             n_tab += 1
             add_table(f"**Tabela {n_tab}** – {blk[1]}", blk[2], blk[3], blk[4] if len(blk) > 4 else None,
@@ -374,10 +382,17 @@ def build_pdf(path):
                   Frame(M + colw + gap, M + 0.4 * cm, colw, H - 2 * M - top_h - 0.4 * cm, id="c2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)]
     later_cols = [Frame(M, M + 0.4 * cm, colw, H - 2 * M - 0.6 * cm, id="l1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
                   Frame(M + colw + gap, M + 0.4 * cm, colw, H - 2 * M - 0.6 * cm, id="l2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)]
+    wide_top_h = 8.5 * cm
+    wide_frames = [
+        Frame(M, H - M - wide_top_h - 0.6 * cm, W - 2 * M, wide_top_h, id="w1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
+        Frame(M, M + 0.4 * cm, colw, H - 2 * M - wide_top_h - 1.0 * cm, id="w2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
+        Frame(M + colw + gap, M + 0.4 * cm, colw, H - 2 * M - wide_top_h - 1.0 * cm, id="w3", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
+    ]
     doc = BaseDocTemplate(str(path), pagesize=A4, leftMargin=M, rightMargin=M, topMargin=M, bottomMargin=M,
                           title=C.TITLE, author=C.AUTHORS)
     doc.addPageTemplates([PageTemplate("first", [f_top] + first_cols, onPage=on_page),
-                          PageTemplate("later", later_cols, onPage=on_page)])
+                          PageTemplate("later", later_cols, onPage=on_page),
+                          PageTemplate("wide", wide_frames, onPage=on_page)])
 
     st = []
     img_logo = Image(str(HERE / "assets/tpl-000.png"), width=4.2 * cm, height=4.2 * cm * 141 / 356)
@@ -403,6 +418,7 @@ def build_pdf(path):
     st.append(FrameBreak())
     st.append(NextPageTemplate("later"))
 
+    WIDE_FIGS = {"results/python/figures/02_composicao_genero.png"}
     n_fig = n_tab = 0
     from PIL import Image as PI
     for blk in C.BLOCKS:
@@ -417,8 +433,17 @@ def build_pdf(path):
             n_fig += 1
             p = HERE.parent / blk[1]
             w, h = PI.open(p).size
-            st.append(KeepTogether([Image(str(p), width=colw, height=colw * h / w), Spacer(1, 2),
-                                    Paragraph(mk(f"**Figura {n_fig}** – {blk[2]}"), cap)]))
+            if blk[1] in WIDE_FIGS:
+                fw = W - 2 * M
+                st.append(NextPageTemplate("wide"))
+                st.append(FrameBreak())
+                st.append(KeepTogether([Image(str(p), width=fw, height=fw * h / w), Spacer(1, 2),
+                                        Paragraph(mk(f"**Figura {n_fig}** – {blk[2]}"), cap)]))
+                st.append(NextPageTemplate("later"))
+                st.append(FrameBreak())
+            else:
+                st.append(KeepTogether([Image(str(p), width=colw, height=colw * h / w), Spacer(1, 2),
+                                        Paragraph(mk(f"**Figura {n_fig}** – {blk[2]}"), cap)]))
         elif kind == "table":
             n_tab += 1
             header, rows = blk[2], blk[3]
