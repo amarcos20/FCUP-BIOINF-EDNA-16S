@@ -6,7 +6,7 @@ Marcos, Afonso^a^; Afonso, Pedro^a^
 
 ## Resumo
 
-A composição taxonómica por sequenciação nanopore do 16S rRNA completo depende dos parâmetros de análise. Avaliou-se esse efeito em solos do Jardim Botânico do Porto (2025 e 2026). O limiar de identidade foi decisivo: a 95 %, 34 % das leituras de solo receberam género, contra 87 % a 80 %. Pseudomonadota representou 68 % a 95 %, descendo para 44–47 % a 80 % de identidade, com SILVA ou Emu. Aparar leituras ou alterar a janela não mudou as conclusões. Em 2025, floresta e jardim separaram-se (R² = 0,48; p = 0,1, mínimo possível com três amostras por grupo). Em três solos de Veselovsky et al. (2025), reamostragens equivalentes identificaram a divisão verdadeira em 99,9–100 % dos casos. Juntando 2025 e 2026 (8 amostras independentes), floresta e jardim diferem (R² = 0,42; p = 0,030), apesar de 6 das 10 bibliotecas de 2026 terem retido menos de 100 leituras.
+A composição taxonómica por sequenciação nanopore do 16S rRNA completo depende dos parâmetros de análise. Avaliou-se esse efeito em solos do Jardim Botânico do Porto (2025 e 2026). O limiar de identidade foi decisivo: a 95 %, 34 % das leituras de solo receberam género, contra 87 % a 80 %. Pseudomonadota representou 68 % a 95 %, descendo para 44–47 % a 80 % de identidade ou com SILVA ou Emu. Aparar leituras ou alterar a janela não mudou as conclusões. Em 2025, floresta e jardim separaram-se (R² = 0,48; p = 0,1, mínimo possível). Em três solos de Veselovsky et al. (2025), reamostragens equivalentes identificaram a divisão verdadeira em 99,9–100 % dos casos. Juntando 2025 e 2026 (8 amostras independentes), floresta e jardim separam-se (R² = 0,42; p = 0,030, próximo do mínimo de 0,029; 2026 com poucas leituras).
 
 **Palavras-chave:** 16S rRNA; nanopore; microbioma do solo; parâmetros de análise; PERMANOVA; subamostragem
 
@@ -60,7 +60,7 @@ A Figura 2 apresenta a distribuição dos comprimentos das leituras em 2025 e 20
 
 ### A identidade mínima, a base e o classificador definem o perfil taxonómico
 
-Com uma identidade mínima de 95 %, entre 56 e 78 % das leituras de solo de 2025 permanecem sem atribuição de género, face a 13 % na comunidade simulada. A fração classificada aumenta de 34 % a 95 % de identidade com 90 % de cobertura para 77 % a 90 % com 70 % de cobertura e 92 % a 85 % com 70 % de cobertura, diminuindo para 1 % a 99 % com 90 % de cobertura (Fig. 3 e 4, Tab. 1). A riqueza média sobe de 142 (95 % de identidade e 90 % de cobertura) para 318 géneros por biblioteca (85 % de identidade e 70 % de cobertura). A inclusão de indels na definição de identidade reduz a fração classificada a 95 % de 34 para 18 %.
+Com uma identidade mínima de 95 %, entre 56 e 78 % das leituras de solo de 2025 permanecem sem atribuição de género, face a 13 % na comunidade simulada. Com 90 % de cobertura da referência, a fração classificada sobe de 34 % (a 95 % de identidade) para 73 % (a 90 %) e 86 % (a 85 %), e desce para 1 % a 99 % (Fig. 3 e 4, Tab. 1); reduzindo a cobertura para 70 %, atinge 77 % a 90 % de identidade e 92 % a 85 %. A riqueza média sobe de 142 (95 % de identidade e 90 % de cobertura) para 318 géneros por biblioteca (85 % de identidade e 70 % de cobertura). A inclusão de indels na definição de identidade reduz a fração classificada a 95 % de 34 para 18 %.
 
 A proporção dos filos acompanha a variação do limiar. Pseudomonadota representa 68 % nos parâmetros de referência, 46 % com identidade de 80 %, 47 % com a base SILVA e 44 % com o Emu. Acidobacteriota varia entre 2,6 % na referência e 13,6 % com SILVA ou 14,8 % com Emu (Fig. 4). Embora Pseudomonadota seja o filo dominante nos dois solos em todos os testes com estatística, a sua abundância relativa oscila entre 44 % e 77 %.
 
@@ -109,7 +109,7 @@ A separação entre floresta e jardim mantém-se consistente ao longo dos testes
 
 ### Floresta e Jardim: separação sugestiva com poder estatístico limitado
 
-Em 2025, com o filtro de referência de pelo menos duas leituras por género, a riqueza e o índice de Shannon não diferem entre floresta e jardim, registando-se valores de riqueza de 128,00 ± 22,91 e 157,67 ± 43,89 e um valor de p de Mann-Whitney de 0,4. A rarefação a 130 leituras, mantida como patamar conservador herdado da análise exploratória inicial, iguala a riqueza entre 2025 e 2026, com médias de 63 ± 7 e 62 ± 6, sem diferença de riqueza entre anos depois de igualar a profundidade (Fig. 5, Tab. 3). Na ordenação NMDS, a composição separa os dois solos (Fig. 6; PERMANOVA R² = 0,48, F = 3,63). Contudo, com três amostras por grupo existem apenas 10 partições possíveis dos rótulos, pelo que o menor valor de p obtenível é 0,1, precisamente o valor observado (0,10), não atingindo significância estatística convencional. Tanto o ANOSIM, com R = 0,63, como o PERMDISP, com F = 9,5 e p = 0,10, apresentam o mesmo valor de p. A distância média ao centroide é cerca de 1,7 vezes superior no jardim, com 0,29 face a 0,17 na floresta, o que sugere que o resultado da PERMANOVA pode refletir simultaneamente diferenças de localização e de dispersão. Ao incluir as 8 amostras independentes de 2025 e 2026, obtém-se R² = 0,42 e p = 0,030, sem efeito detetável do ano (R² = 0,08; p = 0,89).
+Em 2025, com o filtro de referência de pelo menos duas leituras por género, a riqueza e o índice de Shannon não diferem entre floresta e jardim, registando-se valores de riqueza de 128,00 ± 22,91 e 157,67 ± 43,89 e um valor de p de Mann-Whitney de 0,4. A rarefação a 130 leituras, aplicada como patamar deliberadamente conservador para igualar todas as bibliotecas utilizáveis (que variam entre 1 215 e 5 263 leituras classificadas), iguala a riqueza entre 2025 e 2026, com médias de 63 ± 7 e 62 ± 6, sem diferença de riqueza entre anos depois de igualar a profundidade (Fig. 5, Tab. 3). Na ordenação NMDS, a composição separa os dois solos (Fig. 6; PERMANOVA R² = 0,48, F = 3,63). Contudo, com três amostras por grupo existem apenas 10 partições possíveis dos rótulos, pelo que o menor valor de p obtenível é 0,1, precisamente o valor observado (0,10), não atingindo significância estatística convencional. Tanto o ANOSIM, com R = 0,63, como o PERMDISP, com F = 9,5 e p = 0,10, apresentam o mesmo valor de p. A distância média ao centroide é cerca de 1,7 vezes superior no jardim, com 0,29 face a 0,17 na floresta, o que sugere que o resultado da PERMANOVA pode refletir simultaneamente diferenças de localização e de dispersão. Ao incluir as 8 amostras independentes de 2025 e 2026, obtém-se R² = 0,42 e p = 0,030, sem efeito detetável do ano (R² = 0,08; p = 0,89).
 
 A dissimilaridade de Bray-Curtis não se correlaciona com a distância geográfica em 2025 (Mantel, ρ = 0,39; p = 0,15), embora as amostras distem no máximo 148 m e o teste abranja apenas uma escala local. Sem filtro de abundância, a cobertura de Good situa-se entre 0,95 e 0,98 em 2025 e entre 0,94 e 0,98 nas quatro bibliotecas utilizáveis de 2026.
 
@@ -132,7 +132,7 @@ A Tabela 3 apresenta os índices de diversidade alfa e a cobertura de Good para 
 
 *Chao1: estimador com correção de viés. Good: cobertura de Good (1 − singletons/leituras).*
 
-As curvas de rarefação da Figura 5 mostram que todas as bibliotecas utilizáveis de 2025 e 2026 ultrapassam amplamente as 1 000 leituras.
+As curvas de rarefação da Figura 5 mostram que todas as bibliotecas utilizáveis de 2025 e 2026 atingem pelo menos 1 215 leituras classificadas.
 
 **Figura 5** – Curvas de rarefação dos géneros observados. A linha vertical marca as 130 leituras usadas para igualar a profundidade.
 
@@ -164,17 +164,38 @@ Ao nível do género, a Figura 8 apresenta os géneros mais abundantes nas dez b
 
 **Figura 8** – Composição por género nas dez bibliotecas de solo utilizáveis de 2025 e 2026, expressa em abundância relativa entre leituras classificadas.
 
+A Tabela 5 compara os sete isolados esperados na comunidade simulada M1 com as abundâncias observadas, e a Figura 9 ilustra a distribuição da identidade e da cobertura da referência na melhor correspondência, onde as leituras de solo apresentam identidade modal de 91–93 % contra cerca de 98 % na comunidade simulada.
+
+**Tabela 5** – Comunidade simulada M1: composição esperada dos sete isolados e abundância relativa observada ao nível do género.
+
+| Género | Estado | Abundância (%) |
+| --- | --- | --- |
+| *Rahnella* | Esperado | 65,6 |
+| *Ewingella* | Não esperado | 23,8 |
+| *Rouxiella* | Não esperado | 7,2 |
+| *Pseudomonas* | Esperado | 2,2 |
+| *Bacillus* | Esperado | 0,68 |
+| *Paraburkholderia* | Não esperado | 0,33 |
+| *Yersinia* | Não esperado | 0,13 |
+| *Curtobacterium* | Esperado | 0,03 |
+| *Serratia* | Não esperado | 0,03 |
+| *Rossellomorea*, *Janthinobacterium*, *Novosphingobium* | Esperados (ausentes) | 0,0 |
+
+*Abundância relativa sobre as 10 222 leituras classificadas (abundância ≥ 2).*
+
+**Figura 9** – Identidade, em cima, e cobertura da referência, em baixo, da melhor correspondência. A linha tracejada marca os limiares de referência.
+
 ### 6 das 10 bibliotecas de 2026 retiveram menos de 100 leituras classificadas
 
-Em 2025, cada biblioteca de solo conta com 5 500–7 600 leituras, ao passo que em 2026 cinco das dez bibliotecas apresentam menos de 100 leituras totais e 6 retiveram menos de 100 leituras classificadas (Fig. 9, Tab. 5); aplicou-se o corte mínimo de 100 leituras retidas para evitar distorções nas abundâncias relativas, excluindo SF6 20 ng que reteve 81 leituras. Quanto à quantidade de DNA na PCR, a preparação com 20 ng gerou mais leituras totais em três dos cinco pares e três a seis vezes mais leituras nos dois solos que funcionaram (SJ4 e SF4). Com n = 5, não se detetou associação com a concentração nem com a pureza do DNA, apresentando correlações de Spearman com o máximo de leituras de ρ = 0,60 para a concentração e ρ = -0,10 para a razão A260/230. As amostras SF5 e SJ5 falharam em ambas as quantidades, enquanto a SJ4, com razão A260/230 de 0,77, produziu o maior número de leituras.
+Em 2025, cada biblioteca de solo conta com 5 500–7 600 leituras, ao passo que em 2026 cinco das dez bibliotecas apresentam menos de 100 leituras totais e 6 retiveram menos de 100 leituras classificadas (Fig. 10, Tab. 6); aplicou-se o corte mínimo de 100 leituras retidas para evitar distorções nas abundâncias relativas, excluindo SF6 20 ng que reteve 81 leituras. Quanto à quantidade de DNA na PCR, a preparação com 20 ng gerou mais leituras totais em três dos cinco pares e 3,1 a 6,5 vezes mais leituras nos dois solos que funcionaram (SJ4 e SF4). Com n = 5, não se detetou associação com a concentração nem com a pureza do DNA, apresentando correlações de Spearman com o máximo de leituras de ρ = 0,60 para a concentração e ρ = -0,10 para a razão A260/230. As amostras SF5 e SJ5 falharam em ambas as quantidades, enquanto a SJ4, com razão A260/230 de 0,77, produziu o maior número de leituras.
 
-A Figura 9 compara o número total de leituras e de leituras classificadas por biblioteca, destacando a quebra acentuada de profundidade em 2026.
+A Figura 10 compara o número total de leituras e de leituras classificadas por biblioteca, destacando a quebra acentuada de profundidade em 2026.
 
-**Figura 9** – Leituras por biblioteca: total e classificadas ao nível do género com abundância ≥ 2, em escala symlog; M1 corresponde à comunidade simulada.
+**Figura 10** – Leituras por biblioteca: total e classificadas ao nível do género com abundância ≥ 2, em escala symlog; M1 corresponde à comunidade simulada.
 
-A Tabela 5 reúne a concentração, a razão A260/230 e o número de leituras obtidas em cada biblioteca de 2026.
+A Tabela 6 reúne a concentração, a razão A260/230 e o número de leituras obtidas em cada biblioteca de 2026.
 
-**Tabela 5** – Bibliotecas de 2026: qualidade do DNA e leituras obtidas.
+**Tabela 6** – Bibliotecas de 2026: qualidade do DNA e leituras obtidas.
 
 | Amostra | Solo | ng/µl | A260/230 | Leituras 10 ng | Leituras 20 ng |
 | --- | --- | --- | --- | --- | --- |
@@ -192,30 +213,30 @@ Nas 48 bibliotecas públicas, o tipo de solo explica R² = 0,41 da composição 
 
 ### Comparação entre a separação de 2025 e as reamostragens de 3 contra 3
 
-Em reamostragens de 3 amostras independentes contra 3 entre solos de Veselovsky, a divisão verdadeira corresponde à melhor das 10 partições em 99,9–100,0 % dos casos, enquanto em divisões arbitrárias dentro do mesmo solo essa proporção é de 10,0–12,7 %, próxima dos 10 % esperados ao acaso (Fig. 10, Tab. 6). O R² mediano situa-se entre 0,46 e 0,53, face a 0,48 em 2025, e o ómega-quadrado mediano entre 0,29 e 0,37, face a 0,31 em 2025. Entre 40 % e 76 % das reamostragens atingem um R² igual ou superior ao observado em 2025. Restringindo a análise à camada superficial, a divisão verdadeira é a melhor em 100 % dos casos, ao passo que o controlo regista 10–11 %. Tal como nos dados de 2025, a dimensão reduzida do desenho 3 contra 3 impede que estas reamostragens atinjam significância estatística convencional, pelo que os resultados de 2025 não são classificados como significativos. Ao aumentar para 4, 5 e 6 amostras por grupo, a divisão verdadeira mantém-se como a melhor partição e o controlo converge para o valor esperado ao acaso (Fig. 10).
+Em reamostragens de 3 amostras independentes contra 3 entre solos de Veselovsky, a divisão verdadeira corresponde à melhor das 10 partições em 99,9–100,0 % dos casos, enquanto em divisões arbitrárias dentro do mesmo solo essa proporção é de 10,0–12,7 %, próxima dos 10 % esperados ao acaso (Fig. 11, Tab. 7). O R² mediano situa-se entre 0,46 e 0,53, face a 0,48 em 2025, e o ómega-quadrado mediano entre 0,29 e 0,37, face a 0,31 em 2025. Entre 40 % e 76 % das reamostragens entre solos atingem um R² igual ou superior ao observado em 2025, ao passo que no controlo dentro do mesmo solo essa proporção é de apenas 0,1–2,0 %. Restringindo a análise à camada superficial, a divisão verdadeira é a melhor em 100 % dos casos, ao passo que o controlo regista 10–11 %. Tal como nos dados de 2025, a dimensão reduzida do desenho 3 contra 3 impede que estas reamostragens atinjam significância estatística convencional, pelo que os resultados de 2025 não são classificados como significativos. Ao aumentar para 4, 5 e 6 amostras por grupo, a divisão verdadeira mantém-se como a melhor partição e o controlo converge para o valor esperado ao acaso (Fig. 11).
 
-A Tabela 6 detalha os resultados das reamostragens de 3 contra 3 em todas as profundidades, incluindo o controlo intrassolo.
+A Tabela 7 detalha os resultados das reamostragens de 3 contra 3 em todas as profundidades, incluindo o controlo intrassolo.
 
-**Tabela 6** – Sorteios de 3 amostras independentes contra 3 em Veselovsky et al. (2025), todas as profundidades.
+**Tabela 7** – Sorteios de 3 amostras independentes contra 3 em Veselovsky et al. (2025), todas as profundidades.
 
 | Comparação | Sort. | Melhor (%) | R² med. | R² (Q1–Q3) | ω² med. | R² ≥ 25 (%) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Black leached vs Gray | 1000 | 100,0 | 0,53 | 0,48–0,58 | 0,37 | 76 |
 | Black leached vs Permafrost meadow black | 1000 | 100,0 | 0,50 | 0,46–0,56 | 0,34 | 64 |
 | Permafrost meadow black vs Gray | 1000 | 99,9 | 0,46 | 0,41–0,51 | 0,29 | 40 |
-| Black leached | 1000 | 10,9 | 0,19 | 0,14–0,24 | -0,01 | – |
-| Gray | 840 | 10,0 | 0,18 | 0,14–0,25 | -0,02 | – |
-| Permafrost meadow black | 840 | 12,7 | 0,18 | 0,13–0,27 | -0,02 | – |
+| Black leached | 1000 | 10,9 | 0,19 | 0,14–0,24 | -0,01 | 0,1 |
+| Gray | 840 | 10,0 | 0,18 | 0,14–0,25 | -0,02 | 0,6 |
+| Permafrost meadow black | 840 | 12,7 | 0,18 | 0,13–0,27 | -0,02 | 2,0 |
 
 *Sort.: número de sorteios; Melhor (%): % de sorteios em que a divisão verdadeira é a de maior pseudo-F das 10 (acaso: 10 %); R² ≥ 25 (%): % com R² igual ou superior ao de 2025. As três últimas linhas são o controlo, com divisões arbitrárias dentro do mesmo solo. Separação de 2025: R² = 0,48; ω² = 0,31.*
 
-A Figura 10 resume o resultado destas reamostragens, mostrando que os valores de R² obtidos em sorteios de 3 contra 3 se sobrepõem ao observado em 2025 e que, a partir de 4 amostras por grupo, a divisão verdadeira passa a ser sistematicamente identificada.
+A Figura 11 resume o resultado destas reamostragens, mostrando que os valores de R² obtidos em sorteios de 3 contra 3 se sobrepõem ao observado em 2025 e que, a partir de 4 amostras por grupo, a divisão verdadeira passa a ser sistematicamente identificada.
 
-**Figura 10** – Em cima: R² em sorteios de 3 contra 3 entre solos de Veselovsky, com a linha tracejada a indicar a separação de 2025. Em baixo: percentagem de sorteios em que a divisão verdadeira é a melhor partição, com 3 a 6 amostras por grupo.
+**Figura 11** – Em cima: R² em sorteios de 3 contra 3 entre solos de Veselovsky, com a linha tracejada a indicar a separação de 2025. Em baixo: percentagem de sorteios em que a divisão verdadeira é a melhor partição, com 3 a 6 amostras por grupo.
 
-Por sua vez, a Figura 11 compara diretamente os dois conjuntos de dados, ilustrando a semelhança na mediana de identidade entre ambos, de cerca de 93,5 % em Veselovsky e 93,7 % no Jardim Botânico, bem como a diferença na proporção relativa dos filos dominantes.
+Por sua vez, a Figura 12 compara diretamente os dois conjuntos de dados, ilustrando a semelhança na mediana de identidade entre ambos, de cerca de 93,5 % em Veselovsky e 93,7 % no Jardim Botânico, bem como a diferença na proporção relativa dos filos dominantes.
 
-**Figura 11** – Em cima: identidade da melhor correspondência nas leituras de Veselovsky e nas de 2025, com a linha nos 95 %. Em baixo: composição por filo, comparando Veselovsky (V) e Jardim Botânico do Porto de 2025 (JBP).
+**Figura 12** – Em cima: identidade da melhor correspondência nas leituras de Veselovsky e nas de 2025, com a linha nos 95 %. Em baixo: composição por filo, comparando Veselovsky (V) e Jardim Botânico do Porto de 2025 (JBP).
 
 ## Discussão
 
@@ -225,15 +246,11 @@ A separação entre floresta e jardim mantém-se ao alterar a janela, a aparagem
 
 ### O filo dominante e o limiar de identidade
 
-Pseudomonadota é o filo mais abundante em todos os testes, mas a proporção de 68 % está associada aos parâmetros de referência e não traduz uma medida absoluta da comunidade. Com identidade de 80 %, base SILVA ou classificador Emu, esta proporção desce para 44–47 %, enquanto Acidobacteriota sobe de 3 % para 13–15 %. Uma explicação possível, ainda que não testada, é que o limiar de 95 % exclui preferencialmente leituras de filos menos representados na base de referência, como Acidobacteriota, inflacionando a fração relativa de Pseudomonadota. As leituras de solo apresentam uma identidade modal de 91–93 %, contra cerca de 98 % na comunidade simulada (Fig. 12), o que sugere que muitos géneros do solo divergem das sequências de referência e que a baixa taxa de classificação não decorre apenas de erros de sequenciação. Na comunidade simulada, a concentração de 96,6 % das leituras em três géneros de Yersiniaceae evidencia um forte desvio face aos sete isolados esperados, cuja causa não foi testada; o alinhamento com erros nanopore distribui parte das leituras de *Rahnella victoriana* por géneros próximos como *Ewingella* e *Rouxiella*, enquanto *Rossellomorea*, *Janthinobacterium* e *Novosphingobium* não foram detetados a 95 % de identidade. A deteção de 10 géneros no total, incluindo três abaixo de 0,1 %, reflete igualmente ruído residual de atribuição não eliminado pelo filtro de duas leituras. Sem uma comunidade de solo de composição conhecida, não é possível determinar qual dos perfis obtidos, seja referência, SILVA ou Emu, se aproxima mais da realidade. A cobertura da referência exerce um efeito negligenciável, visto que quase todas as leituras alinham em mais de 95 % do comprimento da sequência de referência.
+Pseudomonadota é o filo mais abundante em todos os testes, mas a proporção de 68 % está associada aos parâmetros de referência e não traduz uma medida absoluta da comunidade. Com identidade de 80 %, base SILVA ou classificador Emu, esta proporção desce para 44–47 %, enquanto Acidobacteriota sobe de 3 % para 13–15 %. Uma explicação possível, ainda que não testada, é que o limiar de 95 % exclui preferencialmente leituras de filos menos representados na base de referência, como Acidobacteriota, inflacionando a fração relativa de Pseudomonadota. As leituras de solo apresentam uma identidade modal inferior à da comunidade simulada (Fig. 9), o que sugere que muitos géneros do solo divergem das sequências de referência e que a baixa taxa de classificação não decorre apenas de erros de sequenciação. Na comunidade simulada (Tab. 5), a concentração de 96,6 % das leituras em três géneros de Yersiniaceae evidencia um forte desvio face aos sete isolados esperados, cuja causa não foi testada; o alinhamento com erros nanopore distribui parte das leituras de *Rahnella victoriana* por géneros próximos como *Ewingella* e *Rouxiella*, enquanto *Rossellomorea*, *Janthinobacterium* e *Novosphingobium* não foram detetados a 95 % de identidade. A deteção de 10 géneros no total, incluindo três abaixo de 0,1 %, reflete igualmente ruído residual de atribuição não eliminado pelo filtro de duas leituras. Sem uma comunidade de solo de composição conhecida, não é possível determinar qual dos perfis obtidos, seja referência, SILVA ou Emu, se aproxima mais da realidade. A cobertura da referência exerce um efeito negligenciável, visto que quase todas as leituras alinham em mais de 95 % do comprimento da sequência de referência.
 
 ### Composição microbiana e contexto ecológico
 
 Do ponto de vista ecológico, a predominância de Pseudomonadota, Bacillota e Bacteroidota é compatível com comunidades bacterianas de solos temperados, onde estes filos desempenham papéis centrais na ciclagem de carbono e azoto.^1,29^ Embora nenhum género tenha atingido significância após correção para múltiplos testes, as tendências apontadas pelo SIMPER sugerem uma diferenciação plausível entre os dois habitats, com *Massilia* e *Sporosarcina* a surgirem com maior peso no jardim e *Usitatibacter* e *Ferruginibacter* na floresta. Adicionalmente, a maior distância média ao centroide observada no jardim em 2025, de 0,29 face a 0,17 na floresta, é consistente com um espaço ajardinado heterogéneo, composto por canteiros com diferentes espécies ornamentais, rega e fertilização, em contraste com uma mancha de floresta mais contínua. A proporção elevada de Bacillota na amostra SJ4 de 2026, com 29–32 % nas duas réplicas técnicas, ilustra igualmente essa variabilidade local entre pontos de amostragem. A confirmação destas associações exige, contudo, um maior número de amostras independentes.
-
-A Figura 12 ilustra a distribuição da identidade e da cobertura da referência na melhor correspondência de cada leitura, evidenciando o contraste entre os solos e a comunidade simulada.
-
-**Figura 12** – Identidade, em cima, e cobertura da referência, em baixo, da melhor correspondência. A linha tracejada marca os limiares de referência.
 
 ### Comparação com Veselovsky et al. (2025)
 
@@ -245,7 +262,7 @@ O reduzido poder estatístico em 2025 decorre diretamente do número limitado de
 
 ## Conclusões
 
-A separação entre floresta e jardim em 2025 mantém-se em 44 de 44 testes de parâmetros e após a aparagem das leituras, embora o reduzido número de réplicas de 2025 não permita confirmar significância estatística formal. Juntando as 8 amostras independentes de 2025 e 2026, os dois solos separam-se significativamente (R² = 0,42; p = 0,030), apesar de seis das dez bibliotecas de 2026 terem retido menos de 100 leituras classificadas. As comunidades de solo são dominadas por Pseudomonadota, Bacillota e Bacteroidota. Contudo, o limiar de identidade, a base de dados e o classificador alteram substancialmente a fração classificada e a proporção relativa dos filos, pelo que as abundâncias obtidas não devem ser interpretadas como valores reais da comunidade. A comparação com o conjunto de Veselovsky mostra que separações com a magnitude da observada em 2025 ocorrem em reamostragens de 3 contra 3 de solos efetivamente distintos. O avanço mais eficaz depende da componente laboratorial, através da colheita de mais amostras independentes por solo e do agrupamento equimolar dos barcodes.
+A separação entre floresta e jardim em 2025 mantém-se em 44 de 44 testes de parâmetros e após a aparagem das leituras, embora o reduzido número de réplicas de 2025 não permita confirmar significância estatística formal. Juntando as 8 amostras independentes de 2025 e 2026, os dois solos separam-se na PERMANOVA (R² = 0,42; p = 0,030, próximo do mínimo teórico de 0,029), apesar de seis das dez bibliotecas de 2026 terem retido menos de 100 leituras classificadas. As comunidades de solo são dominadas por Pseudomonadota, Bacillota e Bacteroidota. Contudo, o limiar de identidade, a base de dados e o classificador alteram substancialmente a fração classificada e a proporção relativa dos filos, pelo que as abundâncias obtidas não devem ser interpretadas como valores reais da comunidade. A comparação com o conjunto de Veselovsky mostra que separações com a magnitude da observada em 2025 ocorrem em reamostragens de 3 contra 3 de solos efetivamente distintos. O avanço mais eficaz depende da componente laboratorial, através da colheita de mais amostras independentes por solo e do agrupamento equimolar dos barcodes.
 
 ## Agradecimentos
 
@@ -266,7 +283,7 @@ A separação entre floresta e jardim em 2025 mantém-se em 44 de 44 testes de p
 11. De Coster, W. & Rademakers, R. NanoPack2: population-scale evaluation of long-read sequencing data. *Bioinformatics* **39**, btad311 (2023).
 12. Bray, J. R. & Curtis, J. T. An ordination of the upland forest communities of southern Wisconsin. *Ecol. Monogr.* **27**, 325–349 (1957).
 13. Kruskal, J. B. Nonmetric multidimensional scaling: a numerical method. *Psychometrika* **29**, 115–129 (1964).
-14. Oksanen, J. *et al.* vegan: Community Ecology Package. R package (2022).
+14. Oksanen, J. *et al.* vegan: Community Ecology Package. R package, versão 2.7-5 (2025).
 15. McKinney, W. Data structures for statistical computing in Python. *Proc. 9th Python in Science Conf.* 56–61 (2010).
 16. Harris, C. R. *et al.* Array programming with NumPy. *Nature* **585**, 357–362 (2020).
 17. Virtanen, P. *et al.* SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nat. Methods* **17**, 261–272 (2020).
@@ -289,9 +306,9 @@ Todo o código, incluindo workflow, *Makefile*, receita do contentor, scripts de
 
 ## Material suplementar
 
-A Tabela 7 reúne a lista completa dos testes de parâmetros realizados nas bibliotecas de solo de 2025.
+A Tabela 8 reúne a lista completa dos testes de parâmetros realizados nas bibliotecas de solo de 2025.
 
-**Tabela 7** – Suplementar: lista completa dos testes de parâmetros nas bibliotecas de solo de 2025.
+**Tabela 8** – Suplementar: lista completa dos testes de parâmetros nas bibliotecas de solo de 2025.
 
 | Teste | Classif. (%) | R² | p exato | Pseudom. (%) | Acidob. (%) |
 | --- | --- | --- | --- | --- | --- |
