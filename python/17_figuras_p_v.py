@@ -31,7 +31,7 @@ fig, ax = plt.subplots(3, 1, figsize=(W, 5.6), sharex=False)
 ax[0].plot(idn.identidade, idn.pct_classificadas, "o-", ms=3, lw=1, color="#08519c", label="% classificadas")
 ax[0].plot(idn.identidade, idn.pct_Pseudomonadota, "s-", ms=3, lw=1, color="#d94801", label="% Pseudomonadota")
 ax[0].plot(idn.identidade, idn.pct_Acidobacteriota, "^-", ms=3, lw=1, color="#6a51a3", label="% Acidobacteriota")
-ax[0].axvline(95, color="k", ls=":", lw=.7); ax[0].set_xlabel("Identidade mínima (%), cobertura 90 %"); ax[0].set_ylabel("%"); ax[0].legend(frameon=False, fontsize=6, loc="lower left")
+ax[0].axvline(95, color="k", ls=":", lw=.7); ax[0].set_xlabel("Identidade mínima (%), cobertura 90 %"); ax[0].set_ylabel("%"); ax[0].legend(frameon=False, fontsize=5.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18))
 sel = P1[P1.opcao.isin(["referência", "aparadas 1300-1600, Q >= 10", "1300-1600", "SILVA 138.2 SSU NR99", "Emu 3.6.2, base NCBI, >= 2 leituras estimadas"])].copy()
 nomes = {"referência": "Referência", "aparadas 1300-1600, Q >= 10": "Aparadas\nQ ≥ 10", "1300-1600": "Brutas\n1300–1600", "SILVA 138.2 SSU NR99": "SILVA 138.2", "Emu 3.6.2, base NCBI, >= 2 leituras estimadas": "Emu 3.6.2"}
 sel["n"] = sel.opcao.map(nomes); sel = sel.set_index("n").loc[[nomes[k] for k in nomes if nomes[k] in set(sel.opcao.map(nomes))]]
@@ -42,12 +42,12 @@ ax[1].set_xticks(x); ax[1].set_xticklabels(sel.index, fontsize=5.5); ax[1].set_y
 ex = P1.dropna(subset=["R2"]).copy()
 ex = ex[ex.grupo != "referência"]
 ord_ = ["janela, leituras brutas", "janela, leituras aparadas", "identidade x cobertura", "definição de identidade", "filtro de abundância", "base de dados", "classificador"]
-nome_g = {"janela, leituras brutas": "janela\n(brutas)", "janela, leituras aparadas": "janela\n(aparadas)", "identidade x cobertura": "identidade\ne cobertura", "definição de identidade": "com\nindels",
+nome_g = {"janela, leituras brutas": "janela\n(brutas)", "janela, leituras aparadas": "janela\n(aparadas)", "identidade x cobertura": "ident./\ncobert.", "definição de identidade": "com\nindels",
           "filtro de abundância": "filtro", "base de dados": "base", "classificador": "classif."}
 for i, g in enumerate(ord_):
     d = ex[ex.grupo == g]
     ax[2].scatter([i] * len(d), d.R2, s=10, color="#4292c6", alpha=.7, edgecolor="none")
-ax[2].axhline(P1.iloc[0].R2, color="k", ls=":", lw=.8); ax[2].set_xticks(range(len(ord_))); ax[2].set_xticklabels([nome_g[g] for g in ord_], fontsize=5.5)
+ax[2].axhline(P1.iloc[0].R2, color="k", ls=":", lw=.8); ax[2].set_xticks(range(len(ord_))); ax[2].set_xticklabels([nome_g[g] for g in ord_], fontsize=5.2)
 ax[2].set_ylabel("R² do solo (PERMANOVA)")
 sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F8_parametros.png", dpi=300); plt.close()
 
@@ -58,7 +58,7 @@ fig, ax = plt.subplots(2, 1, figsize=(W, 4.6))
 for comp, g in d3.groupby("comparacao"):
     ax[0].hist(g.R2, bins=np.linspace(0, 1, 41), histtype="step", lw=1.2, density=True, label=comp.replace(" meadow black", " meadow").replace("Black leached", "Black l."))
 ax[0].axvline(nossa.nossa_R2, color="k", ls="--", lw=1, label="2025 (Floresta/Jardim)")
-ax[0].set_xlabel("R² em sorteios de 3 contra 3"); ax[0].set_ylabel("Densidade"); ax[0].legend(frameon=False, fontsize=5.5)
+ax[0].set_xlabel("R² em sorteios de 3 contra 3"); ax[0].set_ylabel("Densidade"); ax[0].legend(frameon=False, fontsize=5.2, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.24))
 e = V2[(V2.tipo == "entre solos") & (V2.modo == "todas as profundidades")].groupby("n").pct_melhor_particao.mean()
 c = V2[(V2.tipo == "dentro do solo") & (V2.modo == "todas as profundidades")].groupby("n").pct_melhor_particao.mean()
 acaso = pd.Series({n: 100 * 2 / comb(2 * n, n) for n in sorted(V2.n.unique())})

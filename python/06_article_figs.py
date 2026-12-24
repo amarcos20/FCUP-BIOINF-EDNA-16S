@@ -19,7 +19,7 @@ for yr, col in ((2025, "#2b7a4b"), (2026, "#7a3b8f")):
     ax[0].hist(v, bins=np.arange(0, 2600, 25), histtype="stepfilled", alpha=.5, color=col, density=True, label=f"{yr} (n = {len(v):,})".replace(",", " "))
 for (a, b, ls), lab in zip(((800, 2000, "-"), (1300, 1600, "--")), ("janela 800–2000 pb", "janela 1300–1600 pb")):
     ax[0].axvline(a, color="k", ls=ls, lw=.7, label=lab); ax[0].axvline(b, color="k", ls=ls, lw=.7)
-ax[0].set_xlabel("Comprimento da leitura (pb)"); ax[0].set_ylabel("Densidade"); ax[0].legend(frameon=False); ax[0].set_xlim(0, 2500)
+ax[0].set_xlabel("Comprimento da leitura (pb)"); ax[0].set_ylabel("Densidade"); ax[0].legend(frameon=False, fontsize=5.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.25)); ax[0].set_xlim(0, 2500)
 r = pd.read_csv(E.TAB / "S2_leituras_por_janela.tsv", sep="\t", index_col=0)
 r = r[[c for c in r.index if not c.startswith("unclass")]] if False else r.loc[[i for i in r.index if not i.startswith("unclass")]]
 r[["800–2000 pb", "1300–1600 pb"]].plot(kind="bar", ax=ax[1], width=.8, color=["#4292c6", "#d94801"])

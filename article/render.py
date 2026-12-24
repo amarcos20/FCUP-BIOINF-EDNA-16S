@@ -319,7 +319,7 @@ def build_pdf(path):
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import cm
     from reportlab.platypus import (BaseDocTemplate, Frame, FrameBreak, Image, KeepTogether, NextPageTemplate,
-                                    PageTemplate, Paragraph, Spacer, Table, TableStyle)
+                                    PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
@@ -382,7 +382,7 @@ def build_pdf(path):
                   Frame(M + colw + gap, M + 0.4 * cm, colw, H - 2 * M - top_h - 0.4 * cm, id="c2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)]
     later_cols = [Frame(M, M + 0.4 * cm, colw, H - 2 * M - 0.6 * cm, id="l1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
                   Frame(M + colw + gap, M + 0.4 * cm, colw, H - 2 * M - 0.6 * cm, id="l2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)]
-    wide_top_h = 8.5 * cm
+    wide_top_h = 9.4 * cm
     wide_frames = [
         Frame(M, H - M - wide_top_h - 0.6 * cm, W - 2 * M, wide_top_h, id="w1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
         Frame(M, M + 0.4 * cm, colw, H - 2 * M - wide_top_h - 1.0 * cm, id="w2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
@@ -436,7 +436,7 @@ def build_pdf(path):
             if blk[1] in WIDE_FIGS:
                 fw = W - 2 * M
                 st.append(NextPageTemplate("wide"))
-                st.append(FrameBreak())
+                st.append(PageBreak())
                 st.append(KeepTogether([Image(str(p), width=fw, height=fw * h / w), Spacer(1, 2),
                                         Paragraph(mk(f"**Figura {n_fig}** – {blk[2]}"), cap)]))
                 st.append(NextPageTemplate("later"))

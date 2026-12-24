@@ -63,6 +63,6 @@ for nivel in ("Filo", "Genero"):
     order = sol.sort_values(["Ano", "Solo"]).index
     ax = g[order].T.plot(kind="bar", stacked=True, figsize=(9, 3.8), colormap="tab20", width=.85)
     ax.set_xticklabels([f"{sol.loc[b,'Ano']} {sol.loc[b,'Biblioteca']}\n{sol.loc[b,'Solo']}" for b in order], rotation=60, ha="right", fontsize=7)
-    ax.set_ylabel("Abundância relativa (%)"); ax.legend(bbox_to_anchor=(1, 1), fontsize=7, frameon=False, title=nivel)
+    ax.set_ylabel("Abundância relativa (%)"); ax.legend(bbox_to_anchor=(1, 1), fontsize=7, frameon=False, title="Género" if nivel == "Genero" else nivel)
     sns.despine(); plt.tight_layout(); plt.savefig(E.FIG / f"02_composicao_{nivel.lower()}.png", dpi=200); plt.close()
     g.to_csv(E.TAB / f"composicao_{nivel.lower()}.tsv", sep="\t", float_format="%.3f")

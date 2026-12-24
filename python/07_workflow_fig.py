@@ -10,7 +10,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 OUT = Path(__file__).resolve().parents[1] / "article" / "assets" / "F0_fluxo_trabalho.png"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
-fig, ax = plt.subplots(figsize=(7.8, 5.2), dpi=300)
+fig, ax = plt.subplots(figsize=(6.8, 4.4), dpi=300)
 ax.set_xlim(0, 10)
 ax.set_ylim(0, 10)
 ax.axis("off")
@@ -32,11 +32,11 @@ def box(x, y, w, h, title, detail="", fill="white", bold=True):
     )
     ax.add_patch(patch)
     weight = "bold" if bold else "normal"
-    ax.text(x + w / 2, y + h * 0.62, title, ha="center", va="center",
-            fontsize=7.5, fontweight=weight)
+    ax.text(x + w / 2, y + h * 0.63, title, ha="center", va="center",
+            fontsize=8.8, fontweight=weight)
     if detail:
-        ax.text(x + w / 2, y + h * 0.28, detail, ha="center", va="center",
-                fontsize=6.2, color="#444444")
+        ax.text(x + w / 2, y + h * 0.27, detail, ha="center", va="center",
+                fontsize=7.4, color="#333333")
 
 def arrow(x1, y1, x2, y2):
     ax.add_patch(FancyArrowPatch(
@@ -50,7 +50,7 @@ def arrow(x1, y1, x2, y2):
 
 box(0.2, 7.6, 1.8, 1.35, "Solo", "2025 e 2026\nFloresta/Jardim", colors["soil"])
 box(2.5, 7.6, 2.0, 1.35, "Extração", "DNeasy\nPowerSoil Pro", colors["lab"])
-box(5.0, 7.6, 1.8, 1.35, "Quantificação", "Qubit 1X\ndsDNA HS", colors["lab"])
+box(5.0, 7.6, 1.8, 1.35, "Quantificação", "Qubit / CIIMAR\n(2025 / 2026)", colors["lab"])
 box(7.3, 7.6, 2.5, 1.35, "PCR + barcoding", "ONT SQK-16S114.24\nbarcodes 24 V14", colors["seq"])
 
 arrow(2.0, 8.275, 2.5, 8.275)
@@ -75,11 +75,11 @@ arrow(3.125, 5.25, 4.85, 4.35)
 arrow(4.25, 5.25, 8.375, 4.35)
 
 ax.text(5.0, 1.75, "Integração dos resultados", ha="center", va="center",
-        fontsize=8, fontweight="bold", color="#4472C4")
+        fontsize=9.2, fontweight="bold", color="#4472C4")
 ax.plot([1.45, 4.85, 8.375], [2.9, 2.9, 2.9], linewidth=0.8, color="#4472C4")
 ax.plot([4.85, 4.85], [2.9, 2.1], linewidth=0.8, color="#4472C4")
 ax.text(5.0, 1.25, "Artigo: reprodução, robustez dos parâmetros e discussão das limitações",
-        ha="center", va="center", fontsize=6.5, color="#555555")
+        ha="center", va="center", fontsize=7.6, color="#444444")
 
 plt.tight_layout(pad=0.2)
 fig.savefig(OUT, dpi=300, bbox_inches="tight", facecolor="white")
