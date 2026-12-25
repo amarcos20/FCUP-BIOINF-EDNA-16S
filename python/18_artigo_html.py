@@ -63,7 +63,7 @@ for blk in C.BLOCKS:
         body.append(f"<p>{inline(blk[1])}</p>")
     elif k == "fig":
         nfig += 1
-        larga = blk[1] == "results/python/figures/02_composicao_genero.png"
+        larga = blk[1] == "article/assets/F0_fluxo_trabalho.png"
         body.append(f'<figure{" class=" + chr(34) + "larga" + chr(34) if larga else ""} id="fig{nfig}"><img src="{figura(blk[1])}" alt="Figura {nfig}">'
                     f"<figcaption><strong>Figura {nfig}</strong> – {inline(blk[2])}</figcaption></figure>")
     elif k == "table":

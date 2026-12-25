@@ -241,6 +241,8 @@ def build_docx(path):
                 txt = str(v)
                 is_long = (not center_all) and len(txt) > 14 and any(c.isalpha() for c in txt)
                 cell = t.rows[i + 1].cells[j]
+                if i % 2 == 1:
+                    shade(cell, "F5F5F5")
                 cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
                 cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.LEFT if is_long else WD_ALIGN_PARAGRAPH.CENTER
                 cell.paragraphs[0].paragraph_format.space_after = Pt(0)
@@ -279,7 +281,7 @@ def build_docx(path):
         else:
             doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
-    WIDE_FIGS = {"results/python/figures/02_composicao_genero.png"}
+    WIDE_FIGS = set()
     for blk in C.BLOCKS:
         kind = blk[0]
         if kind == "h1":
@@ -418,7 +420,7 @@ def build_pdf(path):
     st.append(FrameBreak())
     st.append(NextPageTemplate("later"))
 
-    WIDE_FIGS = {"results/python/figures/02_composicao_genero.png"}
+    WIDE_FIGS = set()
     n_fig = n_tab = 0
     from PIL import Image as PI
     for blk in C.BLOCKS:
@@ -459,10 +461,15 @@ def build_pdf(path):
             widths = [w * cm if w < 50 else w for w in widths]
             scale = colw / sum(widths)
             t = Table(data, colWidths=[w * scale for w in widths], repeatRows=1)
-            t.setStyle(TableStyle([("LINEABOVE", (0, 0), (-1, 0), 0.8, colors.black), ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.black),
-                                   ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                                   ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
-                                   ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+            t_style = [
+                ("LINEABOVE", (0, 0), (-1, 0), 0.8, colors.black), ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.black),
+                ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.black), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
+                ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+            ]
+            for r_idx in range(2, len(data), 2):
+                t_style.append(("BACKGROUND", (0, r_idx), (-1, r_idx), colors.HexColor("#F5F5F5")))
+            t.setStyle(TableStyle(t_style))
             items = [Paragraph(mk(f"**Tabela {n_tab}** – {blk[1]}"), capt), t]
             items.append(Paragraph(mk(blk[4]), foot) if len(blk) > 4 and blk[4] else Spacer(1, 6))
             st.append(items[0])
