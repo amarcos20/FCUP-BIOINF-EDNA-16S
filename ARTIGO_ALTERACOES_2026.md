@@ -58,7 +58,7 @@ Foram regeneradas em `results/python/figures/artigo/` e mudaram: **F1** (comprim
 
 ## 5. Barcodes 07 e 08 de 2026: resolvido
 
-A troca foi confirmada [POR CONFIRMAR: nome, data]: barcode 07 = SJ5 20 ng (jardim) e barcode 08 = SF4 20 ng (floresta). A correção está em `load_metadata()` (`python/edna.py`).
+A troca foi confirmada pela professora: barcode 07 = SJ5 20 ng (jardim) e barcode 08 = SF4 20 ng (floresta). A correção está em `load_metadata()` (`python/edna.py`).
 
 | Conjunto (Bray-Curtis, género, uma biblioteca por amostra) | n | R² | p exato | Divisões melhores |
 |---|---|---|---|---|

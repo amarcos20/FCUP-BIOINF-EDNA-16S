@@ -13,7 +13,7 @@ O diagrama do fluxo laboratorial e bioinformático está em `article/assets/F0_f
 
 Uma versão anterior do artigo (v4, Word) está em [`artigo_final/Artigo_eDNA_16S_final_v4.docx`](artigo_final/Artigo_eDNA_16S_final_v4.docx) e em [PDF](artigo_final/Artigo_eDNA_16S_final_v4.pdf). Os ficheiros `article/relatorio_edna_16s.*` são a versão gerada automaticamente por `article/render.py`.
 
-O artigo (v9) pode ser lido em https://amarcos20.github.io/FCUP-BIOINF-EDNA-16S/, em português ([PDF](artigo_final/Artigo_eDNA_16S_final_v9.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v9.docx)) e em inglês ([PDF](artigo_final/Artigo_eDNA_16S_final_v9_EN.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v9_EN.docx)). O site está em `site/`. As figuras saem de `python/20_figuras_artigo.py`. A Figura 8 do artigo mantém as curvas da versão anterior, com eixos e letra maiores; o script só a desenha de raiz quando há ficheiros PAF.
+O artigo (v11) pode ser lido em https://amarcos20.github.io/FCUP-BIOINF-EDNA-16S/ ([PDF](artigo_final/Artigo_eDNA_16S_final_v11.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v11.docx)). A versão em inglês ainda é a v9 ([PDF](artigo_final/Artigo_eDNA_16S_final_v9_EN.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v9_EN.docx)) e não tem as correções posteriores. O site está em `site/`. As figuras saem de `python/20_figuras_artigo.py`; na v11 a figura S4 do script não é usada e a S5 passou a S4. A Figura 8 do artigo mantém as curvas da versão anterior, com eixos e letra maiores; o script só a desenha de raiz quando há ficheiros PAF.
 
 Uma nota de arquitetura a preto e branco, com o fluxo de análise e a justificação de cada etapa, está em [`ARCHITECTURE.pdf`](ARCHITECTURE.pdf).
 
@@ -48,7 +48,7 @@ O guião do curso exclui antes os barcodes 02, 04, 05 e 07 e mantém o 09 (sem l
 
 ### Barcodes 07 e 08 de 2026
 
-Nos metadados do curso, as etiquetas dos barcodes 07 e 08 estão trocadas. O 07 é a SJ5 20 ng (jardim) e o 08 é a SF4 20 ng (floresta). A troca foi confirmada por **[POR CONFIRMAR: nome, data]**.
+Nos metadados do curso, as etiquetas dos barcodes 07 e 08 estão trocadas. O 07 é a SJ5 20 ng (jardim) e o 08 é a SF4 20 ng (floresta). A troca foi confirmada pela professora.
 A correção aplica-se num único sítio, `load_metadata()` em `python/edna.py`; o R lê os metadados já corrigidos. Os ficheiros do SGM_26 não se alteram.
 A análise com os rótulos originais fica como sensibilidade (`python/19_sensibilidade_2026.py`).
 

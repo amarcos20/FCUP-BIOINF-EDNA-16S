@@ -73,7 +73,7 @@ def graus_decimais(txt, sinal_local):
 # Troca de etiquetas nos metadados de 2026 (metadados_26.xlsx do curso, que não se altera): as duas bibliotecas de 20 ng com os
 # barcodes 07 e 08 estão trocadas. O barcode 07 é a SJ5 20 ng (jardim) e o 08 é a SF4 20 ng (floresta).
 # Motivo: a composição do barcode 08 está mais perto da floresta (Bray-Curtis 0,25-0,32) do que do jardim (0,51-0,58).
-# Confirmação: equipa docente [POR CONFIRMAR: nome e data].
+# Confirmação: professora da unidade curricular.
 # É o único sítio onde a troca se aplica: o R lê os metadados já corrigidos em results/python/tables/metadados.tsv.
 # A versão com os rótulos originais só serve para a análise de sensibilidade (python/19_sensibilidade_2026.py).
 TROCA_BARCODES_2026 = {"barcode07_2026": "barcode08_2026", "barcode08_2026": "barcode07_2026"}
