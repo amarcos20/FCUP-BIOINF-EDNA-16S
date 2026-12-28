@@ -70,7 +70,17 @@ def graus_decimais(txt, sinal_local):
     return s * val
 
 
-def load_metadata():
+# Troca de etiquetas nos metadados de 2026 (metadados_26.xlsx do curso, que não se altera): as duas bibliotecas de 20 ng com os
+# barcodes 07 e 08 estão trocadas. O barcode 07 é a SJ5 20 ng (jardim) e o 08 é a SF4 20 ng (floresta).
+# Motivo: a composição do barcode 08 está mais perto da floresta (Bray-Curtis 0,25-0,32) do que do jardim (0,51-0,58).
+# Confirmação: equipa docente [POR CONFIRMAR: nome e data].
+# É o único sítio onde a troca se aplica: o R lê os metadados já corrigidos em results/python/tables/metadados.tsv.
+# A versão com os rótulos originais só serve para a análise de sensibilidade (python/19_sensibilidade_2026.py).
+TROCA_BARCODES_2026 = {"barcode07_2026": "barcode08_2026", "barcode08_2026": "barcode07_2026"}
+
+
+def load_metadata(rotulos_originais=False):
+    """Metadados de 2025 e 2026. rotulos_originais=True devolve os de 2026 sem a correção dos barcodes 07 e 08."""
     verificar_curso()
     m25 = pd.read_csv(COURSE / "metadados_25.csv", dtype=str)
     m25 = pd.DataFrame({
@@ -94,6 +104,8 @@ def load_metadata():
         Amostra=pr["Prep"].str.replace(r" [0-9]+\s*ng$", "", regex=True).str.strip(),
         DNA_ng=pr["Prep"].str.extract(r"([0-9]+)\s*ng$")[0].astype(float),
         Barcode=pr["BC"].astype(int).map(lambda n: f"barcode{n:02d}_2026"), Ano=2026)
+    if not rotulos_originais:
+        pr["Barcode"] = pr["Barcode"].replace(TROCA_BARCODES_2026)
     m26 = pr.merge(am, on="Amostra", how="left").drop(columns=["Prep", "BC"])
     m = pd.concat([m25, m26], ignore_index=True)
     m["Latitude"] = [graus_decimais(v, 1) for v in m["Lat_orig"]]
@@ -184,6 +196,21 @@ def rarefy(vec, depth, rng):
     idx = np.repeat(np.arange(len(vec)), vec)
     pick = rng.choice(idx, size=depth, replace=False)
     return np.bincount(pick, minlength=len(vec))
+
+
+def riqueza_esperada(vec, depth):
+    """Riqueza esperada a uma dada profundidade (rarefação de Hurlbert), sem sorteio."""
+    from scipy.special import gammaln
+    v = np.asarray(vec, dtype=float)
+    v = v[v > 0]
+    n = v.sum()
+    if n < depth:
+        return np.nan
+    lc = lambda a, b: gammaln(a + 1) - gammaln(b + 1) - gammaln(a - b + 1)
+    p0 = np.zeros(len(v))
+    ok = n - v >= depth
+    p0[ok] = np.exp(lc(n - v[ok], depth) - lc(n, depth))
+    return float((1 - p0).sum())
 
 
 # ----------------------------------------------------------------- diversidade beta

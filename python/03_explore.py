@@ -105,6 +105,13 @@ rr = E.alpha_table(rar).join(meta[["Ano", "Biblioteca", "Solo"]]); rr.to_csv(E.T
 r_by_year = rr.groupby("Ano")["Riqueza"].agg(["mean", "std", "count"]); print(r_by_year)
 key["riqueza_rarefeita130_por_ano"] = r_by_year.round(2).to_dict()
 
+# rarefação usada no artigo: a menor profundidade (leituras classificadas) das bibliotecas analisadas
+minimo = int(craw.sum().min())
+rm = pd.DataFrame({"Leituras": craw.sum(), "Riqueza_esperada": [E.riqueza_esperada(craw[b], minimo) for b in craw.columns]}, index=craw.columns)
+rm = rm.join(meta[["Ano", "Biblioteca", "Solo"]]); rm.to_csv(E.TAB / "X4_riqueza_rarefeita_min.tsv", sep="\t", float_format="%.2f"); print(rm.round(1).to_string())
+key["rarefacao_min"] = dict(profundidade=minimo, perda_pct=float(100 * (1 - minimo * craw.shape[1] / craw.values.sum())),
+                            por_ano=rm.groupby("Ano")["Riqueza_esperada"].agg(["mean", "std", "count"]).round(2).to_dict())
+
 # =========================================================== X5. efeito de lote 2025 vs 2026 e quantidade de DNA
 cm = sub(E.filter_counts(raw), solo_bc)
 meta_sel = meta.loc[cm.columns]
@@ -161,6 +168,21 @@ key["permanova_solo_sem_pseudorep"] = E.permanova(Db, meta.loc[best, "Solo"].ast
 key["n_sem_pseudorep"] = int(len(best))
 key["permanova_ano_sem_pseudorep"] = E.permanova(Db, meta.loc[best, "Ano"].astype(str).values, 9999)
 print("réplica técnica", rep, "vs outros", d_other26)
+# pares de 10 e 20 ng da mesma amostra (2026): semelhança por filo e por género, riqueza e Shannon depois do filtro
+cf = E.collapse(cm, "Filo"); Df = E.distance_matrix(cf, "bray"); alp = E.alpha_table(cm)
+linhas_pares = []
+for amostra, par in meta.loc[cm.columns].query("Ano == 2026").groupby("Amostra"):
+    if len(par) != 2: continue
+    b10, b20 = par.sort_values("DNA_ng").index
+    linhas_pares.append(dict(Amostra=amostra, bray_filo=Df.loc[b10, b20], bray_genero=Dm.loc[b10, b20], retidas_10=int(cm[b10].sum()), retidas_20=int(cm[b20].sum()),
+                             riqueza_10=int(alp.Riqueza[b10]), riqueza_20=int(alp.Riqueza[b20]), shannon_10=alp.Shannon[b10], shannon_20=alp.Shannon[b20]))
+pares = pd.DataFrame(linhas_pares); pares.to_csv(E.TAB / "X5b_pares_10_20ng.tsv", sep="\t", index=False, float_format="%.4f"); print(pares.round(3).to_string())
+# diferenças entre anos: média das abundâncias relativas, com uma biblioteca por amostra
+rl = 100 * cm[best] / cm[best].sum(); an = meta.loc[best, "Ano"]
+fl_ = E.collapse(rl, "Filo"); fl_.index = [i.split(";")[2] for i in fl_.index]
+gn_ = rl.copy(); gn_.index = [i.split(";")[-1] for i in gn_.index]
+anos = pd.concat([fl_.loc[["Pseudomonadota", "Bacillota", "Bacteroidota"]], gn_.loc[["Tumebacillus"]]]).T.groupby(an).mean().T
+anos.columns = [f"media_{c}" for c in anos.columns]; anos.to_csv(E.TAB / "X5c_medias_por_ano.tsv", sep="\t", index_label="Taxon", float_format="%.3f"); print(anos.round(2))
 
 
 # =========================================================== X10. qualidade do DNA (2026) vs leituras obtidas

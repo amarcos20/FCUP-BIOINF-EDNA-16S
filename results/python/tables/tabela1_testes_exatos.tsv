@@ -1,0 +1,6 @@
+conjunto	teste	n	Floresta	Jardim	R2	F	p_exato	atribuicoes_melhores	atribuicoes	centroide_floresta	centroide_jardim
+2025	PERMANOVA solo	6	3	3	0.4755	3.6269	0.1000	0	20		
+2025 + 2026	PERMANOVA solo	8	4	4	0.4201	4.3468	0.0286	0	70		
+2025	PERMDISP solo	6				9.4873	0.1000			0.1736	0.2910
+2025 + 2026	PERMDISP solo	8				13.0218	0.0286			0.1856	0.2986
+2025 + 2026	PERMANOVA ano	8			0.0756	0.4907	0.8929	24	28		

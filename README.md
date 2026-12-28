@@ -11,9 +11,9 @@ O upstream usa o workflow EPI2ME [wf-16s](https://github.com/epi2me-labs/wf-16s)
 
 O diagrama do fluxo laboratorial e bioinformático está em `article/assets/F0_fluxo_trabalho.png` e é incluído no artigo.
 
-A versão anterior do artigo (v4, Word) está em [`artigo_final/Artigo_eDNA_16S_final_v4.docx`](artigo_final/Artigo_eDNA_16S_final_v4.docx) e em [PDF](artigo_final/Artigo_eDNA_16S_final_v4.pdf). Os ficheiros `article/relatorio_edna_16s.*` são a versão gerada automaticamente por `article/render.py`.
+Uma versão anterior do artigo (v4, Word) está em [`artigo_final/Artigo_eDNA_16S_final_v4.docx`](artigo_final/Artigo_eDNA_16S_final_v4.docx) e em [PDF](artigo_final/Artigo_eDNA_16S_final_v4.pdf). Os ficheiros `article/relatorio_edna_16s.*` são a versão gerada automaticamente por `article/render.py`.
 
-O artigo (v6) pode ser lido em https://amarcos20.github.io/FCUP-BIOINF-EDNA-16S/ ([PDF](artigo_final/Artigo_eDNA_16S_final_v6.pdf)). O site está em `site/`.
+O artigo (v9) pode ser lido em https://amarcos20.github.io/FCUP-BIOINF-EDNA-16S/, em português ([PDF](artigo_final/Artigo_eDNA_16S_final_v9.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v9.docx)) e em inglês ([PDF](artigo_final/Artigo_eDNA_16S_final_v9_EN.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v9_EN.docx)). O site está em `site/`. As figuras saem de `python/20_figuras_artigo.py`. A Figura 8 do artigo mantém as curvas da versão anterior, com eixos e letra maiores; o script só a desenha de raiz quando há ficheiros PAF.
 
 Uma nota de arquitetura a preto e branco, com o fluxo de análise e a justificação de cada etapa, está em [`ARCHITECTURE.pdf`](ARCHITECTURE.pdf).
 
@@ -44,11 +44,26 @@ bash scripts/10_limpar_2026.sh --mover  # move-os para fora do repositório, par
 
 Uma biblioteca de solo só entra em diversidade, distâncias, NMDS, PERMANOVA e composição com pelo menos 100 leituras retidas (`MIN_RETIDAS` em `config/params.sh`, lido pelo Python e pelo R).
 Ficam 10: seis de 2025 e quatro de 2026 (barcodes 01, 03, 06 e 08). As tabelas e figuras de profundidade mostram todas.
-O guião do curso exclui antes os barcodes 02, 04, 05 e 07; com essa regra entra também o barcode 10, e o solo continua a separar-se (`sensibilidade_exclusoes_curso.tsv`).
+O guião do curso exclui antes os barcodes 02, 04, 05 e 07 e mantém o 09 (sem leituras retidas) e o 10 (SF6 20 ng, 105 leituras classificadas e 81 retidas). Com essa regra o solo continua a separar-se (n = 9; R² = 0,38; p exato = 0,008; `sensibilidade_exclusoes_curso.tsv`).
+
+### Barcodes 07 e 08 de 2026
+
+Nos metadados do curso, as etiquetas dos barcodes 07 e 08 estão trocadas. O 07 é a SJ5 20 ng (jardim) e o 08 é a SF4 20 ng (floresta). A troca foi confirmada por **[POR CONFIRMAR: nome, data]**.
+A correção aplica-se num único sítio, `load_metadata()` em `python/edna.py`; o R lê os metadados já corrigidos. Os ficheiros do SGM_26 não se alteram.
+A análise com os rótulos originais fica como sensibilidade (`python/19_sensibilidade_2026.py`).
 
 ## Requisitos
 
-Nextflow, Apptainer (ou Singularity), `curl` e `unzip`.
+Para o upstream: Nextflow, Apptainer (ou Singularity), `curl` e `unzip`. Para `make`: `make`, Apptainer e o que está na tabela, que não vem no repositório.
+
+| O que falta | Onde se obtém | Para que serve |
+| --- | --- | --- |
+| FASTQ, metadados e contagens do curso | [SGM_26](https://github.com/pascoalf/SGM_26), commit `59a27f0`, em `../SGM_26/` | toda a análise |
+| Ficheiros PAF (`results/python/paf/`) | `make paf` (usa a imagem do wf-16s e a base em `refs/`, de `scripts/00_download_db.sh`) | varrimento de limiares, cenários e Figura 8 |
+| Ambiente conda `edna-upstream` (porechop 0.2.4, chopper 0.15.0, emu 3.6.2) | criar no anfitrião com conda | leituras aparadas, SILVA e Emu (`make sets`) |
+| `veselovsky/Table_S1.xlsx` | material suplementar de Veselovsky et al. (2025) | `make veselovsky`, de que o `make` completo depende |
+| `article/assets/` (logótipo e imagem do modelo da UC) | modelo da UC | DOCX e PDF automáticos |
+| Jupyter no anfitrião (`NBBIN=.../bin`) | conda ou pip | só `make notebook` |
 
 ## Execução
 
@@ -59,7 +74,7 @@ bash scripts/01_run_wf16s.sh
 
 ## Análise final (Makefile + Apptainer)
 
-Requisitos: `make` e Apptainer. Os dados do curso são esperados em `../SGM_26/`.
+Requisitos: ver a tabela da secção [Requisitos](#requisitos). Só com o Apptainer, o `make` não chega ao fim.
 
 ```bash
 make           # constrói a imagem e corre a análise, a estatística, as figuras e o artigo
@@ -87,9 +102,10 @@ A imagem (`container/edna.def`) instala as versões fixadas em `container/lock.t
 | 9 | `python/11_variante_aparada.py` a `12_comparar_variante.py` | downstream completo em `results/variantes/aparada_1300_1600/` e comparação das 13 conclusões |
 | 10 | `python/13_veselovsky_subamostra.py`, `14_veselovsky.py`, `analysis/veselovsky.R` | Veselovsky et al. 2025: subamostra de 6 500 leituras, análise completa e sorteios de 3 contra 3 (`V1`–`V8`) |
 | 11 | `python/15_notebook.py`, `17_figuras_p_v.py` | caderno `notebooks/comparacao.ipynb` e figuras F8–F10 |
-| 12 | `python/19_sensibilidade_2026.py` | possível troca dos barcodes 07 e 08 de 2026 e exclusões do guião do curso |
-| 13 | `article/render.py` | artigo em DOCX e PDF |
-| 14 | `python/18_artigo_html.py`, `article/artigo.css` | artigo em página única (`article/artigo.html`) |
+| 12 | `python/19_sensibilidade_2026.py` | testes exatos da Tabela 1 do artigo; sensibilidade com os rótulos originais dos barcodes 07 e 08 e com as exclusões do guião do curso |
+| 13 | `python/20_figuras_artigo.py` | figuras 3 a 8 e S1 a S5 do artigo v9, em português e inglês |
+| 14 | `article/render.py` | artigo em DOCX e PDF |
+| 15 | `python/18_artigo_html.py`, `article/artigo.css` | artigo em página única (`article/artigo.html`) |
 
 `scripts/02_run_variant.sh <nome> [PARAM=valor ...]` corre o wf-16s com outros parâmetros. As tabelas ficam em `results/python/tables/` e as figuras em `results/python/figures/`. `article/assets/` não está no git (logótipo e imagem do modelo da UC).
 
@@ -118,8 +134,9 @@ Bibliotecas de solo de 2025, 3 contra 3; 52 cenários alternativos (`robustez_re
 - **O limiar de identidade do wf-16s não conta indels** (correspondências / (correspondências + substituições)). Com essa definição, a reclassificação a partir dos PAF reproduz o wf-16s a 0,1-0,5 % (e, numa corrida com identidade 90 e cobertura 70, 76,6 % contra 76,5 %); com identidade que conta indels, a fração classificada a 95 % cai de 34 % para 18 %.
 - Seis das dez bibliotecas de 2026 têm menos de 100 leituras retidas, sem relação com a concentração ou a pureza do DNA da folha de metadados.
 - Com 3 réplicas por grupo, a PERMANOVA não pode dar p < 0,1 em 2025 (10 partições distintas dos rótulos).
-- Estas leituras estão afetadas por pseudo-replicação em 2026 (as bibliotecas de 10 e 20 ng são da mesma amostra); a PERMANOVA com uma biblioteca por amostra (n = 9) dá R² = 0,30 e p = 0,035 (p exato: 0,032).
-- **Por confirmar: possível troca dos barcodes 07 e 08 de 2026.** A biblioteca SJ5 20 ng (barcode 08, jardim) está mais perto das de floresta (Bray-Curtis 0,25-0,32) do que das de jardim (0,51-0,58). Com os rótulos dos barcodes 07 e 08 trocados, a divisão por solo passa a ser a melhor de todas as possíveis (`sensibilidade_bc07_bc08.tsv`). É uma hipótese sugerida por estes mesmos dados, por isso o p com rótulos trocados não serve de prova, e a SJ5 pode ser mesmo parecida com floresta. A análise mantém os rótulos originais até se confirmar no registo do laboratório.
+- Estas leituras estão afetadas por pseudo-replicação em 2026 (as bibliotecas de 10 e 20 ng são da mesma amostra); a PERMANOVA com uma biblioteca por amostra (n = 8) dá R² = 0,42 e p exato = 0,029, e a divisão por solo é a melhor das possíveis. Sem efeito do ano detetado (R² = 0,08; p = 0,89).
+- **A conclusão depende pouco da troca dos barcodes 07 e 08.** A biblioteca do barcode 08 está mais perto da floresta (Bray-Curtis 0,25-0,32) do que do jardim (0,51-0,58), e foi isso que levantou a suspeita. Com os rótulos originais a separação continua significativa (n = 9; R² = 0,30; p exato = 0,032), mas deixa de ser a melhor partição: 3 das 126 divisões possíveis separam melhor as amostras (`sensibilidade_bc07_bc08.tsv`).
+- **A robustez aos parâmetros só foi testada em 2025**, onde a separação não é significativa. A significância vem dos dois anos juntos.
 
 ## Lições
 

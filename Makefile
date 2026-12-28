@@ -93,8 +93,13 @@ $(S)/figures: $(S)/p1 python/06_article_figs.py python/07_workflow_fig.py python
 	$(RUN) python python/09_course_figs.py
 	touch $@
 
-# sensibilidade: possível troca dos barcodes 07 e 08 de 2026 e exclusões do guião do curso
+# testes exatos da Tabela 1 do artigo e sensibilidade: rótulos originais dos barcodes 07 e 08 de 2026 e exclusões do guião do curso
 $(S)/sensibilidade: python/19_sensibilidade_2026.py $(S)/downstream
+	$(RUN) python $<
+	touch $@
+
+# figuras do artigo v9 (português e inglês), a partir das tabelas e dos PAF
+$(S)/figuras_v9: python/20_figuras_artigo.py $(S)/figures $(S)/figuras_pv
 	$(RUN) python $<
 	touch $@
 
@@ -140,7 +145,7 @@ $(S)/notebook: python/15_notebook.py $(S)/p1 $(S)/variante $(S)/veselovsky
 	PATH="$(NBBIN):$$PATH" jupyter nbconvert --to html --execute notebooks/comparacao.ipynb
 	touch $@
 
-$(S)/article: article/render.py article/content.py $(S)/figures $(S)/variante $(S)/p1 $(S)/figuras_pv
+$(S)/article: article/render.py article/content.py $(S)/figuras_v9 $(S)/figures $(S)/variante $(S)/p1 $(S)/figuras_pv
 	$(RUN) python $<
 	touch $@
 

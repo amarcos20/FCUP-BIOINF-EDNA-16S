@@ -28,8 +28,8 @@ def par(nome, a, b, grupo):
 
 # ---- testes de hipóteses e distâncias (chave.json)
 for k, nome in (("permanova_solo_2025_bray_genero", "PERMANOVA solo, 2025 (n = 6)"), ("permanova_solo_todas", "PERMANOVA solo, 10 bibliotecas"),
-                ("permanova_ano_todas", "PERMANOVA ano, 10 bibliotecas"), ("permanova_solo_sem_pseudorep", "PERMANOVA solo, uma biblioteca por amostra (n = 9)"),
-                ("permanova_ano_sem_pseudorep", "PERMANOVA ano, uma biblioteca por amostra (n = 9)")):
+                ("permanova_ano_todas", "PERMANOVA ano, 10 bibliotecas"), ("permanova_solo_sem_pseudorep", f"PERMANOVA solo, uma biblioteca por amostra (n = {kr['n_sem_pseudorep']})"),
+                ("permanova_ano_sem_pseudorep", f"PERMANOVA ano, uma biblioteca por amostra (n = {kr['n_sem_pseudorep']})")):
     par(f"{nome}: R2", kr[k]["R2"], kv[k]["R2"], "PERMANOVA"); par(f"{nome}: p", kr[k]["p"], kv[k]["p"], "PERMANOVA")
 par("ANOSIM solo 2025: R", kr["anosim_solo_2025"]["R"], kv["anosim_solo_2025"]["R"], "ANOSIM")
 par("ANOSIM solo 2025: p", kr["anosim_solo_2025"]["p"], kv["anosim_solo_2025"]["p"], "ANOSIM")
@@ -79,7 +79,7 @@ c("Floresta e Jardim separam-se em 2025 (PERMANOVA; p mínimo possível 0,1)", f
   f"R2 {fr(kv['permanova_solo_2025_bray_genero']['R2'])}, p {p_v}", (p_r <= 0.1005) != (p_v <= 0.1005))
 c("Com 10 bibliotecas, o solo separa-se (p < 0,05)", f"p {kr['permanova_solo_todas']['p']}", f"p {kv['permanova_solo_todas']['p']}",
   (kr["permanova_solo_todas"]["p"] < 0.05) != (kv["permanova_solo_todas"]["p"] < 0.05))
-c("Com uma biblioteca por amostra (n = 9), o solo separa-se (p < 0,05)", f"p {kr['permanova_solo_sem_pseudorep']['p']}", f"p {kv['permanova_solo_sem_pseudorep']['p']}",
+c(f"Com uma biblioteca por amostra (n = {kr['n_sem_pseudorep']}), o solo separa-se (p < 0,05)", f"p {kr['permanova_solo_sem_pseudorep']['p']}", f"p {kv['permanova_solo_sem_pseudorep']['p']}",
   (kr["permanova_solo_sem_pseudorep"]["p"] < 0.05) != (kv["permanova_solo_sem_pseudorep"]["p"] < 0.05))
 c("O ano (2025/2026) não explica a composição (p > 0,05)", f"p {kr['permanova_ano_todas']['p']}", f"p {kv['permanova_ano_todas']['p']}",
   (kr["permanova_ano_todas"]["p"] > 0.05) != (kv["permanova_ano_todas"]["p"] > 0.05))

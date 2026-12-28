@@ -78,13 +78,19 @@ def paf(s):
             m = sum(int(n) for n, o in re.findall(r"(\d+)([MID])", cg) if o == "M")
             if m: rows.append((100 * int(p[9]) / m, 100 * (int(p[8]) - int(p[7])) / int(p[6])))
     return np.array(rows)
+TEM_PAF = (E.OUT / "paf").exists()
+if not TEM_PAF:
+    print("F6 não foi refeita: faltam os PAF em results/python/paf (make paf). Fica a figura anterior.")
 fig, ax = plt.subplots(2, 1, figsize=(W, 4.2))
-for s_, col, lab in (("barcode01_2025", "#2b7a4b", "Floresta SF1 (2025)"), ("barcode06_2025", "#c2791c", "Jardim SJ3 (2025)"), ("barcode08_2025", "#6b6b6b", "Comunidade simulada (2025)")):
+for s_, col, lab in (("barcode01_2025", "#2b7a4b", "Floresta SF1 (2025)"), ("barcode06_2025", "#c2791c", "Jardim SJ3 (2025)"), ("barcode08_2025", "#6b6b6b", "Comunidade simulada (2025)")) if TEM_PAF else ():
     a = paf(s_); ax[0].hist(a[:, 0], bins=np.arange(70, 100.5, 1), histtype="step", density=True, color=col, lw=1.2, label=lab)
     ax[1].hist(a[:, 1], bins=np.arange(0, 101, 5), histtype="step", density=True, color=col, lw=1.2)
 ax[0].axvline(95, color="k", ls=":", lw=.8); ax[1].axvline(90, color="k", ls=":", lw=.8)
 ax[0].set_xlabel("Identidade (%)"); ax[0].set_ylabel("Densidade"); ax[1].set_xlabel("Cobertura da referência (%)"); ax[1].set_ylabel("Densidade"); ax[0].legend(frameon=False, loc="upper left")
-sns.despine(); plt.tight_layout(); plt.savefig(OUT / "F6_identidade.png", dpi=300); plt.close()
+sns.despine(); plt.tight_layout()
+if TEM_PAF:
+    plt.savefig(OUT / "F6_identidade.png", dpi=300)
+plt.close()
 
 # F7 rarefação
 raw = E.load_counts(); rng = np.random.default_rng(2026)
@@ -94,7 +100,7 @@ for b in craw.columns:
     v = craw[b].values.astype(int); N = v.sum(); steps = np.unique(np.linspace(10, N, 18).astype(int)); pool = np.repeat(np.arange(len(v)), v)
     ys = [np.mean([(np.bincount(rng.choice(pool, s, replace=False)) > 0).sum() for _ in range(4)]) for s in steps]
     ax.plot(steps, ys, color=E.COL_SOLO[str(meta.loc[b, "Solo"])], ls="-" if meta.loc[b, "Ano"] == 2025 else "--", lw=1.1)
-ax.axvline(130, color="k", ls=":", lw=.7)
+ax.axvline(craw.sum().min(), color="k", ls=":", lw=.7)      # profundidade da rarefação do artigo (1215)
 for lab, c_, ls in (("Floresta", E.COL_SOLO["Floresta"], "-"), ("Jardim", E.COL_SOLO["Jardim"], "-"), ("2025", "k", "-"), ("2026", "k", "--")): ax.plot([], [], color=c_, ls=ls, label=lab)
 ax.set_xlabel("Leituras classificadas (subamostradas)"); ax.set_ylabel("Géneros observados"); ax.legend(frameon=False, ncol=2); sns.despine()
 plt.tight_layout(); plt.savefig(OUT / "F7_rarefacao.png", dpi=300); plt.close()

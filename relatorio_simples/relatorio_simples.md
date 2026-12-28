@@ -6,7 +6,7 @@
 
 1. **Floresta e jardim parecem diferentes, mas com os nossos dados não o conseguimos provar.** Em 2025 há três amostras de cada solo. Com três contra três, o menor p que o teste consegue dar é 0,1, por mais diferentes que sejam. Observámos exatamente 0,1.
 2. **A diferença parece real e não é um acaso fácil.** A separação (R² = 0,48) é igual à que vemos entre solos realmente diferentes num estudo público (Veselovsky et al. 2025) e muito maior do que entre partes do mesmo solo (R² ≈ 0,18). Isto é um indício forte, não uma prova.
-3. **Juntar 2025 e 2026 reforça o indício.** Com nove amostras independentes, o solo separa-se (R² = 0,30; p = 0,035) e o ano não pesa (p = 0,79). Isto assume que o ano não tem efeito.
+3. **Juntar 2025 e 2026 reforça o indício.** Com oito amostras independentes, o solo separa-se (R² = 0,42; p exato = 0,029) e não se detetou efeito do ano (p = 0,89). Isto assume que o ano não tem efeito.
 4. **A conclusão sobre a separação não depende dos parâmetros de análise.** Testámos 52 combinações (identidade, cobertura, janela de comprimento, base de dados, classificador). A separação floresta/jardim aguenta-se em 51.
 5. **O que depende muito dos parâmetros são as percentagens.** Com 95 % de identidade só 34 % das leituras recebem género. Com 80 %, são 87 %. A proporção de Pseudomonadota vai de 68 % para 45 %. Estes números não são valores "reais" da comunidade.
 6. **Em 2026 a sequenciação correu mal.** Em 6 das 10 bibliotecas ficaram menos de 100 leituras utilizáveis. Não há relação com a concentração nem com a pureza do DNA.
@@ -30,8 +30,8 @@ Seguimos o fluxo do guião da aula (SGM_26): metadados, profundidade e filtragem
 ![Leituras por biblioteca](../results/python/figures/artigo/F2_profundidade.png)
 
 - Em 2025 todas as bibliotecas de solo têm milhares de leituras retidas.
-- Em 2026, **6 das 10 bibliotecas retiveram menos de 100 leituras**. Só funcionaram SJ4 a 10 e 20 ng, SF4 a 10 ng e SJ5 a 20 ng.
-- A concentração de DNA e a razão A260/230 não explicam a falha (correlações de Spearman de −0,10 e −0,40, com n = 5).
+- Em 2026, **6 das 10 bibliotecas retiveram menos de 100 leituras**. Só funcionaram a SJ4 e a SF4, a 10 e a 20 ng.
+- A concentração de DNA e a razão A260/230 não explicam a falha (correlações de Spearman de 0,60 e −0,10, sem significância com n = 5).
 
 **O que isto significa:** em 2026 há pouca informação, e só quatro bibliotecas entram nas comparações. A explicação provável é laboratorial (inibidores de PCR, fragmentação do DNA, desequilíbrio entre barcodes), mas não a conseguimos testar.
 
@@ -55,9 +55,9 @@ Com bibliotecas de profundidades tão diferentes, só a riqueza rarefeita é com
 | PERMANOVA, solo, 2025 (3 contra 3) | R² = 0,48; F = 3,6; p = 0,10 | Separam-se, mas p = 0,1 é o mínimo possível |
 | ANOSIM, 2025 | R = 0,63; p = 0,10 | Idem |
 | Dispersão (PERMDISP), 2025 | F = 9,5; p = 0,10 | O jardim é mais heterogéneo (0,29 contra 0,17 ao centroide) |
-| PERMANOVA, solo, 2025 e 2026 (9 amostras independentes) | R² = 0,30; p = 0,035 | Separam-se |
+| PERMANOVA, solo, 2025 e 2026 (8 amostras independentes) | R² = 0,42; p exato = 0,029 | Separam-se |
 | PERMANOVA, ano (9 amostras) | R² = 0,08; p = 0,79 | O ano não pesa |
-| Réplica técnica SJ4 (10 contra 20 ng) | Bray-Curtis 0,19 | Mais parecidas entre si do que solos distintos (0,50, entre 0,29 e 0,69). Com a profundidade igualada a 130 leituras sobe para 0,37, por isso parte da semelhança vem da profundidade |
+| Réplica técnica SJ4 (10 contra 20 ng) | Bray-Curtis 0,19 | Mais parecidas entre si do que solos distintos (0,55, entre 0,47 e 0,69). Com a profundidade igualada a 130 leituras sobe para 0,37, por isso parte da semelhança vem da profundidade |
 
 **Nota de cautela:** a PERMANOVA mistura "o centro é diferente" com "a dispersão é diferente". O jardim é mais disperso, por isso parte da separação pode ser dispersão e não localização.
 
@@ -117,7 +117,6 @@ Veselovsky et al. (2025, *Front. Microbiol.*) sequenciaram três solos com vári
 - **Que o jardim tenha mais ou menos diversidade do que a floresta.** O sentido varia com os parâmetros.
 - **Quais são as abundâncias reais.** Dependem do limiar de identidade e da base. Sem uma comunidade de solo de composição conhecida, não sabemos qual dos perfis se aproxima mais da realidade.
 - **Que 2026 seja comparável a 2025.** Só há quatro bibliotecas utilizáveis e uma amostra (SJ4) domina.
-- **Se os barcodes 07 e 08 de 2026 estão trocados.** Se estiverem, o R² do solo com 2025 e 2026 sobe de 0,29 para 0,40 (p = 0,008). Precisa de confirmação do docente.
 - **Que as amostras SJ4 de 2025 e de 2026 sejam o mesmo solo.** Partilham o nome, mas são solos diferentes.
 
 ## 9. Conclusão
