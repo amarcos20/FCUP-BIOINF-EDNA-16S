@@ -8,7 +8,7 @@ on:
   # publicar site/ logo a seguir, para o artigo ficar sempre em último lugar.
   # Deixa de ser preciso se em Settings > Pages > Source se escolher "GitHub Actions".
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: ["pages-build-deployment"]
     types: [completed]
   workflow_dispatch:
 
