@@ -13,7 +13,7 @@ O diagrama do fluxo laboratorial e bioinformático está em `article/assets/F0_f
 
 Uma versão anterior do artigo (v4, Word) está em [`artigo_final/Artigo_eDNA_16S_final_v4.docx`](artigo_final/Artigo_eDNA_16S_final_v4.docx) e em [PDF](artigo_final/Artigo_eDNA_16S_final_v4.pdf). Os ficheiros `article/relatorio_edna_16s.*` são a versão gerada automaticamente por `article/render.py`.
 
-O artigo (v11) pode ser lido em https://amarcos20.github.io/FCUP-BIOINF-EDNA-16S/ ([PDF](artigo_final/Artigo_eDNA_16S_final_v11.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v11.docx)). A versão em inglês ainda é a v9 ([PDF](artigo_final/Artigo_eDNA_16S_final_v9_EN.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v9_EN.docx)) e não tem as correções posteriores. O site está em `site/`. As figuras saem de `python/20_figuras_artigo.py`; na v11 a figura S4 do script não é usada e a S5 passou a S4. A Figura 8 do artigo mantém as curvas da versão anterior, com eixos e letra maiores; o script só a desenha de raiz quando há ficheiros PAF.
+O artigo (v13) pode ser lido em https://amarcos20.github.io/FCUP-BIOINF-EDNA-16S/, em português ([PDF](artigo_final/Artigo_eDNA_16S_final_v13.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v13.docx)) e em inglês ([PDF](artigo_final/Artigo_eDNA_16S_final_v13_EN.pdf), [Word](artigo_final/Artigo_eDNA_16S_final_v13_EN.docx)). O site está em `site/`. As figuras saem de `python/20_figuras_artigo.py`; no artigo a figura S4 do script não é usada e a S5 passou a S4. A Figura 8 do artigo mantém as curvas da versão anterior, com eixos e letra maiores; o script só a desenha de raiz quando há ficheiros PAF.
 
 Uma nota de arquitetura a preto e branco, com o fluxo de análise e a justificação de cada etapa, está em [`ARCHITECTURE.pdf`](ARCHITECTURE.pdf).
 
@@ -103,7 +103,7 @@ A imagem (`container/edna.def`) instala as versões fixadas em `container/lock.t
 | 10 | `python/13_veselovsky_subamostra.py`, `14_veselovsky.py`, `analysis/veselovsky.R` | Veselovsky et al. 2025: subamostra de 6 500 leituras, análise completa e sorteios de 3 contra 3 (`V1`–`V8`) |
 | 11 | `python/15_notebook.py`, `17_figuras_p_v.py` | caderno `notebooks/comparacao.ipynb` e figuras F8–F10 |
 | 12 | `python/19_sensibilidade_2026.py` | testes exatos da Tabela 1 do artigo; sensibilidade com os rótulos originais dos barcodes 07 e 08 e com as exclusões do guião do curso |
-| 13 | `python/20_figuras_artigo.py` | figuras 3 a 8 e S1 a S5 do artigo v9, em português e inglês |
+| 13 | `python/20_figuras_artigo.py` | figuras 3 a 8 e S1 a S5 do artigo, em português e inglês |
 | 14 | `article/render.py` | artigo em DOCX e PDF |
 | 15 | `python/18_artigo_html.py`, `article/artigo.css` | artigo em página única (`article/artigo.html`) |
 
