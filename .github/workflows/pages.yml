@@ -4,6 +4,12 @@ on:
   push:
     branches: [master]
     paths: ["site/**", ".github/workflows/pages.yml"]
+  # O GitHub também publica a raiz do ramo (com o README) a cada push. Este gatilho volta a
+  # publicar site/ logo a seguir, para o artigo ficar sempre em último lugar.
+  # Deixa de ser preciso se em Settings > Pages > Source se escolher "GitHub Actions".
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
